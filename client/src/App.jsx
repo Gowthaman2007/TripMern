@@ -262,6 +262,11 @@ function PageFrame({ user, setUser, page, title, subtitle, children }) {
             </button>
           ))}
         </nav>
+        <div className="atlas-premium">
+          <span>♛</span><b>Go Premium</b>
+          <small>Unlock AI travel plans, price alerts &amp; more.</small>
+          <button type="button" onClick={() => setMessage("Premium features are coming soon.")}>Upgrade <ArrowUpRight size={13} /></button>
+        </div>
         <div className="atlas-side-bottom">
           <button onClick={logout}><LogOut size={18} /> Log out</button>
         </div>
@@ -777,6 +782,12 @@ function Home({ user, setUser }) {
 
         {loading ? <div className="atlas-empty">Loading your journeys…</div> : (
           <>
+            <div className="atlas-stat-strip">
+              <article className="atlas-stat-tile"><span className="atlas-stat-icon violet"><Plane /></span><div><b>{trips.length}</b><small>Total Trips</small></div></article>
+              <article className="atlas-stat-tile"><span className="atlas-stat-icon peach"><CalendarDays /></span><div><b>{upcoming.length}</b><small>Upcoming</small></div></article>
+              <article className="atlas-stat-tile"><span className="atlas-stat-icon blue"><Users /></span><div><b>{trips.reduce((sum, trip) => sum + (trip.members?.length || 1), 0)}</b><small>Travel Groups</small></div></article>
+              <article className="atlas-stat-tile"><span className="atlas-stat-icon green"><Wallet /></span><div><b>₹{totalBudget.toLocaleString("en-IN")}</b><small>Planned Budget</small></div></article>
+            </div>
             <div className="atlas-grid">
               <section className="atlas-featured">
                 <div className="atlas-section-title">
@@ -869,6 +880,12 @@ function Home({ user, setUser }) {
                     Open map <ArrowUpRight size={14} />
                   </a>
                 </div>
+              </section>
+
+              <section className="atlas-insights">
+                <div><small>✦ TRIPMATE INSIGHTS</small><h3>Your journeys are taking shape</h3>
+                  <p>You've planned ₹{totalBudget.toLocaleString("en-IN")} across {trips.length} trips with {trips.reduce((sum, trip) => sum + (trip.members?.length || 1), 0)} travel buddies.</p></div>
+                <span><ArrowUpRight /></span>
               </section>
 
               <section className="atlas-schedule">
