@@ -1,0 +1,1204 @@
+
+import React, { useEffect, useState } from "react";
+import {
+  Routes, Route, Link, Navigate, useNavigate, useParams,
+  useLocation
+} from "react-router-dom";
+import { motion } from "framer-motion";
+import {
+  Plane, MapPin, CalendarDays, Wallet, Users, Plus, Search,
+  ArrowUpRight, Compass, LayoutDashboard, LogOut, Heart,
+  FileText, Vote, Copy, Star, Bell, UserCircle, Trash2,
+  CheckCircle2, Menu, X, ChevronLeft, ChevronRight, Settings,
+  Clock, Map, Share2
+} from "lucide-react";
+import api from "./api";
+
+const P = {
+  hero: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85",
+  bali: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80",
+  japan: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=80",
+  italy: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=80",
+  mountain: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80"
+};
+
+const CATALOG = [
+  { name: "Bali, Indonesia", type: "Island escape", image: P.bali, description: "Cliffside temples, tropical beaches and warm island culture." },
+  { name: "Kyoto, Japan", type: "Culture & calm", image: P.japan, description: "Historic streets, gardens and unforgettable seasonal colour." },
+  { name: "Cinque Terre, Italy", type: "Coastal villages", image: P.italy, description: "Colourful villages set between the sea and steep hills." },
+  { name: "Dolomites, Italy", type: "Mountain adventure", image: P.mountain, description: "Alpine lakes, dramatic peaks and scenic hiking routes." }
+];
+
+const NAV_ITEMS = [
+  [LayoutDashboard, "Overview", ""],
+  [Heart, "Wishlist", "wishlist"],
+  [Plane, "My trips", "trips"],
+  [Compass, "Discover", "discover"],
+  [Users, "Groups", "groups"],
+  [Vote, "Group votes", "votes"],
+  [Wallet, "Expenses", "expenses"],
+  [CalendarDays, "Calendar", "calendar"],
+  [FileText, "Travel vault", "vault"],
+  [Bell, "Notifications", "notifications"],
+  [UserCircle, "My profile", "profile"]
+];
+
+function Brand() {
+  return (
+    <Link to="/app" className="brand" aria-label="TripMate home">
+      <i className="tripmate-mark">
+        <svg viewBox="0 0 44 36" aria-hidden="true">
+          <path d="M4 5 17 29M18 5 31 29M31 5 40 20"
+            fill="none" stroke="currentColor" strokeWidth="7"
+            strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </i>
+      <span>tripmate</span>
+    </Link>
+  );
+}
+
+export default function App() {
+  const [user, setUser] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("tm_user") || "null");
+    } catch {
+      return null;
+    }
+  });
+
+  return (
+    <Routes>
+      <Route path="/" element={user ? <Navigate to="/app" replace /> : <Landing />} />
+      <Route path="/login" element={<Auth mode="login" done={setUser} />} />
+      <Route path="/register" element={<Auth mode="register" done={setUser} />} />
+      <Route path="/app/*" element={
+        user
+          ? <Workspace user={user} setUser={setUser} />
+          : <Navigate to="/login" replace />
+      } />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
+  );
+}
+
+function Landing() {
+  return (
+    <div className="landing">
+      <nav>
+        <Brand />
+        <div>
+          <a href="#features">Features</a>
+          <Link to="/login">Log in</Link>
+          <Link className="btn dark" to="/register">
+            Start planning <ArrowUpRight size={16} />
+          </Link>
+        </div>
+      </nav>
+      <section className="hero" style={{
+        backgroundImage: `linear-gradient(90deg,#10251dbb,#10251d12),url(${P.hero})`
+      }}>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+          <small>✦ YOUR NEXT CHAPTER STARTS HERE</small>
+          <h1>Less planning.<br /><em>More living.</em></h1>
+          <p>Bring every destination, detail and travel buddy together in one beautiful place.</p>
+          <Link className="btn white" to="/register">
+            Plan your first trip <ArrowUpRight size={16} />
+          </Link>
+        </motion.div>
+        <label>⌖ Somewhere worth remembering</label>
+      </section>
+      <section className="manifesto">
+        <small>MADE FOR THE WAY YOU TRAVEL</small>
+        <h2>One shared space for big ideas, little details, and the people who make the journey.</h2>
+      </section>
+      <section id="features" className="features">
+        <div>
+          <small>THE TRIPMATE WAY</small>
+          <h2>Every detail,<br />beautifully together.</h2>
+          <p>From the first “what if?” to the last sunset, keep your whole trip in sync.</p>
+        </div>
+        <div className="feature-grid">
+          {[
+            ["⌖", "Places & plans", "Build a multi-stop itinerary."],
+            ["♧", "Better together", "Invite your crew with a join code."],
+            ["₹", "Money made clear", "Track costs and review suggested settlements."],
+            ["♡", "Decide as a group", "Vote on the fun stuff."]
+          ].map(([icon, title, description]) => (
+            <article key={title}>
+              <b>{icon}</b><h3>{title}</h3><p>{description}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <footer><Brand /><span>Make every journey count.</span></footer>
+    </div>
+  );
+}
+
+function Auth({ mode, done }) {
+  const [form, setForm] = useState({ name: "", email: "", password: "" });
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const nav = useNavigate();
+  const reg = mode === "register";
+
+  async function submit(e) {
+    e.preventDefault();
+    setError("");
+    setBusy(true);
+    try {
+      const { data } = await api.post("/auth/" + mode, form);
+      localStorage.setItem("tm_token", data.token);
+      localStorage.setItem("tm_user", JSON.stringify(data.user));
+      done(data.user);
+      nav("/app");
+    } catch (e) {
+      setError(e.response?.data?.message || "Cannot reach API. Check that the server is running.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="auth">
+      <div className="auth-image" style={{
+        backgroundImage: `linear-gradient(#142b2080,#142b2090),url(${P.mountain})`
+      }}>
+        <Brand />
+        <div>
+          <small>A WORLD OF POSSIBILITIES</small>
+          <h1>Your kind of<br /><em>somewhere.</em></h1>
+          <p>All your travel plans, in one place.</p>
+        </div>
+        <span>⌖ Dolomites, Italy</span>
+      </div>
+      <div className="auth-form">
+        <Link to="/">← Back to home</Link>
+        <div className="auth-box">
+          <small>{reg ? "YOUR JOURNEY BEGINS" : "WELCOME BACK"}</small>
+          <h2>{reg ? "Create your account" : "Good to see you."}</h2>
+          <p>{reg ? "A few details and you're ready to go." : "Pick up where your next adventure begins."}</p>
+          <button type="button" className="social"
+            onClick={() => setError("Google sign-in needs OAuth provider credentials.")}>
+            G　Continue with Google
+          </button>
+          <div className="or">or use your email</div>
+          <form onSubmit={submit}>
+            {reg && <label>Full name
+              <input required minLength="2" placeholder="Your name"
+                value={form.name}
+                onChange={e => setForm({ ...form, name: e.target.value })} />
+            </label>}
+            <label>Email address
+              <input type="email" required placeholder="you@example.com"
+                value={form.email}
+                onChange={e => setForm({ ...form, email: e.target.value })} />
+            </label>
+            <label>Password
+              <input type="password" minLength="8" required
+                placeholder="At least 8 characters"
+                value={form.password}
+                onChange={e => setForm({ ...form, password: e.target.value })} />
+            </label>
+            {error && <p className="error">{error}</p>}
+            <button className="btn green" disabled={busy}>
+              {busy ? "Please wait…" : reg ? "Create account" : "Log in"}
+              <ArrowUpRight size={16} />
+            </button>
+          </form>
+          <p className="switch">
+            {reg ? "Already have an account?" : "New to TripMate?"}
+            {" "}<Link to={reg ? "/login" : "/register"}>{reg ? "Log in" : "Create an account"}</Link>
+          </p>
+          <small className="hint">Google and phone sign-in require provider setup.</small>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Workspace({ user, setUser }) {
+  return (
+    <Routes>
+      <Route index element={<Home user={user} setUser={setUser} />} />
+      <Route path="trip/:id" element={<TripDetail />} />
+      {NAV_ITEMS.filter(x => x[2]).map(([, , page]) => (
+        <Route key={page} path={page}
+          element={<AppPage page={page} user={user} setUser={setUser} />} />
+      ))}
+      <Route path="*" element={<Navigate to="/app" replace />} />
+    </Routes>
+  );
+}
+
+function PageFrame({ user, setUser, page, title, subtitle, children }) {
+  const nav = useNavigate();
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  function logout() {
+    localStorage.removeItem("tm_token");
+    localStorage.removeItem("tm_user");
+    setUser(null);
+    nav("/login");
+  }
+
+  return (
+    <div className="atlas-workspace">
+      <aside className={`atlas-sidebar ${mobileOpen ? "mobile-open" : ""}`}>
+        <Brand />
+        <button className="atlas-mobile-menu" onClick={() => setMobileOpen(false)}>
+          <X />
+        </button>
+        <nav>
+          {NAV_ITEMS.map(([Icon, label, path]) => (
+            <button key={label}
+              className={page === (path || "overview") ? "active" : ""}
+              onClick={() => {
+                nav("/app" + (path ? "/" + path : ""));
+                setMobileOpen(false);
+              }}>
+              <Icon size={18} /><span>{label}</span>
+            </button>
+          ))}
+        </nav>
+        <div className="atlas-side-bottom">
+          <button onClick={logout}><LogOut size={18} /> Log out</button>
+        </div>
+      </aside>
+      <main className="atlas-main atlas-page-main">
+        <header className="atlas-topbar">
+          <button className="atlas-mobile-menu" onClick={() => setMobileOpen(true)}>
+            <Menu />
+          </button>
+          <div><h1>{title}</h1><p>{subtitle}</p></div>
+          <div className="atlas-user">
+            <i>{user.name?.[0]?.toUpperCase() || "T"}</i>
+            <span><b>{user.name}</b><small>{user.email}</small></span>
+          </div>
+        </header>
+        {children}
+      </main>
+    </div>
+  );
+}
+
+function useTrips() {
+  const [trips, setTrips] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const load = async () => {
+    setLoading(true);
+    try {
+      const { data } = await api.get("/trips");
+      setTrips(Array.isArray(data) ? data : []);
+      setError("");
+    } catch (e) {
+      setError(e.response?.data?.message || "Unable to load trips. Check your connection.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => { load(); }, []);
+  return { trips, loading, error, refresh: load };
+}
+
+function AppPage({ page, user, setUser }) {
+  const { trips, loading, error, refresh } = useTrips();
+  const nav = useNavigate();
+  const [query, setQuery] = useState("");
+  const [notice, setNotice] = useState("");
+  const [wishlist, setWishlist] = useState(() => {
+    try { return JSON.parse(localStorage.getItem("tm_wishlist") || "[]"); }
+    catch { return []; }
+  });
+
+  function saveWish(destination) {
+    const exists = wishlist.some(x => x.name === destination.name);
+    const next = exists
+      ? wishlist.filter(x => x.name !== destination.name)
+      : [...wishlist, destination];
+    setWishlist(next);
+    localStorage.setItem("tm_wishlist", JSON.stringify(next));
+    setNotice(exists ? "Removed from wishlist." : "Saved to wishlist.");
+  }
+
+  const filtered = trips.filter(t =>
+    (t.title + " " + (t.destinations || []).map(d => d.name).join(" "))
+      .toLowerCase().includes(query.toLowerCase())
+  );
+
+  const titles = {
+    wishlist: ["Your wishlist", "Places you have saved for a future adventure"],
+    trips: ["My trips", "Every journey, all in one place"],
+    discover: ["Explore destinations", "Find somewhere wonderful to go next"],
+    groups: ["Your travel groups", "Trips you are planning together"],
+    votes: ["Group decisions", "Polls and decisions across your trips"],
+    expenses: ["Expense overview", "A clear view of shared travel spending"],
+    calendar: ["Travel calendar", "Your trips and activities by date"],
+    vault: ["Travel vault", "Documents and checklists for your journeys"],
+    notifications: ["Notifications", "Recent updates from your travel plans"],
+    profile: ["Your profile", "Manage your TripMate account"]
+  };
+
+  const [title, subtitle] = titles[page] || ["TripMate", "Your journeys"];
+
+  return (
+    <PageFrame user={user} setUser={setUser} page={page} title={title} subtitle={subtitle}>
+      <div className="atlas-page-content">
+        {notice && <div className="atlas-notice" role="status">
+          {notice}<button onClick={() => setNotice("")}>×</button>
+        </div>}
+        {error && <div className="atlas-notice error">
+          {error}<button onClick={refresh}>Retry</button>
+        </div>}
+
+        {loading ? <div className="atlas-empty">Loading your travel plans…</div> : (
+          <>
+            {page === "wishlist" && <>
+              <PageHeading title="Saved destinations" text="Your shortlist is stored in this browser." />
+              {wishlist.length ? <div className="atlas-destination-grid">
+                {wishlist.map(d => <DestinationCard key={d.name} d={d}>
+                  <button className="atlas-lime" onClick={() => saveWish(d)}>Remove saved</button>
+                </DestinationCard>)}
+              </div> : <EmptyState title="Your wishlist is waiting"
+                text="Save a destination from Discover to keep it here."
+                action="Explore destinations" onClick={() => nav("/app/discover")} />}
+            </>}
+
+            {page === "discover" && <>
+              <PageHeading title="Find your next somewhere"
+                text="Explore curated places and start planning your next trip." />
+              <div className="atlas-page-search"><Search />
+                <input value={query} onChange={e => setQuery(e.target.value)}
+                  placeholder="Search destinations…" />
+              </div>
+              <div className="atlas-destination-grid">
+                {CATALOG.filter(d => d.name.toLowerCase().includes(query.toLowerCase()))
+                  .map(d => <DestinationCard key={d.name} d={d}>
+                    <div className="atlas-card-actions">
+                      <button className="atlas-outline" onClick={() => saveWish(d)}>
+                        <Heart size={14} /> {wishlist.some(x => x.name === d.name) ? "Saved" : "Save"}
+                      </button>
+                      <button className="atlas-lime" onClick={() =>
+                        nav("/app?destination=" + encodeURIComponent(d.name))}>
+                        Plan this trip <ArrowUpRight size={14} />
+                      </button>
+                    </div>
+                  </DestinationCard>)}
+              </div>
+            </>}
+
+            {page === "trips" && <>
+              <PageHeading title={`${trips.length} trips`}
+                text="Create, open and manage your travel plans." />
+              <div className="atlas-page-search"><Search />
+                <input value={query} onChange={e => setQuery(e.target.value)}
+                  placeholder="Search your trips…" />
+              </div>
+              <TripCards trips={filtered} />
+              <JoinTrip onJoined={refresh} />
+            </>}
+
+            {page === "groups" && <>
+              <PageHeading title="Trips shared with your crew"
+                text="Open a trip to copy its join code and manage member roles." />
+              <TripCards trips={trips.filter(t => (t.members || []).length > 1)} showMembers />
+              <JoinTrip onJoined={refresh} />
+            </>}
+
+            {page === "votes" && <>
+              <PageHeading title="Polls across your trips"
+                text="Vote and review group decisions inside each trip." />
+              {trips.filter(t => t.polls?.length).length
+                ? trips.filter(t => t.polls?.length).map(t => (
+                  <ListCard key={t._id} title={t.title}
+                    detail={`${t.polls.length} poll(s)`}
+                    action="Open group votes"
+                    onClick={() => nav(`/app/trip/${t._id}`)} />
+                ))
+                : <EmptyState title="No group polls yet"
+                  text="Create a poll from a trip's Group & votes tab."
+                  action="View my trips" onClick={() => nav("/app/trips")} />}
+            </>}
+
+            {page === "expenses" && <>
+              <div className="atlas-stat-row">
+                <Stat label="Trips" value={trips.length} />
+                <Stat label="Recorded expenses"
+                  value={trips.reduce((n, t) => n + (t.expenses?.length || 0), 0)} />
+                <Stat label="Total recorded"
+                  value={trips.reduce((n, t) => n +
+                    (t.expenses || []).reduce((s, e) => s + Number(e.amount || 0), 0), 0)
+                    .toLocaleString("en-IN")} />
+              </div>
+              <PageHeading title="Expense records"
+                text="Open a trip to add expenses and review suggested splits." />
+              {trips.map(t => <ListCard key={t._id} title={t.title}
+                detail={`${t.expenses?.length || 0} expenses · ${t.currency || "INR"} ${
+                  (t.expenses || []).reduce((s, e) => s + Number(e.amount || 0), 0).toLocaleString()
+                }`}
+                action="Manage expenses" onClick={() => nav(`/app/trip/${t._id}`)} />)}
+            </>}
+
+            {page === "calendar" && <>
+              <PageHeading title="Upcoming and past journeys"
+                text="Dates are taken from your saved trips and itinerary entries." />
+              <div className="atlas-timeline">
+                {trips.filter(t => t.startDate || t.endDate || t.itinerary?.length)
+                  .sort((a, b) => new Date(a.startDate || 0) - new Date(b.startDate || 0))
+                  .map(t => <article key={t._id}>
+                    <span className="timeline-dot" />
+                    <div><b>{t.title}</b>
+                      <small>{t.startDate ? new Date(t.startDate).toLocaleDateString() : "Start date not set"}
+                        {t.endDate ? " – " + new Date(t.endDate).toLocaleDateString() : ""}</small>
+                      <p>{(t.destinations || []).map(d => d.name).join(" · ")}</p>
+                      <button className="atlas-outline" onClick={() => nav(`/app/trip/${t._id}`)}>
+                        Open itinerary
+                      </button>
+                    </div>
+                  </article>)}
+              </div>
+              {!trips.some(t => t.startDate || t.endDate || t.itinerary?.length) &&
+                <EmptyState title="No dates planned yet"
+                  text="Add travel dates and itinerary activities to see them here."
+                  action="Open my trips" onClick={() => nav("/app/trips")} />}
+            </>}
+
+            {page === "vault" && <>
+              <PageHeading title="Documents and packing lists"
+                text="Choose a trip to access its shared document links and checklist." />
+              {trips.map(t => <ListCard key={t._id} title={t.title}
+                detail={`${t.documents?.length || 0} documents · ${t.checklist?.length || 0} checklist items`}
+                action="Open travel vault" onClick={() => nav(`/app/trip/${t._id}`)} />)}
+              {!trips.length && <EmptyState title="Your travel vault is empty"
+                text="Create a trip to start storing travel links and checklists." />}
+            </>}
+
+            {page === "notifications" && <>
+              <PageHeading title="Recent trip activity"
+                text="Updates based on your saved trip records." />
+              {trips.length ? trips.slice().sort((a, b) =>
+                new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0)
+              ).map(t => <ListCard key={t._id}
+                title={`${t.title} was updated`}
+                detail={`Last changed ${new Date(t.updatedAt || t.createdAt).toLocaleString()}`}
+                action="View trip" onClick={() => nav(`/app/trip/${t._id}`)} />)
+                : <EmptyState title="Nothing new yet" text="Your trip updates will appear here." />}
+            </>}
+
+            {page === "profile" && <ProfilePanel user={user} setUser={setUser} notice={setNotice} />}
+          </>
+        )}
+      </div>
+    </PageFrame>
+  );
+}
+
+function PageHeading({ title, text }) {
+  return <div className="atlas-page-heading"><h2>{title}</h2><p>{text}</p></div>;
+}
+
+function DestinationCard({ d, children }) {
+  return (
+    <article className="atlas-destination-card">
+      <img src={d.image} alt={d.name} />
+      <div><b>{d.name}</b><small>{d.type}</small><p>{d.description}</p>{children}</div>
+    </article>
+  );
+}
+
+function EmptyState({ title, text, action, onClick }) {
+  return (
+    <div className="atlas-empty">
+      <Compass size={30} /><b>{title}</b><p>{text}</p>
+      {action && <button className="atlas-lime" onClick={onClick}>{action}</button>}
+    </div>
+  );
+}
+
+function Stat({ label, value }) {
+  return <article className="atlas-stat"><small>{label}</small><b>{value}</b></article>;
+}
+
+function ListCard({ title, detail, action, onClick }) {
+  return (
+    <article className="atlas-list-card">
+      <span><b>{title}</b><small>{detail}</small></span>
+      <button className="atlas-lime" onClick={onClick}>{action}</button>
+    </article>
+  );
+}
+
+function TripCards({ trips, showMembers = false }) {
+  const nav = useNavigate();
+  return trips.length ? (
+    <div className="atlas-destination-grid">
+      {trips.map(t => (
+        <article className="atlas-destination-card" key={t._id}>
+          <img src={t.coverImage || P.mountain} alt={t.title} />
+          <div><b>{t.title}</b>
+            <small>{(t.destinations || []).map(d => d.name).join(" · ") || "Destination to be planned"}</small>
+            <p>{t.startDate ? new Date(t.startDate).toLocaleDateString() : "Dates not set"}
+              {" · "}{t.members?.length || 1} travellers {showMembers ? "· Shared trip" : ""}</p>
+            <button className="atlas-lime" onClick={() => nav(`/app/trip/${t._id}`)}>
+              Open trip <ArrowUpRight size={14} />
+            </button>
+          </div>
+        </article>
+      ))}
+    </div>
+  ) : <EmptyState title="No trips found"
+    text="Create a trip or join one using its invitation code." />;
+}
+
+function JoinTrip({ onJoined }) {
+  const [code, setCode] = useState("");
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function join() {
+    if (!code.trim()) return setMessage("Enter a join code first.");
+    setBusy(true);
+    setMessage("");
+    try {
+      await api.post("/trips/join", { code: code.trim().toUpperCase() });
+      setMessage("You joined the trip successfully.");
+      setCode("");
+      onJoined?.();
+    } catch (e) {
+      setMessage(e.response?.data?.message || "Could not join this trip.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="atlas-join">
+      <input placeholder="Enter a trip join code" value={code}
+        onChange={e => setCode(e.target.value.toUpperCase())} />
+      <button onClick={join} disabled={busy}>
+        {busy ? "Joining…" : "Join a trip"} <ArrowUpRight size={14} />
+      </button>
+      {message && <small role="status">{message}</small>}
+    </div>
+  );
+}
+
+function ProfilePanel({ user, setUser, notice }) {
+  const [name, setName] = useState(user.name || "");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function save(e) {
+    e.preventDefault();
+    setBusy(true);
+    setError("");
+    try {
+      const { data } = await api.patch("/auth/me", { name });
+      const updated = { ...user, ...data.user };
+      localStorage.setItem("tm_user", JSON.stringify(updated));
+      setUser(updated);
+      notice("Profile updated successfully.");
+    } catch (e) {
+      setError(e.response?.data?.message || "Could not update profile.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form className="atlas-profile-form" onSubmit={save}>
+      <div className="profile-avatar">{name?.[0]?.toUpperCase() || "T"}</div>
+      <label>Full name
+        <input value={name} onChange={e => setName(e.target.value)} required minLength="2" />
+      </label>
+      <label>Email address
+        <input value={user.email || ""} disabled />
+      </label>
+      {error && <p className="error">{error}</p>}
+      <button className="atlas-lime" disabled={busy}>
+        {busy ? "Saving…" : "Save profile"}
+      </button>
+      <p className="muted-note">Email changes and password resets need a verified account flow.</p>
+    </form>
+  );
+}
+
+function Home({ user, setUser }) {
+  const nav = useNavigate();
+  const location = useLocation();
+  const params = new URLSearchParams(location.search);
+  const suggestedDestination = params.get("destination") || "";
+
+  const [trips, setTrips] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [open, setOpen] = useState(!!suggestedDestination);
+  const [title, setTitle] = useState(suggestedDestination ? `Trip to ${suggestedDestination}` : "");
+  const [dest, setDest] = useState(suggestedDestination);
+  const [budget, setBudget] = useState("");
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
+  const [code, setCode] = useState("");
+  const [search, setSearch] = useState("");
+  const [message, setMessage] = useState("");
+  const [planner, setPlanner] = useState("");
+  const [busy, setBusy] = useState(false);
+
+  async function load() {
+    setLoading(true);
+    try {
+      const { data } = await api.get("/trips");
+      setTrips(Array.isArray(data) ? data : []);
+    } catch (e) {
+      setMessage(e.response?.data?.message || "Could not load your trips.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  useEffect(() => { load(); }, []);
+
+  async function create(e) {
+    e.preventDefault();
+    setBusy(true);
+    setMessage("");
+    try {
+      const { data } = await api.post("/trips", {
+        title,
+        budget: Number(budget) || 0,
+        startDate: startDate || undefined,
+        endDate: endDate || undefined,
+        destinations: dest.split(",").map(x => x.trim()).filter(Boolean).map(name => ({ name })),
+        coverImage: P.mountain
+      });
+      nav(`/app/trip/${data._id}`);
+    } catch (e) {
+      setMessage(e.response?.data?.message || "Could not create trip.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function join() {
+    try {
+      await api.post("/trips/join", { code });
+      setMessage("You joined the trip successfully.");
+      setCode("");
+      load();
+    } catch (e) {
+      setMessage(e.response?.data?.message || "Join failed.");
+    }
+  }
+
+  const upcoming = trips.filter(t => !t.endDate || new Date(t.endDate) >= new Date()).slice(0, 4);
+  const featured = trips[0];
+  const totalBudget = trips.reduce((sum, t) => sum + Number(t.budget || 0), 0);
+  const mapQuery = trips
+    .flatMap(t => (t.destinations || []).map(d => d.name))
+    .filter(Boolean)
+    .slice(0, 6)
+    .join(" | ") || "popular travel destinations";
+  const destinations = [
+    [P.bali, "Bali, Indonesia", "Island escapes"],
+    [P.italy, "Cinque Terre, Italy", "Coastal villages"],
+    [P.japan, "Kyoto, Japan", "Culture & calm"]
+  ];
+
+  const today = new Date();
+  const daysInMonth = new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate();
+  const firstDay = (new Date(today.getFullYear(), today.getMonth(), 1).getDay() + 6) % 7;
+  const calendarCells = Array.from({ length: Math.ceil((firstDay + daysInMonth) / 7) * 7 }, (_, i) => {
+    const day = i - firstDay + 1;
+    return day > 0 && day <= daysInMonth ? day : null;
+  });
+
+  return (
+    <div className="atlas-workspace">
+      <aside className="atlas-sidebar">
+        <Brand />
+        <nav>
+          {NAV_ITEMS.map(([Icon, label, path]) => (
+            <button key={label} className={!path ? "active" : ""}
+              onClick={() => nav("/app" + (path ? "/" + path : ""))}>
+              <Icon size={18} /><span>{label}</span>
+            </button>
+          ))}
+        </nav>
+        <div className="atlas-side-bottom">
+          <button onClick={() => {
+            localStorage.removeItem("tm_token");
+            localStorage.removeItem("tm_user");
+            setUser(null);
+            nav("/login");
+          }}><LogOut size={18} /> Log out</button>
+        </div>
+      </aside>
+
+      <div className="atlas-art-panel">
+        <div className="atlas-map-card">
+          <div className="atlas-map-art"><span className="map-route" /><i>●</i><b>Geopark Ciletuh</b></div>
+          <strong>Geopark Ciletuh</strong>
+          <small>Listed site with majestic cliffs</small>
+          <span className="atlas-pin">⌖ Ciwara Village, Indonesia</span>
+        </div>
+        <div className="atlas-illustration">
+          <div className="sun" />
+          <div className="mountain-shape one" />
+          <div className="mountain-shape two" />
+          <div className="lake-shape" />
+          <div className="traveler-figure"><span>✦</span></div>
+        </div>
+        <div className="atlas-art-copy">
+          <small>TRAVEL LIKE A PRO</small>
+          <h2>Every journey<br />starts somewhere.</h2>
+          <p>Bring your favourite people, places and plans together.</p>
+          <div><b>₹{totalBudget.toLocaleString("en-IN")}</b><span> planned budgets</span></div>
+          <button onClick={() => setOpen(true)}>Plan a trip <ArrowUpRight size={15} /></button>
+        </div>
+      </div>
+
+      <main className="atlas-main">
+        <header className="atlas-topbar">
+          <div><h1>Hi, {user.name?.split(" ")[0] || "Traveller"}</h1>
+            <p>Welcome back and explore the world</p></div>
+          <label className="atlas-search"><Search size={17} />
+            <input placeholder="Search destination or trip..." value={search}
+              onChange={e => setSearch(e.target.value)} />
+          </label>
+          <div className="atlas-user"><i>{user.name?.[0]?.toUpperCase() || "T"}</i>
+            <span><b>{user.name}</b><small>{user.email}</small></span></div>
+        </header>
+
+        {message && <div className="atlas-notice" role="status">{message}
+          <button onClick={() => setMessage("")}>×</button></div>}
+
+        {loading ? <div className="atlas-empty">Loading your journeys…</div> : (
+          <>
+            <div className="atlas-grid">
+              <section className="atlas-featured">
+                <div className="atlas-section-title">
+                  <h2>Featured Plan</h2><button onClick={() => setOpen(true)}><Plus size={15} /></button>
+                </div>
+                {featured ? (
+                  <Link to={`/app/trip/${featured._id}`} className="atlas-feature-card">
+                    <img src={featured.coverImage || P.bali} alt={featured.title} />
+                    <div><h3>{featured.title}</h3>
+                      <p>{featured.destinations?.map(d => d.name).join(", ") || "Your next destination"}</p>
+                      <small><MapPin size={13} /> {featured.destinations?.[0]?.name || "Destination to be planned"}</small>
+                      <small><Star size={13} /> Your shared travel plan</small>
+                      <b>{featured.currency || "₹"} {Number(featured.budget || 0).toLocaleString("en-IN")}</b>
+                    </div>
+                    <span className="atlas-lime">See details <ArrowUpRight size={13} /></span>
+                  </Link>
+                ) : (
+                  <div className="atlas-feature-empty">
+                    <div><Compass size={24} /><b>Your first featured plan</b>
+                      <small>Create a trip and it will appear here.</small></div>
+                    <button onClick={() => setOpen(true)}>Create trip <Plus size={14} /></button>
+                  </div>
+                )}
+              </section>
+
+              <section className="atlas-ai-card">
+                <small>YOUR PERSONAL TRAVEL ASSISTANT</small>
+                <h2>Find Your Dream<br />Travel Destination</h2>
+                <p>Start with a place you've been dreaming of.</p>
+                <form onSubmit={e => {
+                  e.preventDefault();
+                  setDest(planner);
+                  setTitle(`Trip to ${planner}`);
+                  setOpen(true);
+                }}>
+                  <input placeholder="e.g. beautiful and cool beach"
+                    value={planner} onChange={e => setPlanner(e.target.value)} />
+                  <button aria-label="Plan destination"><ArrowUpRight /></button>
+                </form>
+              </section>
+
+              <section className="atlas-near" id="atlas-discover">
+                <div className="atlas-section-title"><h2>Near Destination</h2>
+                  <button onClick={() => nav("/app/discover")}>See all</button></div>
+                <div className="atlas-near-list">
+                  {destinations.slice(0, 2).map(d => (
+                    <article key={d[1]}>
+                      <img src={d[0]} alt={d[1]} />
+                      <div><b>{d[1]}</b><small>{d[2]}</small>
+                        <small><MapPin size={12} /> Popular destination</small>
+                        <small><Star size={12} /> Traveller favourite</small></div>
+                      <button onClick={() => {
+                        setDest(d[1]); setTitle(`Trip to ${d[1]}`); setOpen(true);
+                      }}>Plan <ArrowUpRight size={12} /></button>
+                    </article>
+                  ))}
+                </div>
+              </section>
+
+              <section className="atlas-calendar">
+                <div className="atlas-section-title">
+                  <div><h2>{today.toLocaleDateString("en-US", { month: "long", year: "numeric" })}</h2>
+                    <small>Your travel calendar</small></div>
+                  <button onClick={() => nav("/app/calendar")}>See calendar</button>
+                </div>
+                <div className="calendar-days">
+                  {["M", "T", "W", "T", "F", "S", "S"].map((d, i) => <b key={i}>{d}</b>)}
+                  {calendarCells.map((d, i) => <span key={i}
+                    className={d === today.getDate() ? "marked" : !d ? "muted" : ""}>{d || ""}</span>)}
+                </div>
+              </section>
+
+              <section className="atlas-location">
+                <div className="atlas-section-title"><h2>Location</h2>
+                  <small>Explore your destinations</small></div>
+                <div className="atlas-real-map">
+                  <iframe
+                    title="Map of your trip destinations"
+                    src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    allowFullScreen
+                  />
+                  <a
+                    className="atlas-map-open"
+                    href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Open map <ArrowUpRight size={14} />
+                  </a>
+                </div>
+              </section>
+
+              <section className="atlas-schedule">
+                <div className="atlas-section-title"><h2>My Schedule</h2>
+                  <button onClick={() => nav("/app/calendar")}>See all</button></div>
+                {upcoming.length ? upcoming.map(t => (
+                  <Link key={t._id} to={`/app/trip/${t._id}`} className="atlas-schedule-row">
+                    <img src={t.coverImage || P.mountain} alt={t.title} />
+                    <span><b>{t.title}</b>
+                      <small>{t.destinations?.map(d => d.name).join(" · ") || "Destination details pending"}</small>
+                      <small><CalendarDays size={12} />
+                        {t.startDate ? new Date(t.startDate).toLocaleDateString() : "Dates not set"}
+                        {t.endDate ? ` – ${new Date(t.endDate).toLocaleDateString()}` : ""}</small>
+                    </span><i>{t.members?.length || 1} <Users size={12} /></i>
+                  </Link>
+                )) : <div className="atlas-schedule-empty">Your upcoming trips will appear here.</div>}
+              </section>
+            </div>
+
+            <section className="atlas-all-trips" id="atlas-trips">
+              <div className="atlas-section-title"><div><small>YOUR COLLECTION</small>
+                <h2>All your trips</h2></div>
+                <button className="atlas-lime" onClick={() => setOpen(true)}>
+                  <Plus size={15} /> Create trip</button></div>
+              <div className="trip-grid">
+                {trips.filter(t => t.title.toLowerCase().includes(search.toLowerCase()))
+                  .map(t => (
+                    <Link key={t._id} className="trip-card" to={`/app/trip/${t._id}`}>
+                      <div style={{ backgroundImage: `url(${t.coverImage || P.mountain})` }}>
+                        <span>⌖ {t.destinations?.[0]?.name || "Your destination"}</span>
+                        <i><ArrowUpRight /></i></div>
+                      <section><small><CalendarDays /> {t.startDate ? new Date(t.startDate).toLocaleDateString() : "Dates to be decided"}</small>
+                        <h3>{t.title}</h3>
+                        <footer><span><Users /> {t.members?.length || 1} travellers</span>
+                          <span><Wallet /> ₹{Number(t.budget || 0).toLocaleString("en-IN")}</span></footer>
+                      </section>
+                    </Link>
+                  ))}
+              </div>
+              {!trips.length && <div className="atlas-schedule-empty">No trips yet. Create your first adventure above.</div>}
+              <JoinTrip onJoined={load} />
+            </section>
+          </>
+        )}
+      </main>
+
+      {open && <div className="shade">
+        <form className="dialog" onSubmit={create}>
+          <button type="button" className="close" onClick={() => setOpen(false)}>×</button>
+          <h2>Create a new trip</h2>
+          <p>Give this adventure a name. You can add details later.</p>
+          <label>Trip name<input required placeholder="Summer in the mountains"
+            value={title} onChange={e => setTitle(e.target.value)} /></label>
+          <label>Destinations<input placeholder="Ubud, Seminyak, Bali"
+            value={dest} onChange={e => setDest(e.target.value)} /></label>
+          <label>Start date<input type="date" value={startDate}
+            onChange={e => setStartDate(e.target.value)} /></label>
+          <label>End date<input type="date" min={startDate || undefined}
+            value={endDate} onChange={e => setEndDate(e.target.value)} /></label>
+          <label>Estimated budget<input type="number" min="0" placeholder="50000"
+            value={budget} onChange={e => setBudget(e.target.value)} /></label>
+          {message && <p className="error">{message}</p>}
+          <button className="btn green" disabled={busy}>
+            {busy ? "Creating…" : "Create trip"} <ArrowUpRight />
+          </button>
+        </form>
+      </div>}
+    </div>
+  );
+}
+
+function TripDetail() {
+  const { id } = useParams();
+  const nav = useNavigate();
+  const [trip, setTrip] = useState(null);
+  const [tab, setTab] = useState("Overview");
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+  const [text, setText] = useState("");
+  const [extra, setExtra] = useState("");
+  const [amount, setAmount] = useState("");
+  const [day, setDay] = useState("1");
+
+  async function load() {
+    try {
+      const { data } = await api.get("/trips/" + id);
+      setTrip(data);
+      setError("");
+    } catch (e) {
+      setError(e.response?.data?.message || "Could not load trip.");
+    }
+  }
+
+  useEffect(() => { load(); }, [id]);
+
+  async function add(path, body) {
+    try {
+      await api.post(`/trips/${id}/${path}`, body);
+      setText(""); setExtra(""); setAmount(""); setDay("1");
+      setMessage("Saved successfully.");
+      await load();
+    } catch (e) {
+      setMessage(e.response?.data?.message || "Could not save.");
+    }
+  }
+
+  async function updateChecklist(itemId, done) {
+    try {
+      await api.patch(`/trips/${id}/checklist/${itemId}`, { done });
+      await load();
+    } catch (e) {
+      setMessage(e.response?.data?.message || "Could not update checklist.");
+    }
+  }
+
+  async function changeRole(memberId, role) {
+    try {
+      await api.patch(`/trips/${id}/members/${memberId}`, { role });
+      await load();
+    } catch (e) {
+      setMessage(e.response?.data?.message || "Could not update member role.");
+    }
+  }
+
+  async function vote(pollId, optionId) {
+    try {
+      await api.post(`/trips/${id}/polls/${pollId}/vote`, { optionId });
+      await load();
+    } catch (e) {
+      setMessage(e.response?.data?.message || "Could not submit vote.");
+    }
+  }
+
+  if (error && !trip) {
+    return <div className="detail"><Link to="/app">← Back to trips</Link><p>{error}</p></div>;
+  }
+  if (!trip) return <div className="detail">Loading trip…</div>;
+
+  const tabs = ["Overview", "Itinerary", "Expenses", "Group & votes", "Travel vault"];
+  const totalExpenses = (trip.expenses || []).reduce((s, e) => s + Number(e.amount || 0), 0);
+
+  return (
+    <div className="detail">
+      <Link to="/app">← All trips</Link>
+      <div className="detail-hero" style={{
+        backgroundImage: `linear-gradient(90deg,#24133dcc,#24133d20),url(${trip.coverImage || P.mountain})`
+      }}>
+        <small>YOUR NEXT ADVENTURE</small>
+        <h1>{trip.title}</h1>
+        <p>⌖ {(trip.destinations || []).map(d => d.name).join(" · ") || "Destinations coming soon"}</p>
+      </div>
+
+      <nav className="tabs">
+        {tabs.map(x => <button key={x} className={tab === x ? "on" : ""}
+          onClick={() => setTab(x)}>{x}</button>)}
+      </nav>
+
+      {error && <p className="error">{error}</p>}
+      {message && <div className="atlas-notice">{message}
+        <button onClick={() => setMessage("")}>×</button></div>}
+
+      <div className="trip-owner-actions">
+        <button className="item-delete" onClick={async () => {
+          if (!window.confirm("Delete this trip permanently?")) return;
+          try {
+            await api.delete(`/trips/${id}`);
+            nav("/app");
+          } catch (e) {
+            setMessage(e.response?.data?.message || "Could not delete trip.");
+          }
+        }}><Trash2 size={15} /> Delete trip</button>
+      </div>
+
+      {tab === "Overview" && (
+        <div className="detail-grid">
+          <article>
+            <h2>Trip at a glance</h2>
+            <p><CalendarDays /> Dates <b>{trip.startDate ? new Date(trip.startDate).toLocaleDateString() : "Not set"} – {trip.endDate ? new Date(trip.endDate).toLocaleDateString() : "Not set"}</b></p>
+            <p><Wallet /> Budget <b>{trip.currency || "INR"} {Number(trip.budget || 0).toLocaleString()}</b></p>
+            <p><Users /> Travellers <b>{trip.members?.length || 1}</b></p>
+            <p><MapPin /> Stops <b>{trip.destinations?.length || 0}</b></p>
+          </article>
+          <article className="invite">
+            <h2>Better together.</h2>
+            <p>Share this code with your crew so they can join the trip.</p>
+            <strong>{trip.joinCode}</strong>
+            <button className="btn green" onClick={() => {
+              navigator.clipboard?.writeText(trip.joinCode || "");
+              setMessage("Join code copied.");
+            }}><Copy /> Copy join code</button>
+            <small>New members join as Viewers. Owners can promote them to Editors.</small>
+          </article>
+        </div>
+      )}
+
+      {tab === "Itinerary" && (
+        <article className="detail-panel">
+          <h2>Day-by-day itinerary</h2>
+          <form onSubmit={e => { e.preventDefault(); add("itinerary", { title: text, day: Number(day) || 1 }); }}>
+            <input required placeholder="Activity name" value={text} onChange={e => setText(e.target.value)} />
+            <input type="number" min="1" placeholder="Day #" value={day} onChange={e => setDay(e.target.value)} />
+            <button className="btn green">Add activity</button>
+          </form>
+          {(trip.itinerary || []).length ? trip.itinerary.map(i => (
+            <p className="detail-item" key={i._id}>
+              Day {i.day}: <b>{i.title}</b> {i.time} {i.location}
+            </p>
+          )) : <EmptyState title="No activities yet" text="Add your first activity above." />}
+        </article>
+      )}
+
+      {tab === "Expenses" && (
+        <article className="detail-panel">
+          <h2>Shared trip expenses</h2>
+          <p>Total recorded: <b>{trip.currency || "INR"} {totalExpenses.toLocaleString()}</b></p>
+          <form onSubmit={e => {
+            e.preventDefault();
+            add("expenses", { title: text, amount: Number(amount), category: extra || "Other" });
+          }}>
+            <input required placeholder="Expense name" value={text} onChange={e => setText(e.target.value)} />
+            <input type="number" min="0.01" step="0.01" required placeholder="Amount"
+              value={amount} onChange={e => setAmount(e.target.value)} />
+            <input placeholder="Category" value={extra} onChange={e => setExtra(e.target.value)} />
+            <button className="btn green">Add expense</button>
+          </form>
+          {(trip.expenses || []).map(e => (
+            <p className="detail-item" key={e._id}>
+              {e.title} — {trip.currency || "INR"} {Number(e.amount).toLocaleString()}
+              <small>{e.category}</small>
+            </p>
+          ))}
+          <button type="button" className="btn outline" onClick={async () => {
+            try {
+              const { data } = await api.get(`/trips/${id}/settlements`);
+              const rows = (data.members || []).map(m =>
+                `${m.name}: ${m.balance >= 0 ? "gets back" : "owes"} ${trip.currency || "INR"} ${Math.abs(m.balance).toFixed(2)}`
+              );
+              alert(rows.join("\n") + "\n\nNo money is transferred by TripMate.");
+            } catch (e) {
+              setMessage(e.response?.data?.message || "Settlement endpoint is not available in this backend.");
+            }
+          }}>Calculate suggested settlements</button>
+          <small>Suggested balances only. TripMate does not transfer money.</small>
+        </article>
+      )}
+
+      {tab === "Group & votes" && (
+        <div className="detail-grid">
+          <article>
+            <h2>Your travel crew</h2>
+            {(trip.members || []).map(m => {
+              const memberId = m.user?._id || m.user;
+              return <p className="memberline" key={String(memberId)}>
+                <Users /> {m.user?.name || "Member"} <small>{m.role}</small>
+                {m.role !== "owner" && <select aria-label="Member role"
+                  value={m.role} onChange={e => changeRole(memberId, e.target.value)}>
+                  <option value="viewer">Viewer</option>
+                  <option value="editor">Editor</option>
+                </select>}
+              </p>;
+            })}
+          </article>
+          <article>
+            <h2>Group decisions</h2>
+            <form onSubmit={e => {
+              e.preventDefault();
+              const options = extra.split(",").map(x => x.trim()).filter(Boolean);
+              if (options.length < 2) {
+                setMessage("Enter at least two poll options separated by commas.");
+                return;
+              }
+              add("polls", { question: text, options });
+            }}>
+              <input required placeholder="Poll question" value={text} onChange={e => setText(e.target.value)} />
+              <input required placeholder="Options separated by commas" value={extra} onChange={e => setExtra(e.target.value)} />
+              <button className="btn green">Create poll</button>
+            </form>
+            {(trip.polls || []).map(p => (
+              <div className="poll-card" key={p._id}>
+                <b>{p.question}</b>
+                {(p.options || []).map(o => (
+                  <button className="vote" key={o._id} onClick={() => vote(p._id, o._id)}>
+                    {o.label} · {(o.votes || []).length} votes
+                  </button>
+                ))}
+              </div>
+            ))}
+          </article>
+        </div>
+      )}
+
+      {tab === "Travel vault" && (
+        <div className="detail-grid">
+          <article>
+            <h2>Travel documents</h2>
+            <form onSubmit={e => {
+              e.preventDefault();
+              add("documents", { name: text, url: extra, category: "Travel document" });
+            }}>
+              <input required placeholder="Document name" value={text} onChange={e => setText(e.target.value)} />
+              <input required type="url" placeholder="https:// document link"
+                value={extra} onChange={e => setExtra(e.target.value)} />
+              <button className="btn green">Add link</button>
+            </form>
+            {(trip.documents || []).map(d => (
+              <p className="detail-item" key={d._id}>
+                <FileText /> <a href={d.url} target="_blank" rel="noreferrer">{d.name}</a>
+              </p>
+            ))}
+          </article>
+          <article>
+            <h2>Shared checklist</h2>
+            <form onSubmit={e => {
+              e.preventDefault();
+              add("checklist", { text });
+            }}>
+              <input required placeholder="Packing or prep item" value={text}
+                onChange={e => setText(e.target.value)} />
+              <button className="btn green">Add item</button>
+            </form>
+            {(trip.checklist || []).map(c => (
+              <label className="checkitem" key={c._id}>
+                <input type="checkbox" checked={!!c.done}
+                  onChange={e => updateChecklist(c._id, e.target.checked)} />
+                <span style={{ textDecoration: c.done ? "line-through" : "none" }}>{c.text}</span>
+              </label>
+            ))}
+          </article>
+        </div>
+      )}
+    </div>
+  );
+}
