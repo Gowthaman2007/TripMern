@@ -732,6 +732,11 @@ function Home({ user, setUser }) {
             </button>
           ))}
         </nav>
+        <div className="atlas-premium">
+          <span>♛</span><b>Go Premium</b>
+          <small>Unlock AI travel plans, price alerts &amp; more.</small>
+          <button type="button" onClick={() => setMessage("Premium features are coming soon.")}>Upgrade <ArrowUpRight size={13} /></button>
+        </div>
         <div className="atlas-side-bottom">
           <button onClick={() => {
             localStorage.removeItem("tm_token");
@@ -882,12 +887,6 @@ function Home({ user, setUser }) {
                 </div>
               </section>
 
-              <section className="atlas-insights">
-                <div><small>✦ TRIPMATE INSIGHTS</small><h3>Your journeys are taking shape</h3>
-                  <p>You've planned ₹{totalBudget.toLocaleString("en-IN")} across {trips.length} trips with {trips.reduce((sum, trip) => sum + (trip.members?.length || 1), 0)} travel buddies.</p></div>
-                <span><ArrowUpRight /></span>
-              </section>
-
               <section className="atlas-schedule">
                 <div className="atlas-section-title"><h2>My Schedule</h2>
                   <button onClick={() => nav("/app/calendar")}>See all</button></div>
@@ -904,6 +903,12 @@ function Home({ user, setUser }) {
                 )) : <div className="atlas-schedule-empty">Your upcoming trips will appear here.</div>}
               </section>
             </div>
+
+                          <section className="atlas-insights">
+                <div><small>✦ TRIPMATE INSIGHTS</small><h3>Your journeys are taking shape</h3>
+                  <p>You've planned ₹{totalBudget.toLocaleString("en-IN")} across {trips.length} trips with {trips.reduce((sum, trip) => sum + (trip.members?.length || 1), 0)} travel buddies.</p></div>
+                <span><ArrowUpRight /></span>
+              </section>
 
             <section className="atlas-all-trips" id="atlas-trips">
               <div className="atlas-section-title"><div><small>YOUR COLLECTION</small>
