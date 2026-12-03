@@ -1059,6 +1059,79 @@ button,input { font-family:inherit; }
   .atlas-near-list article>button {grid-column:2;justify-self:start;}
 }
 
+
+/* Overview reference-match refinements (scoped to the Home dashboard) */
+.atlas-workspace:has(> .atlas-art-panel) {
+  grid-template-columns:196px minmax(270px,338px) minmax(0,1fr);
+  background:linear-gradient(120deg,#fbf9ff 0%,#eee9ff 100%);
+}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-art-panel {
+  position:relative; min-height:calc(100vh - 12px); margin-right:12px;
+  padding:28px 24px 22px; border-radius:25px;
+  justify-content:flex-end; overflow:hidden;
+  background:linear-gradient(180deg,rgba(38,22,78,.06) 0%,rgba(35,20,72,.10) 35%,rgba(31,17,62,.88) 100%),
+    url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=90") center/cover no-repeat;
+}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-illustration {
+  inset:0; background:none;
+}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-art-copy { margin-top:auto; padding:0 4px 2px; }
+.atlas-workspace:has(> .atlas-art-panel) .atlas-art-copy h2 {
+  max-width:290px; margin:15px 0 12px; font-size:clamp(27px,2.2vw,36px);
+  line-height:1.12; letter-spacing:-.045em; font-style:italic;
+}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-art-copy p {
+  max-width:275px; margin-bottom:18px; font-size:12px; line-height:1.7;
+}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-art-copy>button {
+  min-height:44px; padding:0 19px; border-radius:28px;
+  background:#fff; color:#32147c; font-size:12px; font-weight:700;
+}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-art-stats {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
+  margin:22px -4px 0; padding-top:16px; border-top:1px solid #ffffff55;
+}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-art-stats>span {
+  min-width:0; display:grid; justify-items:center; gap:4px; color:#fff;
+  border-right:1px solid #ffffff45;
+}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-art-stats>span:last-child {border:0;}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-art-stats b {font-size:19px;line-height:1.1;}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-art-stats small {font-size:10px;color:#eee7ff;}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-main {
+  padding:24px 20px 28px; background:rgba(255,255,255,.72);
+}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-topbar {
+  align-items:center; gap:14px; margin-bottom:18px;
+}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-topbar h1 {font-size:clamp(21px,1.75vw,29px);}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-topbar p {font-size:12px;}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-stat-strip {gap:10px;padding:8px;}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-stat-tile {min-height:76px;padding:10px;gap:9px;}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-stat-tile b {font-size:20px;}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-grid {
+  grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr); gap:12px;
+}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-feature-card {
+  grid-template-columns:minmax(112px,44%) minmax(0,1fr) auto;
+}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-ai-card {
+  background:linear-gradient(145deg,#f4eaff,#e5d7ff);
+}
+.atlas-workspace:has(> .atlas-art-panel) .atlas-near,
+.atlas-workspace:has(> .atlas-art-panel) .atlas-calendar,
+.atlas-workspace:has(> .atlas-art-panel) .atlas-location,
+.atlas-workspace:has(> .atlas-art-panel) .atlas-schedule {
+  border-radius:20px; background:rgba(255,255,255,.88);
+}
+@media(max-width:1250px) {
+  .atlas-workspace:has(> .atlas-art-panel) {grid-template-columns:176px minmax(0,1fr);}
+  .atlas-workspace:has(> .atlas-art-panel) .atlas-art-panel {display:none;}
+}
+@media(max-width:850px) {
+  .atlas-workspace:has(> .atlas-art-panel) {grid-template-columns:1fr;}
+}
+
 /* =========================================================
    TRIPMATE PUBLIC LANDING PAGE
    Scoped to .landing so it never changes the signed-in app.
