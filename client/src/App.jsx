@@ -10,7 +10,8 @@ import {
   ArrowUpRight, Compass, LayoutDashboard, LogOut, Heart,
   FileText, Vote, Copy, Star, Bell, UserCircle, Trash2,
   CheckCircle2, Menu, X, ChevronLeft, ChevronRight, Settings,
-  Clock, Map, Share2
+  Clock, Map, Share2, Globe2, Mountain, Building2, Trees,
+  Umbrella, SlidersHorizontal
 } from "lucide-react";
 import api from "./api";
 
@@ -314,6 +315,8 @@ function AppPage({ page, user, setUser }) {
   const { trips, loading, error, refresh } = useTrips();
   const nav = useNavigate();
   const [query, setQuery] = useState("");
+  const [wishlistCategory, setWishlistCategory] = useState("All");
+  const [wishlistSort, setWishlistSort] = useState("recent");
   const [notice, setNotice] = useState("");
   const [wishlist, setWishlist] = useState(() => {
     try { return JSON.parse(localStorage.getItem("tm_wishlist") || "[]"); }
