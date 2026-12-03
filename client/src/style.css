@@ -2215,3 +2215,26 @@ button,input { font-family:inherit; }
   .shade { align-items: start !important; }
   .shade .dialog { margin: 0 auto !important; }
 }
+
+
+/* Trip creation modal: isolated portal layer */
+.trip-create-overlay{position:fixed!important;inset:0!important;z-index:2147483000!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:24px!important;overflow-y:auto!important;background:rgba(24,15,45,.62)!important;backdrop-filter:blur(9px)!important;-webkit-backdrop-filter:blur(9px)!important}
+.trip-create-overlay,.trip-create-overlay *{box-sizing:border-box!important}
+.trip-create-dialog{position:relative!important;display:block!important;width:min(100%,560px)!important;max-width:560px!important;max-height:calc(100dvh - 48px)!important;overflow-y:auto!important;margin:auto!important;padding:34px!important;border:1px solid rgba(255,255,255,.85)!important;border-radius:27px!important;background:#fff!important;color:#211744!important;box-shadow:0 30px 100px rgba(15,8,35,.32)!important;font-family:"Poppins",sans-serif!important}
+.trip-create-icon{width:48px;height:48px;display:grid;place-items:center;margin-bottom:16px;border-radius:15px;background:#f0e7ff;color:#7948c5}
+.trip-create-kicker{display:block;margin-bottom:7px;color:#8758c5;font-size:9px;font-weight:800;letter-spacing:.16em}
+.trip-create-dialog h2{margin:0 45px 8px 0!important;color:#211744!important;font-size:clamp(25px,4vw,31px)!important;line-height:1.15!important;font-weight:800!important;letter-spacing:-.05em!important}
+.trip-create-description{margin:0 0 23px!important;color:#817990!important;font-size:12px!important;line-height:1.7!important}
+.trip-create-close{position:absolute!important;top:22px!important;right:22px!important;width:38px!important;height:38px!important;display:grid!important;place-items:center!important;padding:0!important;border:1px solid #eee8f6!important;border-radius:50%!important;background:#faf8fd!important;color:#55446f!important;cursor:pointer!important}
+.trip-create-dialog label{display:block!important;width:100%!important;margin:0 0 15px!important;color:#34284f!important;font-size:11px!important;line-height:1.5!important;font-weight:700!important}
+.trip-create-dialog input{display:block!important;width:100%!important;min-width:0!important;height:47px!important;margin-top:7px!important;padding:0 13px!important;border:1px solid #e7e0f0!important;border-radius:12px!important;outline:none!important;background:#fcfbfe!important;color:#241b3d!important;font:500 12px "Poppins",sans-serif!important;box-shadow:none!important}
+.trip-create-dialog input:focus{border-color:#9564d2!important;background:#fff!important;box-shadow:0 0 0 3px rgba(149,100,210,.13)!important}
+.trip-create-date-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.trip-create-optional{color:#a29aac;font-weight:500}
+.trip-create-budget{position:relative}.trip-create-budget>span{position:absolute;left:14px;top:21px;color:#75658d;font-size:13px}.trip-create-budget input{padding-left:32px!important}
+.trip-create-submit{width:100%!important;min-height:49px!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;margin-top:7px!important;padding:0 18px!important;border:0!important;border-radius:25px!important;background:#d4f51e!important;color:#251f0d!important;font:800 12px "Poppins",sans-serif!important;cursor:pointer!important;transition:transform .18s,filter .18s!important}
+.trip-create-submit:hover{transform:translateY(-1px);filter:brightness(.97)}.trip-create-submit:disabled{opacity:.65;cursor:wait!important}
+.trip-create-error{margin:0 0 12px!important;padding:11px 13px!important;border-radius:10px!important;background:#fff0f0!important;color:#b42318!important;font-size:11px!important}
+.trip-create-footnote{display:block;margin-top:13px;text-align:center;color:#9991a5;font-size:9px}
+@media(max-width:600px){.trip-create-overlay{align-items:flex-end!important;padding:10px!important}.trip-create-dialog{width:100%!important;max-width:none!important;max-height:calc(100dvh - 20px)!important;padding:27px 20px 22px!important;border-radius:24px!important}.trip-create-date-grid{gap:10px}}
+@media(max-width:360px){.trip-create-date-grid{grid-template-columns:1fr;gap:0}.trip-create-dialog{padding:23px 16px 18px!important}}
