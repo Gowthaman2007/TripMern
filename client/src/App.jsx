@@ -393,16 +393,9 @@ function AppPage({ page, user, setUser }) {
               </div>
             </>}
 
-            {page === "trips" && <>
-              <PageHeading title={`${trips.length} trips`}
-                text="Create, open and manage your travel plans." />
-              <div className="atlas-page-search"><Search />
-                <input value={query} onChange={e => setQuery(e.target.value)}
-                  placeholder="Search your trips…" />
-              </div>
-              <TripCards trips={filtered} />
-              <JoinTrip onJoined={refresh} />
-            </>}
+            {page === "trips" && <TripsDashboard
+              trips={trips} filteredTrips={filtered} query={query}
+              setQuery={setQuery} navigate={nav} onJoined={refresh} />}
 
             {page === "groups" && <>
               <PageHeading title="Trips shared with your crew"
@@ -554,6 +547,124 @@ function TripCards({ trips, showMembers = false }) {
     </div>
   ) : <EmptyState title="No trips found"
     text="Create a trip or join one using its invitation code." />;
+}
+
+function TripsDashboard({ trips, filteredTrips, query, setQuery, navigate, onJoined }) {
+  const totalBudget = trips.reduce((sum, trip) => sum + Number(trip.budget || 0), 0);
+  const travellerCount = trips.reduce((sum, trip) => sum + (trip.members?.length || 1), 0);
+  const upcomingCount = trips.filter(trip =>
+    trip.startDate && new Date(trip.startDate).setHours(23,59,59,999) >= Date.now()
+  ).length;
+  const featured = trips[0];
+  const formatMoney = value => new Intl.NumberFormat("en-IN", {
+    style: "currency", currency: "INR", maximumFractionDigits: 0
+  }).format(Number(value || 0));
+  const formatDate = value => value
+    ? new Date(value).toLocaleDateString("en-IN", { day:"numeric", month:"short", year:"numeric" })
+    : "Dates not set";
+
+  return (
+    <section className="trips-page">
+      <div className="trips-welcome">
+        <div>
+          <span className="trips-eyebrow">YOUR JOURNEYS, ALL IN ONE PLACE</span>
+          <h2>Every trip has a story.<br /><em>Make yours unforgettable.</em></h2>
+          <p>Keep your destinations, travel dates, people and budgets beautifully organised.</p>
+          <button className="trips-primary" onClick={() => navigate("/app")}>
+            <Plus size={17} /> Plan a new trip <ArrowUpRight size={16} />
+          </button>
+        </div>
+        <div className="trips-welcome-art" aria-hidden="true">
+          <span className="trips-orbit trips-orbit-one" />
+          <span className="trips-orbit trips-orbit-two" />
+          <Plane size={44} strokeWidth={1.35} />
+          <span className="trips-art-caption">THE WORLD IS WAITING</span>
+        </div>
+      </div>
+
+      <div className="trips-metrics">
+        <article className="trips-metric trips-metric-purple">
+          <span><Plane /></span><div><b>{trips.length}</b><small>Total trips</small></div>
+        </article>
+        <article className="trips-metric trips-metric-peach">
+          <span><CalendarDays /></span><div><b>{upcomingCount}</b><small>Upcoming</small></div>
+        </article>
+        <article className="trips-metric trips-metric-blue">
+          <span><Users /></span><div><b>{travellerCount}</b><small>Travelers</small></div>
+        </article>
+        <article className="trips-metric trips-metric-green">
+          <span><Wallet /></span><div><b>{formatMoney(totalBudget)}</b><small>Planned budget</small></div>
+        </article>
+      </div>
+
+      {featured && (
+        <section className="trips-featured">
+          <div className="trips-section-heading">
+            <div><span className="trips-eyebrow">PICK UP WHERE YOU LEFT OFF</span><h3>Featured trip</h3></div>
+            <button onClick={() => navigate(`/app/trip/${featured._id}`)}>View trip <ArrowUpRight size={15} /></button>
+          </div>
+          <div className="trips-featured-card">
+            <img src={featured.coverImage || P.mountain} alt={featured.title || "Featured destination"} />
+            <div className="trips-featured-copy">
+              <span className="trips-status"><i /> {featured.startDate ? "TRIP PLANNED" : "READY TO PLAN"}</span>
+              <h2>{featured.title}</h2>
+              <p><MapPin size={15} /> {(featured.destinations || []).map(d => d.name).filter(Boolean).join(" · ") || "Choose your destinations"}</p>
+              <p><CalendarDays size={15} /> {formatDate(featured.startDate)}{featured.endDate ? ` – ${formatDate(featured.endDate)}` : ""}</p>
+              <div className="trips-featured-bottom">
+                <span><Users size={15} /> {featured.members?.length || 1} travelers</span>
+                <b>{formatMoney(featured.budget)}</b>
+                <button onClick={() => navigate(`/app/trip/${featured._id}`)}>Open trip <ArrowUpRight size={15} /></button>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      <div className="trips-collection-heading">
+        <div><span className="trips-eyebrow">YOUR COLLECTION</span><h3>All your trips <small>{filteredTrips.length}</small></h3></div>
+        <label className="trips-search"><Search size={17} /><input
+          value={query} onChange={e => setQuery(e.target.value)}
+          placeholder="Search trips or destinations…" /><kbd>⌘ K</kbd></label>
+      </div>
+
+      {filteredTrips.length ? (
+        <div className="trips-card-grid">
+          {filteredTrips.map((trip, index) => (
+            <article className="trips-card" key={trip._id}>
+              <div className="trips-card-image">
+                <img src={trip.coverImage || P.mountain} alt={trip.title || "Trip destination"} />
+                <span className="trips-card-index">{String(index + 1).padStart(2,"0")}</span>
+                <span className="trips-card-budget">{formatMoney(trip.budget)}</span>
+              </div>
+              <div className="trips-card-content">
+                <span className="trips-card-destination"><MapPin size={13} />
+                  {(trip.destinations || []).map(d => d.name).filter(Boolean).join(" · ") || "Destination to be planned"}
+                </span>
+                <h4>{trip.title}</h4>
+                <div className="trips-card-meta">
+                  <span><CalendarDays size={14} /> {formatDate(trip.startDate)}</span>
+                  <span><Users size={14} /> {trip.members?.length || 1} travelers</span>
+                </div>
+                <button className="trips-card-open" onClick={() => navigate(`/app/trip/${trip._id}`)}>
+                  Explore trip <ArrowUpRight size={15} />
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <div className="trips-empty">
+          <span><Compass size={27} /></span>
+          <h3>{query ? "No matching trips" : "Your next adventure starts here"}</h3>
+          <p>{query ? "Try another trip name or destination." : "Create your first trip or join a friend using an invitation code."}</p>
+          {query
+            ? <button onClick={() => setQuery("")}>Clear search</button>
+            : <button onClick={() => navigate("/app")}>Start planning <ArrowUpRight size={15} /></button>}
+        </div>
+      )}
+      <div className="trips-join-wrap"><JoinTrip onJoined={onJoined} /></div>
+    </section>
+  );
 }
 
 function JoinTrip({ onJoined }) {
