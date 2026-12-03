@@ -12,7 +12,7 @@ import {
   FileText, Vote, Copy, Star, Bell, UserCircle, Trash2,
   CheckCircle2, Menu, X, ChevronLeft, ChevronRight, Settings,
   Clock, Map, Share2, Globe2, Mountain, Building2, Trees,
-  Umbrella, SlidersHorizontal
+  Umbrella, SlidersHorizontal, ChartNoAxesCombined
 } from "lucide-react";
 import api from "./api";
 
@@ -384,24 +384,7 @@ function AppPage({ page, user, setUser }) {
 
             {page === "votes" && <VotesDashboard trips={trips} navigate={nav} /> }
 
-            {page === "expenses" && <>
-              <div className="atlas-stat-row">
-                <Stat label="Trips" value={trips.length} />
-                <Stat label="Recorded expenses"
-                  value={trips.reduce((n, t) => n + (t.expenses?.length || 0), 0)} />
-                <Stat label="Total recorded"
-                  value={trips.reduce((n, t) => n +
-                    (t.expenses || []).reduce((s, e) => s + Number(e.amount || 0), 0), 0)
-                    .toLocaleString("en-IN")} />
-              </div>
-              <PageHeading title="Expense records"
-                text="Open a trip to add expenses and review suggested splits." />
-              {trips.map(t => <ListCard key={t._id} title={t.title}
-                detail={`${t.expenses?.length || 0} expenses · ${t.currency || "INR"} ${
-                  (t.expenses || []).reduce((s, e) => s + Number(e.amount || 0), 0).toLocaleString()
-                }`}
-                action="Manage expenses" onClick={() => nav(`/app/trip/${t._id}`)} />)}
-            </>}
+            {page === "expenses" && <ExpensesDashboard trips={trips} navigate={nav} />}
 
             {page === "calendar" && <>
               <PageHeading title="Upcoming and past journeys"
@@ -460,6 +443,44 @@ function AppPage({ page, user, setUser }) {
 function PageHeading({ title, text }) {
   return <div className="atlas-page-heading"><h2>{title}</h2><p>{text}</p></div>;
 }
+
+function ExpensesDashboard({ trips, navigate }) {
+  const currency = trips[0]?.currency || "INR";
+  const money = value => new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 }).format(value || 0);
+  const total = trips.reduce((sum, trip) => sum + (trip.expenses || []).reduce((n, e) => n + Number(e.amount || 0), 0), 0);
+  const count = trips.reduce((sum, trip) => sum + (trip.expenses?.length || 0), 0);
+  const budgets = trips.reduce((sum, trip) => sum + Number(trip.budget || 0), 0);
+  const activeTrips = trips.filter(t => (t.expenses || []).length || Number(t.budget || 0) > 0);
+  return <section className="expense-dashboard">
+    <div className="expense-welcome"><div>
+      <span className="expense-eyebrow">TRAVEL MONEY, MADE SIMPLE</span>
+      <h2>Know where every<br/><em>rupee goes.</em></h2>
+      <p>Keep shared costs organised, track trip budgets and make group spending easier to understand.</p>
+      <button onClick={() => trips[0] && navigate(`/app/trip/${trips[0]._id}`)}>Add an expense <ArrowUpRight size={15}/></button>
+    </div><div className="expense-welcome-art"><div className="expense-orbit">₹</div><span>PLAN · TRACK · SHARE</span></div></div>
+    <div className="expense-metrics">
+      <article><span className="expense-metric-icon violet"><Wallet size={19}/></span><small>Total spent</small><b>{currency} {money(total)}</b><p>Across all your trips</p></article>
+      <article><span className="expense-metric-icon lime"><FileText size={19}/></span><small>Recorded expenses</small><b>{count}</b><p>Individual cost entries</p></article>
+      <article><span className="expense-metric-icon peach"><Plane size={19}/></span><small>Trips tracked</small><b>{trips.length}</b><p>Your travel plans</p></article>
+      <article><span className="expense-metric-icon blue"><ChartNoAxesCombined size={19}/></span><small>Planned budgets</small><b>{currency} {money(budgets)}</b><p>Combined trip budgets</p></article>
+    </div>
+    <div className="expense-section-heading"><div><span className="expense-eyebrow">YOUR TRAVEL BREAKDOWN</span><h2>Expense records</h2><p>Choose a trip to add costs, review spending and calculate suggested splits.</p></div><span className="expense-count">{trips.length} {trips.length === 1 ? "trip" : "trips"}</span></div>
+    {activeTrips.length ? <div className="expense-trip-grid">{trips.map(t => {
+      const spent = (t.expenses || []).reduce((sum, e) => sum + Number(e.amount || 0), 0);
+      const budget = Number(t.budget || 0);
+      const percent = budget > 0 ? Math.min(100, Math.round(spent / budget * 100)) : 0;
+      return <article className="expense-trip-card" key={t._id}>
+        <div className="expense-trip-top"><span><Wallet size={18}/></span><small>{t.currency || "INR"} SPENDING</small><b>{(t.expenses || []).length} entries</b></div>
+        <h3>{t.title}</h3><p className="expense-trip-destination">{(t.destinations || []).map(d => d.name).join(" · ") || "Destinations not added yet"}</p>
+        <div className="expense-trip-total"><small>Total recorded</small><strong>{t.currency || "INR"} {money(spent)}</strong></div>
+        {budget > 0 ? <div className="expense-budget"><div><span>Budget used</span><b>{percent}%</b></div><div className="expense-progress"><i style={{width:percent+"%"}}/></div><small>{t.currency || "INR"} {money(Math.max(0,budget-spent))} remaining of {money(budget)}</small></div> : <div className="expense-no-budget">No trip budget set</div>}
+        <button onClick={() => navigate(`/app/trip/${t._id}`)}>Manage expenses <ArrowUpRight size={15}/></button>
+      </article>;
+    })}</div> : <div className="expense-empty"><span><Wallet size={25}/></span><h3>No expense activity yet</h3><p>Create a trip budget or add your first expense to see your travel spending here.</p><button onClick={() => navigate("/app/trips")}>View my trips <ArrowUpRight size={15}/></button></div>}
+    <div className="expense-tip"><span>✦</span><div><b>A little tip</b><p>Add expenses inside each trip to keep group costs together. You can also calculate suggested settlements without transferring money through TripMate.</p></div></div>
+  </section>;
+}
+
 
 
 function DiscoverPage({ query, setQuery, wishlist, saveWish, navigate }) {
