@@ -2621,3 +2621,111 @@ button,input { font-family:inherit; }
   .page-profile .profile-form-actions { align-items: stretch; flex-direction: column; }
   .page-profile .profile-save-button { width: 100%; }
 }
+
+
+/* ===== Higher contrast + illustrated section banners ===== */
+:root {
+  --atlas-lav: #e7e0f7;
+  --atlas-purple: #6032b6;
+  --atlas-ink: #17113b;
+  --atlas-muted: #5f5872;
+  --atlas-lime: #c6ed24;
+  --atlas-line: #dcd3ed;
+}
+body { background:#e7e0f7; color:#17113b; }
+.atlas-workspace { background:linear-gradient(125deg,#e8e1f6 0%,#ddd4ef 100%); }
+.atlas-sidebar { background:#fff; border-right-color:#ded5ed; }
+.atlas-main { background:#f4f0fa; }
+.atlas-topbar p, .atlas-page-heading p { color:#5f5872; }
+.atlas-user small { color:#625b70; }
+.atlas-page-content { color:#21183f; }
+.atlas-page-content p, .atlas-page-content small { color:inherit; }
+.atlas-page-content .atlas-empty { color:#5e5670; }
+.atlas-page-content article,
+.atlas-page-content .groups-card,
+.atlas-page-content .votes-card,
+.atlas-page-content .expense-trip-card,
+.atlas-page-content .calendar-trip-card,
+.atlas-page-content .notification-card,
+.atlas-page-content .vault-trip-card { box-shadow:0 10px 28px rgba(54,34,91,.09); }
+
+/* Shared scenic banner treatment. Individual images are selected per section. */
+.groups-hero, .votes-hero, .expense-welcome, .calendar-hero,
+.vault-hero, .notifications-hero, .trips-welcome, .discover-hero {
+  position:relative;
+  overflow:hidden;
+  isolation:isolate;
+  border-radius:24px;
+  background-size:cover;
+  background-position:center;
+  box-shadow:0 14px 34px rgba(47,28,85,.16);
+}
+.groups-hero::before, .votes-hero::before, .expense-welcome::before,
+.calendar-hero::before, .vault-hero::before, .notifications-hero::before,
+.trips-welcome::before, .discover-hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(90deg,rgba(30,17,63,.91) 0%,rgba(40,24,77,.76) 45%,rgba(45,28,81,.10) 100%);
+}
+.groups-hero-copy, .votes-hero-copy, .expense-welcome > div:first-child,
+.calendar-hero-copy, .vault-hero-copy, .notifications-hero-copy,
+.trips-welcome > div:first-child, .discover-hero-copy {
+  position:relative;
+  z-index:2;
+  color:#fff !important;
+}
+.groups-hero-copy h2, .votes-hero-copy h2, .expense-welcome h2,
+.calendar-hero-copy h2, .vault-hero-copy h2, .notifications-hero-copy h2,
+.trips-welcome h2, .discover-hero-copy h2 { color:#fff !important; }
+.groups-hero-copy p, .votes-hero-copy p, .expense-welcome p,
+.calendar-hero-copy p, .vault-hero-copy p, .notifications-hero-copy p,
+.trips-welcome p, .discover-hero-copy p { color:#f1eaff !important; }
+.groups-eyebrow, .votes-eyebrow, .expense-eyebrow,
+.calendar-kicker, .vault-eyebrow, .notifications-kicker,
+.trips-eyebrow, .discover-kicker { color:#e4d3ff !important; }
+.groups-hero-art, .votes-hero-art, .expense-welcome-art,
+.calendar-hero-art, .vault-visual, .notifications-hero-art,
+.trips-welcome-art { position:relative; z-index:1; }
+.groups-hero { background-image:url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85"); }
+.votes-hero { background-image:url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1800&q=85"); }
+.expense-welcome { background-image:url("https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1800&q=85"); }
+.calendar-hero { background-image:url("https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1800&q=85"); }
+.vault-hero { background-image:url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85"); }
+.notifications-hero { background-image:url("https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=85"); }
+.trips-welcome { background-image:url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85"); }
+.discover-hero { background-image:url("https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1800&q=85"); }
+.groups-hero-art, .votes-hero-art, .expense-welcome-art,
+.calendar-hero-art, .vault-visual, .notifications-hero-art,
+.trips-welcome-art { filter:drop-shadow(0 10px 24px rgba(13,8,31,.2)); }
+
+/* Improve muted text contrast and card separation throughout inner pages. */
+.atlas-page-content .groups-section-head p,
+.atlas-page-content .votes-section-head p,
+.atlas-page-content .expense-section-heading p,
+.atlas-page-content .calendar-section-title p,
+.atlas-page-content .vault-section-heading p,
+.atlas-page-content .notifications-section-heading p,
+.atlas-page-content .groups-card-meta,
+.atlas-page-content .votes-card-meta,
+.atlas-page-content .expense-trip-destination,
+.atlas-page-content .calendar-trip-info p,
+.atlas-page-content .notification-card p,
+.atlas-page-content .vault-card-content p {
+  color:#625a73;
+}
+.atlas-page-content button:not(.atlas-lime) { transition:transform .2s ease, box-shadow .2s ease, background .2s ease; }
+.atlas-page-content button:hover { transform:translateY(-2px); }
+@media (max-width:700px) {
+  .groups-hero, .votes-hero, .expense-welcome, .calendar-hero,
+  .vault-hero, .notifications-hero, .trips-welcome, .discover-hero {
+    border-radius:18px;
+    background-position:center;
+  }
+  .groups-hero::before, .votes-hero::before, .expense-welcome::before,
+  .calendar-hero::before, .vault-hero::before, .notifications-hero::before,
+  .trips-welcome::before, .discover-hero::before {
+    background:linear-gradient(90deg,rgba(30,17,63,.9),rgba(40,24,77,.48));
+  }
+}
