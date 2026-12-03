@@ -2075,3 +2075,143 @@ button,input { font-family:inherit; }
 @media(max-width:850px){.votes-grid{gap:12px}.votes-hero{min-height:245px}}
 @media(max-width:620px){.votes-hero{grid-template-columns:1fr;min-height:0;padding:25px 22px}.votes-hero-art{position:absolute;right:0;bottom:0;width:135px;height:120px;opacity:.35;pointer-events:none}.votes-hero-copy{max-width:85%}.votes-hero h2{font-size:32px}.votes-stats{grid-template-columns:1fr;gap:8px}.votes-stats article{min-height:67px}.votes-section-head{align-items:flex-start;flex-direction:column}.votes-grid{grid-template-columns:1fr}}
 @media(max-width:380px){.votes-hero-copy{max-width:100%}.votes-hero-art{display:none}.votes-card-body{padding:13px}}
+
+
+
+/* Create-trip dialog — responsive modal */
+.shade {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 1000 !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 22px !important;
+  overflow-y: auto !important;
+  background: rgba(22, 14, 43, .58) !important;
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  box-sizing: border-box !important;
+}
+.shade, .shade * { box-sizing: border-box; }
+.shade .dialog {
+  position: relative !important;
+  width: min(100%, 540px) !important;
+  max-width: 540px !important;
+  max-height: min( calc(100dvh - 44px), 820px ) !important;
+  overflow-y: auto !important;
+  margin: auto !important;
+  padding: clamp(23px, 4vw, 38px) !important;
+  border: 1px solid rgba(255,255,255,.8) !important;
+  border-radius: 26px !important;
+  background: #fff !important;
+  color: #211744 !important;
+  box-shadow: 0 28px 90px rgba(20, 10, 45, .28) !important;
+  font-family: "Poppins", sans-serif !important;
+}
+.shade .dialog .close {
+  position: absolute !important;
+  top: 16px !important;
+  right: 16px !important;
+  width: 36px !important;
+  height: 36px !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 0 !important;
+  border: 1px solid #eee8f6 !important;
+  border-radius: 50% !important;
+  background: #f8f5fc !important;
+  color: #55446f !important;
+  font-size: 22px !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+}
+.shade .dialog h2 {
+  max-width: calc(100% - 42px) !important;
+  margin: 0 0 9px !important;
+  color: #211744 !important;
+  font-size: clamp(24px, 3vw, 30px) !important;
+  line-height: 1.18 !important;
+  font-weight: 800 !important;
+  letter-spacing: -.045em !important;
+}
+.shade .dialog > p:not(.error) {
+  margin: 0 0 25px !important;
+  color: #817990 !important;
+  font-size: 12px !important;
+  line-height: 1.7 !important;
+}
+.shade .dialog label {
+  display: block !important;
+  width: 100% !important;
+  margin: 0 0 16px !important;
+  color: #34284f !important;
+  font-size: 11px !important;
+  line-height: 1.5 !important;
+  font-weight: 700 !important;
+}
+.shade .dialog input {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: 47px !important;
+  margin-top: 7px !important;
+  padding: 0 14px !important;
+  border: 1px solid #e7e0f0 !important;
+  border-radius: 12px !important;
+  outline: none !important;
+  background: #fcfbfe !important;
+  color: #241b3d !important;
+  font-family: "Poppins", sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+  transition: border-color .18s, box-shadow .18s, background .18s !important;
+}
+.shade .dialog input::placeholder { color: #aaa3b5 !important; opacity: 1; }
+.shade .dialog input:focus {
+  border-color: #9564d2 !important;
+  background: #fff !important;
+  box-shadow: 0 0 0 3px rgba(149,100,210,.13) !important;
+}
+.shade .dialog .btn.green {
+  width: 100% !important;
+  min-height: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 9px !important;
+  margin-top: 7px !important;
+  padding: 0 18px !important;
+  border: 0 !important;
+  border-radius: 25px !important;
+  background: #d4f51e !important;
+  color: #251f0d !important;
+  font-family: "Poppins", sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  cursor: pointer !important;
+}
+.shade .dialog .btn.green:hover { filter: brightness(.97); transform: translateY(-1px); }
+.shade .dialog .btn.green:disabled { opacity: .65; cursor: wait !important; }
+.shade .dialog .error {
+  margin: 0 0 12px !important;
+  padding: 11px 13px !important;
+  border-radius: 10px !important;
+  background: #fff0f0 !important;
+  color: #b42318 !important;
+  font-size: 11px !important;
+}
+@media (max-width: 560px) {
+  .shade { place-items: end center !important; padding: 10px !important; }
+  .shade .dialog {
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: calc(100dvh - 20px) !important;
+    padding: 26px 20px 22px !important;
+    border-radius: 23px !important;
+  }
+}
+@media (max-height: 620px) {
+  .shade { align-items: start !important; }
+  .shade .dialog { margin: 0 auto !important; }
+}
