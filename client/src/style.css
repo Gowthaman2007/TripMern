@@ -1865,3 +1865,85 @@ button,input { font-family:inherit; }
  .wishlist-stat{padding:9px}
  .wishlist-stat b{font-size:19px}
 }
+
+
+/* My Trips — TripMate reference-inspired responsive experience */
+.trips-page,.trips-page *{box-sizing:border-box}
+.trips-page{width:100%;min-width:0;padding:4px 0 42px;color:#211744;font-family:"Poppins",sans-serif}
+.trips-welcome{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(190px,.8fr);align-items:center;min-height:235px;overflow:hidden;margin:0 0 17px;padding:clamp(23px,3vw,38px);border-radius:25px;background:linear-gradient(112deg,#5541b5 0%,#8262ca 52%,#d99ac0 100%);color:#fff;box-shadow:0 14px 32px #42247718}
+.trips-welcome:after{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(circle at 80% 22%,#ffffff44,transparent 30%),linear-gradient(90deg,transparent 45%,#27134a20)}
+.trips-welcome h2{margin:7px 0 10px;color:#fff;font-size:clamp(26px,2.7vw,38px);line-height:1.12;font-weight:800;letter-spacing:-.055em}
+.trips-welcome h2 em{color:#f1dcff;font-style:italic}
+.trips-welcome p{max-width:510px;margin:0;color:#f5efff;font-size:12px;line-height:1.7}
+.trips-eyebrow{display:block;color:#8252c4;font-size:9px;line-height:1.5;font-weight:800;letter-spacing:.15em}
+.trips-welcome .trips-eyebrow{color:#f0e6ff}
+.trips-primary{display:inline-flex;align-items:center;gap:8px;min-height:41px;margin-top:17px;padding:0 16px;border:0;border-radius:24px;background:#fff;color:#4e2a91;font:700 11px "Poppins",sans-serif;cursor:pointer;box-shadow:0 5px 16px #28104720;transition:transform .2s}
+.trips-primary:hover{transform:translateY(-2px)}
+.trips-welcome-art{position:relative;justify-self:center;width:min(100%,250px);height:170px;display:grid;place-items:center;color:#fff}
+.trips-welcome-art>svg{z-index:2;transform:rotate(-12deg);filter:drop-shadow(0 7px 10px #2c174d40)}
+.trips-orbit{position:absolute;width:155px;height:155px;border:1px solid #ffffff70;border-radius:50%;transform:rotate(-24deg) scaleY(.48)}
+.trips-orbit-one{width:220px;height:220px}
+.trips-orbit-two{width:180px;height:180px;transform:rotate(38deg) scaleY(.48)}
+.trips-art-caption{position:absolute;bottom:0;font-size:8px;font-weight:800;letter-spacing:.2em;color:#f5eaff}
+.trips-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-bottom:20px}
+.trips-metric{display:flex;align-items:center;gap:12px;min-width:0;min-height:78px;padding:13px 15px;border:1px solid #fff;border-radius:18px;background:#fff;box-shadow:0 7px 22px #30204f08}
+.trips-metric>span{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:50%}
+.trips-metric>span svg{width:21px;height:21px}
+.trips-metric b,.trips-metric small{display:block}
+.trips-metric b{font-size:clamp(17px,1.7vw,23px);line-height:1.15;font-weight:800;letter-spacing:-.045em;overflow-wrap:anywhere}
+.trips-metric small{margin-top:4px;color:#6f6880;font-size:10px}
+.trips-metric-purple{background:linear-gradient(110deg,#f0e6ff,#faf5ff)}.trips-metric-purple>span{background:#e7d5ff;color:#6027b5}
+.trips-metric-peach{background:linear-gradient(110deg,#fff0e8,#fff8f5)}.trips-metric-peach>span{background:#ffe2d4;color:#a34c24}
+.trips-metric-blue{background:linear-gradient(110deg,#eaf4ff,#f5f8ff)}.trips-metric-blue>span{background:#dceeff;color:#315d9b}
+.trips-metric-green{background:linear-gradient(110deg,#f0f9df,#f8fbea)}.trips-metric-green>span{background:#e3f7c4;color:#58930d}
+.trips-featured{margin-bottom:23px;padding:17px;border:1px solid #eee8f6;border-radius:22px;background:#fff;box-shadow:0 8px 24px #30204f08}
+.trips-section-heading,.trips-collection-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:13px}
+.trips-section-heading h3,.trips-collection-heading h3{margin:3px 0 0;color:#211744;font-size:19px;font-weight:800;letter-spacing:-.04em}
+.trips-section-heading>button{display:flex;align-items:center;gap:5px;border:0;background:transparent;color:#6234a7;font:700 10px "Poppins",sans-serif;cursor:pointer}
+.trips-featured-card{display:grid;grid-template-columns:minmax(190px,42%) minmax(0,1fr);gap:20px;align-items:center;padding:10px;border:1px solid #eee8f6;border-radius:18px;background:#fff}
+.trips-featured-card>img{width:100%;height:205px;display:block;object-fit:cover;border-radius:13px}
+.trips-featured-copy{min-width:0;padding:7px 10px 7px 0}
+.trips-status{display:inline-flex;align-items:center;gap:6px;color:#6b48aa;font-size:8px;font-weight:800;letter-spacing:.12em}
+.trips-status i{width:7px;height:7px;border-radius:50%;background:#b9ed26}
+.trips-featured-copy h2{margin:8px 0;color:#1e1838;font-size:clamp(19px,2vw,26px);line-height:1.2;font-weight:800;letter-spacing:-.045em}
+.trips-featured-copy>p{display:flex;align-items:center;gap:7px;margin:7px 0;color:#77718b;font-size:11px;line-height:1.5}
+.trips-featured-copy>p svg{flex:0 0 auto;color:#7545bb}
+.trips-featured-bottom{display:flex;align-items:center;flex-wrap:wrap;gap:13px;margin-top:15px;padding-top:13px;border-top:1px solid #eee9f5}
+.trips-featured-bottom>span{display:flex;align-items:center;gap:6px;color:#6f6880;font-size:10px}
+.trips-featured-bottom>b{margin-left:auto;color:#20183c;font-size:16px;font-weight:800}
+.trips-featured-bottom>button{display:flex;align-items:center;gap:7px;min-height:35px;padding:0 13px;border:0;border-radius:20px;background:#d4f51e;color:#211d10;font:700 10px "Poppins",sans-serif;cursor:pointer}
+.trips-collection-heading{margin:0 0 14px}
+.trips-collection-heading h3 small{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:5px;padding:0 6px;border-radius:14px;background:#eee5ff;color:#6939b0;font-size:10px;vertical-align:2px}
+.trips-search{height:43px;flex:0 1 330px;min-width:180px;display:flex;align-items:center;gap:9px;padding:0 13px;border:1px solid #e8e0f5;border-radius:24px;background:#fff;color:#6e48ad}
+.trips-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#211744;font:500 11px "Poppins",sans-serif}
+.trips-search kbd{flex:0 0 auto;padding:3px 6px;border:1px solid #eee8f5;border-radius:5px;color:#9991a8;font:10px "Poppins",sans-serif}
+.trips-card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.trips-card{min-width:0;overflow:hidden;border:1px solid #eee8f6;border-radius:20px;background:#fff;box-shadow:0 8px 24px #30204f08;transition:transform .2s,box-shadow .2s}
+.trips-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #30204f14}
+.trips-card-image{position:relative;height:clamp(135px,13vw,185px);overflow:hidden;background:#eee8f8}
+.trips-card-image:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#130c2c65)}
+.trips-card-image img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s}
+.trips-card:hover .trips-card-image img{transform:scale(1.04)}
+.trips-card-index,.trips-card-budget{position:absolute;z-index:1;bottom:12px;color:#fff;font-size:10px;font-weight:700}
+.trips-card-index{left:13px;opacity:.85;letter-spacing:.12em}
+.trips-card-budget{right:12px;padding:6px 9px;border:1px solid #ffffff55;border-radius:18px;background:#21174475;backdrop-filter:blur(8px)}
+.trips-card-content{padding:14px}
+.trips-card-destination{display:flex;align-items:center;gap:5px;min-height:17px;color:#796f8c;font-size:9px;line-height:1.4}
+.trips-card-destination svg{flex:0 0 auto;color:#7749b8}
+.trips-card-content h4{margin:7px 0 11px;color:#20183c;font-size:16px;line-height:1.3;font-weight:800;letter-spacing:-.035em;overflow-wrap:anywhere}
+.trips-card-meta{display:flex;flex-wrap:wrap;gap:11px;padding-bottom:13px;border-bottom:1px solid #f0ebf6}
+.trips-card-meta span{display:flex;align-items:center;gap:5px;color:#77718b;font-size:9px}
+.trips-card-meta svg{color:#7650ad}
+.trips-card-open{width:100%;min-height:37px;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:20px;background:#f0e8ff;color:#5d329f;font:700 10px "Poppins",sans-serif;cursor:pointer;transition:background .2s}
+.trips-card-open:hover{background:#e5d5ff}
+.trips-empty{min-height:260px;padding:35px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px dashed #d9c9ee;border-radius:22px;background:linear-gradient(135deg,#fff,#f7f1ff)}
+.trips-empty>span{width:57px;height:57px;display:grid;place-items:center;border-radius:50%;background:#eee3ff;color:#7134c3}
+.trips-empty h3{margin:14px 0 6px;color:#211744;font-size:18px;font-weight:800}
+.trips-empty p{max-width:390px;margin:0 0 15px;color:#77718b;font-size:11px;line-height:1.6}
+.trips-empty button{min-height:37px;padding:0 15px;border:0;border-radius:22px;background:#d4f51e;color:#211d10;font:700 10px "Poppins",sans-serif;cursor:pointer}
+.trips-join-wrap{margin-top:20px;padding:15px;border:1px solid #eee8f6;border-radius:18px;background:#fff}
+.trips-join-wrap .atlas-join{margin:0}
+.trips-page button:focus-visible,.trips-page input:focus-visible{outline:3px solid #a77be1;outline-offset:2px}
+@media(max-width:1100px){.trips-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trips-metrics{gap:8px}.trips-metric{padding:11px;gap:8px}}
+@media(max-width:760px){.trips-welcome{grid-template-columns:minmax(0,1fr);min-height:0}.trips-welcome-art{position:absolute;right:0;bottom:8px;width:145px;height:120px;opacity:.45}.trips-welcome>div:first-child{position:relative;z-index:2;max-width:80%}.trips-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.trips-featured-card{grid-template-columns:1fr;gap:12px}.trips-featured-card>img{height:190px}.trips-featured-copy{padding:5px}.trips-collection-heading{align-items:stretch;flex-direction:column}.trips-search{flex-basis:auto;width:100%}.trips-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.trips-card-image{height:135px}}
+@media(max-width:480px){.trips-welcome{padding:22px}.trips-welcome>div:first-child{max-width:100%}.trips-welcome-art{display:none}.trips-metric{min-height:69px;padding:9px}.trips-metric>span{width:36px;height:36px;flex-basis:36px}.trips-metric>span svg{width:18px;height:18px}.trips-metric b{font-size:17px}.trips-featured{padding:11px}.trips-featured-card>img{height:155px}.trips-featured-bottom{gap:9px}.trips-featured-bottom>b{margin-left:0}.trips-card-grid{grid-template-columns:1fr}.trips-card-image{height:190px}.trips-card-content{padding:14px}}
