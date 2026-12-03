@@ -386,29 +386,7 @@ function AppPage({ page, user, setUser }) {
 
             {page === "expenses" && <ExpensesDashboard trips={trips} navigate={nav} />}
 
-            {page === "calendar" && <>
-              <PageHeading title="Upcoming and past journeys"
-                text="Dates are taken from your saved trips and itinerary entries." />
-              <div className="atlas-timeline">
-                {trips.filter(t => t.startDate || t.endDate || t.itinerary?.length)
-                  .sort((a, b) => new Date(a.startDate || 0) - new Date(b.startDate || 0))
-                  .map(t => <article key={t._id}>
-                    <span className="timeline-dot" />
-                    <div><b>{t.title}</b>
-                      <small>{t.startDate ? new Date(t.startDate).toLocaleDateString() : "Start date not set"}
-                        {t.endDate ? " – " + new Date(t.endDate).toLocaleDateString() : ""}</small>
-                      <p>{(t.destinations || []).map(d => d.name).join(" · ")}</p>
-                      <button className="atlas-outline" onClick={() => nav(`/app/trip/${t._id}`)}>
-                        Open itinerary
-                      </button>
-                    </div>
-                  </article>)}
-              </div>
-              {!trips.some(t => t.startDate || t.endDate || t.itinerary?.length) &&
-                <EmptyState title="No dates planned yet"
-                  text="Add travel dates and itinerary activities to see them here."
-                  action="Open my trips" onClick={() => nav("/app/trips")} />}
-            </>}
+            {page === "calendar" && <CalendarDashboard trips={trips} navigate={nav} />}
 
             {page === "vault" && <>
               <PageHeading title="Documents and packing lists"
@@ -442,6 +420,63 @@ function AppPage({ page, user, setUser }) {
 
 function PageHeading({ title, text }) {
   return <div className="atlas-page-heading"><h2>{title}</h2><p>{text}</p></div>;
+}
+
+function CalendarDashboard({ trips, navigate }) {
+  const datedTrips = trips
+    .filter(t => t.startDate || t.endDate || t.itinerary?.length)
+    .slice()
+    .sort((a, b) => new Date(a.startDate || a.endDate || 0) - new Date(b.startDate || b.endDate || 0));
+  const upcoming = datedTrips.filter(t => !t.endDate || new Date(t.endDate) >= new Date());
+  const completed = datedTrips.filter(t => t.endDate && new Date(t.endDate) < new Date());
+  const nextTrip = upcoming[0];
+  const dateLabel = value => value
+    ? new Date(value).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
+    : "Date to be decided";
+  const rangeLabel = t => t.startDate
+    ? dateLabel(t.startDate) + (t.endDate ? " – " + dateLabel(t.endDate) : "")
+    : "Start date to be decided";
+  return <section className="calendar-dashboard">
+    <div className="calendar-hero">
+      <div className="calendar-hero-copy">
+        <span className="calendar-kicker"><CalendarDays size={14}/> YOUR JOURNEY, AT A GLANCE</span>
+        <h2>Make room for<br/><em>the moments.</em></h2>
+        <p>All your trip dates and itinerary plans, gathered in one easy-to-follow calendar.</p>
+        <button onClick={() => navigate("/app/trips")}>Plan a trip <ArrowUpRight size={15}/></button>
+      </div>
+      <div className="calendar-hero-art" aria-hidden="true">
+        <div className="calendar-art-card"><div className="calendar-art-top"><span>TRIPMATE</span><CalendarDays size={18}/></div><strong>12</strong><b>DECEMBER</b><div className="calendar-art-dots"><i/><i/><i/><i/><i/><i/><i/></div><span className="calendar-art-caption">A new adventure awaits</span></div>
+        <span className="calendar-spark one">✦</span><span className="calendar-spark two">✧</span>
+      </div>
+    </div>
+    <div className="calendar-stats">
+      <article><span className="cal-stat-icon purple"><Plane size={18}/></span><div><b>{datedTrips.length}</b><small>Trips with dates</small></div></article>
+      <article><span className="cal-stat-icon green"><Clock size={18}/></span><div><b>{upcoming.length}</b><small>Upcoming journeys</small></div></article>
+      <article><span className="cal-stat-icon peach"><CheckCircle2 size={18}/></span><div><b>{completed.length}</b><small>Past journeys</small></div></article>
+    </div>
+    <div className="calendar-section-title"><div><span className="calendar-kicker-text">YOUR TRAVEL SCHEDULE</span><h2>Journey timeline</h2><p>Keep track of where you are going next.</p></div><span className="calendar-total">{datedTrips.length} {datedTrips.length === 1 ? "journey" : "journeys"}</span></div>
+    {nextTrip && <div className="calendar-next">
+      <div className="calendar-next-icon"><Star size={19}/></div>
+      <div><small>NEXT UP</small><b>{nextTrip.title}</b><span>{rangeLabel(nextTrip)}</span></div>
+      <button onClick={() => navigate(`/app/trip/${nextTrip._id}`)}>View trip <ArrowUpRight size={14}/></button>
+    </div>}
+    {datedTrips.length ? <div className="calendar-trip-list">
+      {datedTrips.map((t, index) => {
+        const start = t.startDate ? new Date(t.startDate) : null;
+        const month = start ? start.toLocaleDateString("en-IN", { month: "short" }).toUpperCase() : "DATE";
+        const day = start ? start.toLocaleDateString("en-IN", { day: "2-digit" }) : "—";
+        const isPast = t.endDate && new Date(t.endDate) < new Date();
+        return <article className="calendar-trip-card" key={t._id}>
+          <div className="calendar-date-tile"><b>{day}</b><span>{month}</span></div>
+          <div className="calendar-trip-info"><div className="calendar-trip-label"><span>{isPast ? "COMPLETED JOURNEY" : "TRAVEL PLAN"}</span><small>TRIP {String(index + 1).padStart(2,"0")}</small></div>
+            <h3>{t.title}</h3><p><MapPin size={13}/>{(t.destinations || []).map(d => d.name).join(" · ") || "Destination not added"}</p>
+            <div className="calendar-trip-dates"><CalendarDays size={13}/>{rangeLabel(t)}</div>
+          </div>
+          <button className="calendar-open" onClick={() => navigate(`/app/trip/${t._id}`)}>Open itinerary <ArrowUpRight size={14}/></button>
+        </article>;
+      })}
+    </div> : <EmptyState title="No dates planned yet" text="Add travel dates to your trips and your journey timeline will appear here." action="Open my trips" onClick={() => navigate("/app/trips")} />}
+  </section>;
 }
 
 function ExpensesDashboard({ trips, navigate }) {
