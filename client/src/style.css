@@ -1738,3 +1738,81 @@ button,input { font-family:inherit; }
   .auth-box h2 { font-size: 29px; }
   .auth-box > p { font-size: 13px; }
 }
+
+
+/* Wishlist page — visual match to the TripMate wishlist reference */
+.wishlist-page {
+  --wish-ink:#17132f; --wish-muted:#77718b; --wish-purple:#6c32c8;
+  --wish-lime:#d4f51e; color:var(--wish-ink); font-family:"Poppins",sans-serif;
+  width:100%; min-width:0; padding:8px 0 34px;
+}
+.wishlist-intro {display:flex;align-items:center;justify-content:space-between;gap:22px;margin:2px 0 24px;}
+.wishlist-eyebrow {display:block;color:#7544c8;font-size:10px;font-weight:800;letter-spacing:.16em;margin-bottom:8px;}
+.wishlist-intro h2 {margin:0;color:#211744;font-size:clamp(25px,2.5vw,35px);font-weight:800;letter-spacing:-.055em;line-height:1.15;}
+.wishlist-intro p {margin:8px 0 0;color:var(--wish-muted);font-size:13px;}
+.wishlist-search {height:48px;flex:0 1 380px;min-width:190px;display:flex;align-items:center;gap:10px;padding:0 16px;border:1px solid #e8e0f5;border-radius:28px;background:#fff;color:#6f4bb0;box-shadow:0 8px 22px #38205d0c;}
+.wishlist-search input {width:100%;min-width:0;border:0;outline:0;background:transparent;color:var(--wish-ink);font:500 12px "Poppins",sans-serif;}
+.wishlist-stats {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px;}
+.wishlist-stat {min-width:0;min-height:82px;padding:13px 15px;display:flex;align-items:center;gap:12px;border:1px solid #fff;border-radius:20px;background:#fff;box-shadow:0 8px 24px #30204f08;}
+.wishlist-stat>span {width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:50%;}
+.wishlist-stat>span svg {width:22px;height:22px;}
+.wishlist-stat b,.wishlist-stat small {display:block;}
+.wishlist-stat b {font-size:23px;font-weight:800;line-height:1.1;letter-spacing:-.04em;}
+.wishlist-stat small {margin-top:4px;color:#625c75;font-size:10px;line-height:1.3;}
+.wishlist-stat.violet {background:linear-gradient(110deg,#f0e6ff,#faf5ff);}
+.wishlist-stat.violet>span {background:#e7d5ff;color:#6027b5;}
+.wishlist-stat.peach {background:linear-gradient(110deg,#fff0e8,#fff8f5);}
+.wishlist-stat.peach>span {background:#ffe2d4;color:#a34c24;}
+.wishlist-stat.blue {background:linear-gradient(110deg,#eaf4ff,#f5f8ff);}
+.wishlist-stat.blue>span {background:#dceeff;color:#315d9b;}
+.wishlist-stat.green {background:linear-gradient(110deg,#f0f9df,#f8fbea);}
+.wishlist-stat.green>span {background:#e3f7c4;color:#58930d;}
+.wishlist-toolbar {display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 18px;padding:0 0 14px;border-bottom:1px solid #e9e3f3;}
+.wishlist-categories {display:flex;align-items:center;gap:7px;min-width:0;overflow-x:auto;padding:2px 0;scrollbar-width:thin;}
+.wishlist-categories button {flex:0 0 auto;min-height:39px;padding:0 13px;display:flex;align-items:center;gap:7px;border:1px solid transparent;border-radius:24px;background:#fff;color:#4b4561;font:600 11px "Poppins",sans-serif;cursor:pointer;}
+.wishlist-categories button span {color:#958ba8;font-size:10px;}
+.wishlist-categories button.selected {background:#6426b8;color:#fff;box-shadow:0 6px 14px #6426b82b;}
+.wishlist-categories button.selected span {color:#e9d8ff;}
+.wishlist-sort {height:39px;flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:0 12px;border:1px solid #e9e2f4;border-radius:22px;background:#fff;color:#6d4ca6;}
+.wishlist-sort select {max-width:150px;border:0;outline:0;background:transparent;color:#30264a;font:600 10px "Poppins",sans-serif;cursor:pointer;}
+.wishlist-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.wishlist-card {min-width:0;overflow:hidden;border:1px solid #eee8f6;border-radius:21px;background:#fff;box-shadow:0 9px 24px #2b1b4d0b;transition:transform .2s ease,box-shadow .2s ease;}
+.wishlist-card:hover {transform:translateY(-3px);box-shadow:0 15px 30px #2b1b4d17;}
+.wishlist-photo {height:clamp(125px,13vw,185px);position:relative;overflow:hidden;background:#eee8f8;}
+.wishlist-photo img {width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s ease;}
+.wishlist-card:hover .wishlist-photo img {transform:scale(1.04);}
+.wishlist-heart {position:absolute;top:12px;right:12px;width:39px;height:39px;display:grid;place-items:center;border:0;border-radius:50%;background:#fff;color:#762bd1;box-shadow:0 4px 14px #23153b20;cursor:pointer;}
+.wishlist-card-body {padding:13px 15px 15px;}
+.wishlist-card-title {display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+.wishlist-card-title h3 {margin:0;color:#1b1634;font-size:15px;line-height:1.35;font-weight:800;letter-spacing:-.035em;}
+.wishlist-card-title>span {flex:0 0 auto;padding:5px 8px;border-radius:14px;background:#f2eaff;color:#6a36b3;font-size:8px;font-weight:700;}
+.wishlist-country {margin:7px 0 0;display:flex;align-items:center;gap:5px;color:#645b78;font-size:10px;}
+.wishlist-description {min-height:36px;margin:8px 0 13px;color:#777187;font-size:10px;line-height:1.6;}
+.wishlist-card-actions {display:flex;align-items:center;gap:9px;}
+.wishlist-explore {min-height:36px;flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 10px;border:0;border-radius:22px;background:var(--wish-lime);color:#211d10;font:700 10px "Poppins",sans-serif;cursor:pointer;}
+.wishlist-remove {width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border:0;border-radius:12px;background:#f1eaff;color:#2b2047;cursor:pointer;}
+.wishlist-empty {min-height:300px;padding:38px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px dashed #d9c9ee;border-radius:22px;background:linear-gradient(135deg,#fff,#f7f1ff);}
+.wishlist-empty>span {width:58px;height:58px;display:grid;place-items:center;border-radius:50%;background:#eee3ff;color:#7134c3;}
+.wishlist-empty h3 {margin:15px 0 6px;font-size:19px;font-weight:800;}
+.wishlist-empty p {max-width:390px;margin:0 0 16px;color:var(--wish-muted);font-size:12px;line-height:1.6;}
+@media(max-width:1100px) {
+ .wishlist-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .wishlist-stats {gap:8px;}
+ .wishlist-stat {padding:11px;gap:8px;}
+ .wishlist-stat>span {width:40px;height:40px;flex-basis:40px;}
+}
+@media(max-width:760px) {
+ .wishlist-intro {align-items:stretch;flex-direction:column;}
+ .wishlist-search {flex-basis:auto;width:100%;}
+ .wishlist-stats {grid-template-columns:repeat(2,minmax(0,1fr));}
+ .wishlist-toolbar {align-items:stretch;flex-direction:column;}
+ .wishlist-sort {align-self:flex-end;}
+ .wishlist-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;}
+ .wishlist-photo {height:145px;}
+}
+@media(max-width:480px) {
+ .wishlist-grid {grid-template-columns:1fr;}
+ .wishlist-photo {height:190px;}
+ .wishlist-card-body {padding:14px;}
+ .wishlist-intro h2 {font-size:26px;}
+}
