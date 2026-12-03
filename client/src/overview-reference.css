@@ -583,3 +583,133 @@
     padding: 8px;
   }
 }
+
+
+/* ===== TRIPMATE — global professional finish ===== */
+:root{
+  --tm-ink:#17133d;
+  --tm-muted:#5f5a73;
+  --tm-purple:#7138d4;
+  --tm-purple-dark:#4d2795;
+  --tm-lime:#c9ef35;
+  --tm-surface:#ffffff;
+  --tm-canvas:#f5f2fb;
+  --tm-border:#e6e0f0;
+  --tm-shadow:0 14px 38px rgba(45,29,83,.09);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',system-ui,sans-serif!important;color:var(--tm-ink)!important;background:var(--tm-canvas)!important}
+button,input,select,textarea{font:inherit}
+::selection{background:#d9c7ff;color:#211044}
+:focus-visible{outline:3px solid rgba(113,56,212,.42)!important;outline-offset:3px}
+.atlas-workspace{background:linear-gradient(135deg,#f5f1ff 0%,#ece6fa 100%)!important;min-height:100vh}
+.atlas-sidebar{background:#fff!important;border-right:1px solid var(--tm-border)!important;box-shadow:5px 0 24px rgba(45,29,83,.035)}
+.atlas-sidebar>.brand{margin-bottom:34px!important}
+.atlas-sidebar nav{gap:7px!important}
+.atlas-sidebar nav button{width:100%!important;min-height:46px!important;height:auto!important;padding:0 13px!important;display:flex!important;justify-content:flex-start!important;gap:12px!important;border-radius:14px!important;color:#282143!important;font-size:13px!important;font-weight:600!important}
+.atlas-sidebar nav button span{display:inline!important}
+.atlas-sidebar nav button.active{background:linear-gradient(100deg,#eee3ff,#dfccff)!important;color:#4d239b!important;box-shadow:inset 3px 0 #8545e8!important}
+.atlas-sidebar nav button:hover{background:#f4effd!important;transform:translateX(2px)!important}
+.atlas-premium{margin-top:auto!important;border:1px solid #e8dafa!important;background:linear-gradient(145deg,#f4eaff,#e9dcff)!important;border-radius:20px!important;padding:16px!important;color:#351d6c!important}
+.atlas-premium small{color:#66547f!important;line-height:1.5!important}
+.atlas-premium button{background:linear-gradient(110deg,#7e3fe0,#9b55ed)!important;color:#fff!important;border-radius:999px!important;min-height:38px!important;font-weight:700!important}
+.atlas-side-bottom button{width:100%!important;display:flex!important;gap:10px!important;justify-content:flex-start!important;padding:0 12px!important;font-size:13px!important;color:#403854!important}
+.atlas-main,.atlas-page-main{background:var(--tm-canvas)!important;min-width:0!important}
+.atlas-topbar{padding:8px 0 22px!important;margin-bottom:22px!important;border-bottom:1px solid var(--tm-border)!important}
+.atlas-topbar h1{font-size:clamp(23px,2vw,31px)!important;font-weight:800!important;letter-spacing:-.045em!important;color:var(--tm-ink)!important}
+.atlas-topbar p{font-size:13px!important;color:var(--tm-muted)!important;line-height:1.55!important}
+.atlas-user{padding:7px 12px 7px 7px!important;border:1px solid var(--tm-border)!important;border-radius:999px!important;background:#fff!important}
+.atlas-user>i{background:#eadfff!important;color:#5c2cb0!important}
+.atlas-user b{font-size:12px!important;color:var(--tm-ink)!important}
+.atlas-user small{font-size:11px!important;color:#625b75!important}
+.atlas-page-content{max-width:1320px!important;color:var(--tm-ink)!important}
+.atlas-page-content p{line-height:1.65}
+.atlas-page-heading h2,.atlas-section-heading h2,.groups-section-head h2,.votes-section-head h2,.expense-section-heading h2,.calendar-section-title h2,.vault-section-heading h2,.notifications-section-heading h2{color:var(--tm-ink)!important;font-weight:800!important;letter-spacing:-.04em!important}
+.atlas-page-content :is(small,.muted,.meta,.subtitle){color:var(--tm-muted)}
+.atlas-page-content :is(input,select,textarea){min-height:44px;border:1px solid #d9d2e6!important;border-radius:12px!important;background:#fff!important;color:#21183f!important;padding:10px 13px!important;font-size:13px!important}
+.atlas-page-content :is(input,select,textarea)::placeholder{color:#777187!important;opacity:1}
+.atlas-page-content :is(button,a){transition:transform .2s ease,box-shadow .2s ease,background-color .2s ease}
+.atlas-page-content button:hover{transform:translateY(-2px)}
+.atlas-page-content article,.atlas-page-content .groups-card,.atlas-page-content .votes-card,.atlas-page-content .expense-trip-card,.atlas-page-content .calendar-trip-card,.atlas-page-content .notification-card,.atlas-page-content .vault-trip-card{border-color:var(--tm-border)!important}
+.atlas-page-content .atlas-notice{border-radius:14px!important;padding:13px 16px!important;background:#eee7ff!important;color:#3e246d!important;border:1px solid #dfd0fa!important}
+.atlas-page-content .atlas-notice.error{background:#fff0f0!important;color:#8b2626!important;border-color:#f4cccc!important}
+.atlas-page-content .atlas-empty{padding:32px!important;border-radius:18px!important;background:#fff!important;color:var(--tm-muted)!important;box-shadow:var(--tm-shadow)}
+.atlas-page-content :is(.btn,.atlas-lime,.wishlist-explore,.vault-trip-card>button,.notifications-empty button){font-weight:700!important;letter-spacing:0!important}
+.atlas-page-content :is(.btn.green,.wishlist-explore,.vault-trip-card>button,.notifications-empty button){background:linear-gradient(110deg,#c9ef35,#d9f66b)!important;color:#20250d!important;border:0!important;border-radius:999px!important;box-shadow:0 7px 18px rgba(160,194,35,.17)}
+.atlas-page-content :is(.groups-hero,.votes-hero,.expense-welcome,.calendar-hero,.vault-hero,.notifications-hero,.trips-welcome,.discover-hero,.wishlist-hero){
+  min-height:250px!important;border-radius:24px!important;overflow:hidden!important;
+  background-size:cover!important;background-position:center!important;
+  box-shadow:0 18px 40px rgba(44,25,82,.15)!important;
+}
+.atlas-page-content :is(.groups-hero,.votes-hero,.expense-welcome,.calendar-hero,.vault-hero,.notifications-hero,.trips-welcome,.discover-hero)::before{
+  z-index:0!important;
+  background:linear-gradient(90deg,rgba(24,16,53,.88) 0%,rgba(31,20,65,.69) 48%,rgba(31,20,65,.12) 100%)!important;
+}
+.atlas-page-content :is(.groups-hero-copy,.votes-hero-copy,.expense-welcome>div:first-child,.calendar-hero-copy,.vault-hero-copy,.notifications-hero-copy,.trips-welcome>div:first-child,.discover-hero-copy){position:relative!important;z-index:2!important;color:#fff!important}
+.atlas-page-content :is(.groups-hero-copy h2,.votes-hero-copy h2,.expense-welcome h2,.calendar-hero-copy h2,.vault-hero-copy h2,.notifications-hero-copy h2,.trips-welcome h2,.discover-hero-copy h2){color:#fff!important;font-weight:800!important;line-height:1.08!important;letter-spacing:-.045em!important}
+.atlas-page-content :is(.groups-hero-copy p,.votes-hero-copy p,.expense-welcome p,.calendar-hero-copy p,.vault-hero-copy p,.notifications-hero-copy p,.trips-welcome p,.discover-hero-copy p){color:#f7f2ff!important;font-size:14px!important;line-height:1.7!important;max-width:540px}
+.atlas-page-content :is(.groups-eyebrow,.votes-eyebrow,.expense-eyebrow,.calendar-kicker,.vault-eyebrow,.notifications-kicker,.trips-eyebrow,.discover-kicker){color:#eadbff!important;font-weight:700!important;letter-spacing:.09em!important}
+.atlas-page-content :is(.groups-stats,.votes-stats,.expense-stats,.calendar-stats,.vault-stats,.notifications-summary){gap:14px!important;margin:20px 0 30px!important}
+.atlas-page-content :is(.groups-stats article,.votes-stats article,.expense-stats article,.calendar-stats article,.vault-stats article,.notifications-summary article,.wishlist-stat){background:#fff!important;border:1px solid var(--tm-border)!important;border-radius:18px!important;box-shadow:var(--tm-shadow)!important;padding:17px!important}
+.atlas-page-content :is(.groups-stats b,.votes-stats b,.expense-stats b,.calendar-stats b,.vault-stats b,.notifications-summary b,.wishlist-stat b){font-size:25px!important;font-weight:800!important;color:var(--tm-ink)!important}
+.atlas-page-content :is(.groups-stats small,.votes-stats small,.expense-stats small,.calendar-stats small,.vault-stats small,.notifications-summary small,.wishlist-stat small){font-size:12px!important;color:var(--tm-muted)!important}
+.atlas-page-content :is(.groups-card,.votes-card,.expense-trip-card,.calendar-trip-card,.notification-card,.vault-trip-card,.wishlist-card){background:#fff!important;border:1px solid var(--tm-border)!important;border-radius:20px!important;box-shadow:var(--tm-shadow)!important}
+.atlas-page-content :is(.groups-card h3,.votes-card h3,.expense-trip-card h3,.calendar-trip-card h3,.notification-card h3,.vault-trip-card h3,.wishlist-card h3){font-size:17px!important;font-weight:750!important;color:var(--tm-ink)!important}
+.atlas-page-content :is(.groups-card p,.votes-card p,.expense-trip-card p,.calendar-trip-card p,.notification-card p,.vault-trip-card p,.wishlist-card p){color:var(--tm-muted)!important;font-size:13px!important;line-height:1.65!important}
+.atlas-page-content :is(.notification-item,.vault-trip-card,.wishlist-card){animation:tm-rise .45s both}
+@keyframes tm-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.atlas-page-content :is(.trip-grid,.wishlist-grid,.vault-trip-grid,.groups-grid,.votes-grid,.expense-grid,.calendar-grid){gap:18px!important}
+.atlas-page-content img{max-width:100%}
+.atlas-page-content :is(.wishlist-photo img,.trip-card img){object-fit:cover}
+.atlas-page-content .wishlist-hero{background-position:center!important}
+.atlas-page-content .wishlist-hero-copy h2{font-size:clamp(30px,4vw,48px)!important;line-height:1.08!important;color:#fff!important}
+.atlas-page-content .wishlist-hero-copy p{color:#f6f0ff!important}
+.atlas-page-content .wishlist-search{background:#fff!important;border:1px solid var(--tm-border)!important;border-radius:14px!important}
+.atlas-page-content .wishlist-search input{border:0!important}
+.atlas-page-content .wishlist-toolbar{background:#fff!important;border:1px solid var(--tm-border)!important;border-radius:16px!important;padding:12px!important}
+.atlas-page-content .wishlist-categories button{color:#514967!important}
+.atlas-page-content .wishlist-categories button.selected{background:#eadfff!important;color:#4d239b!important}
+.atlas-page-content .wishlist-description,.atlas-page-content .wishlist-country{color:var(--tm-muted)!important}
+.atlas-page-content .vault-card-content p,.atlas-page-content .notification-card p{color:#5f5872!important}
+.atlas-page-content .vault-private,.atlas-page-content .notification-type{font-weight:700!important}
+.atlas-page-content .vault-progress i{background:#ece6f5!important}
+.atlas-page-content .vault-progress i span{background:linear-gradient(90deg,#7b43d9,#b48aff)!important}
+.atlas-page-content .vault-security-note{background:#eee7ff!important;border:1px solid #e0d3f3!important;border-radius:16px!important;color:#3c2860!important}
+.atlas-page-content .calendar-trip-info p,.atlas-page-content .expense-trip-destination,.atlas-page-content .groups-card-meta,.atlas-page-content .votes-card-meta{color:#625b75!important}
+.atlas-page-content .profile-cover{background-size:cover!important;background-position:center 48%!important}
+.atlas-page-content .profile-identity-card,.atlas-page-content .profile-edit-card,.atlas-page-content .profile-quick-card{box-shadow:var(--tm-shadow)!important;border:1px solid var(--tm-border)!important}
+.atlas-page-content .profile-fields label{color:#34294e!important;font-weight:650!important}
+.atlas-page-content .profile-fields input{color:#21183e!important;background:#fff!important}
+.atlas-page-content .profile-info-note{color:#4b3375!important;background:#eee6ff!important}
+.atlas-page-content .profile-quick-card b{color:var(--tm-ink)!important}
+.atlas-page-content .profile-quick-card p{color:var(--tm-muted)!important}
+@media(max-width:1050px){
+ .atlas-workspace{grid-template-columns:76px minmax(0,1fr)!important;padding:0!important}
+ .atlas-sidebar{align-items:center!important;padding:18px 8px!important}
+ .atlas-sidebar>.brand{padding:0!important;margin-bottom:25px!important}
+ .atlas-sidebar>.brand span,.atlas-sidebar nav button span,.atlas-premium{display:none!important}
+ .atlas-sidebar nav{justify-items:center!important}
+ .atlas-sidebar nav button{width:48px!important;justify-content:center!important;padding:0!important}
+ .atlas-side-bottom button{width:48px!important;justify-content:center!important;font-size:0!important}
+ .atlas-page-main{grid-column:2!important}
+}
+@media(max-width:700px){
+ .atlas-workspace{display:block!important}
+ .atlas-sidebar{position:sticky!important;top:0!important;z-index:30!important;height:auto!important;min-height:60px!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;padding:8px 12px!important}
+ .atlas-sidebar>.brand{margin:0!important}
+ .atlas-sidebar>.brand span{display:inline!important;font-size:18px!important}
+ .atlas-sidebar nav{display:flex!important;flex:1!important;justify-content:flex-end!important;gap:3px!important}
+ .atlas-sidebar nav button{width:35px!important;height:38px!important;min-height:38px!important}
+ .atlas-sidebar nav button:nth-child(n+6){display:none!important}
+ .atlas-side-bottom{display:none!important}
+ .atlas-main,.atlas-page-main{padding:16px 13px 28px!important;border-radius:0!important}
+ .atlas-topbar{display:flex!important;flex-wrap:wrap!important;gap:10px!important;padding-bottom:14px!important}
+ .atlas-topbar>div:first-of-type{flex:1;min-width:0}
+ .atlas-topbar h1{font-size:21px!important}
+ .atlas-topbar p{font-size:11px!important}
+ .atlas-user{display:none!important}
+ .atlas-page-content :is(.groups-hero,.votes-hero,.expense-welcome,.calendar-hero,.vault-hero,.notifications-hero,.trips-welcome,.discover-hero,.wishlist-hero){min-height:230px!important;border-radius:18px!important}
+ .atlas-page-content :is(.groups-hero,.votes-hero,.expense-welcome,.calendar-hero,.vault-hero,.notifications-hero,.trips-welcome,.discover-hero)::before{background:linear-gradient(90deg,rgba(24,16,53,.9),rgba(31,20,65,.52))!important}
+ .atlas-page-content :is(.groups-stats,.votes-stats,.expense-stats,.calendar-stats,.vault-stats,.notifications-summary,.wishlist-stats){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .atlas-page-content :is(.trip-grid,.wishlist-grid,.vault-trip-grid,.groups-grid,.votes-grid,.expense-grid,.calendar-grid){grid-template-columns:1fr!important}
+}
