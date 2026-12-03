@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import {
   Routes, Route, Link, Navigate, useNavigate, useParams,
   useLocation
@@ -1082,27 +1083,28 @@ function Home({ user, setUser }) {
         )}
       </main>
 
-      {open && <div className="shade">
-        <form className="dialog" onSubmit={create}>
-          <button type="button" className="close" onClick={() => setOpen(false)}>×</button>
-          <h2>Create a new trip</h2>
-          <p>Give this adventure a name. You can add details later.</p>
-          <label>Trip name<input required placeholder="Summer in the mountains"
-            value={title} onChange={e => setTitle(e.target.value)} /></label>
-          <label>Destinations<input placeholder="Ubud, Seminyak, Bali"
-            value={dest} onChange={e => setDest(e.target.value)} /></label>
-          <label>Start date<input type="date" value={startDate}
-            onChange={e => setStartDate(e.target.value)} /></label>
-          <label>End date<input type="date" min={startDate || undefined}
-            value={endDate} onChange={e => setEndDate(e.target.value)} /></label>
-          <label>Estimated budget<input type="number" min="0" placeholder="50000"
-            value={budget} onChange={e => setBudget(e.target.value)} /></label>
-          {message && <p className="error">{message}</p>}
-          <button className="btn green" disabled={busy}>
-            {busy ? "Creating…" : "Create trip"} <ArrowUpRight />
-          </button>
-        </form>
-      </div>}
+      {open && createPortal(
+        <div className="trip-create-overlay" role="presentation"
+          onMouseDown={e => { if (e.target === e.currentTarget) setOpen(false); }}>
+          <form className="trip-create-dialog" onSubmit={create} role="dialog" aria-modal="true" aria-labelledby="trip-create-title">
+            <button type="button" className="trip-create-close" aria-label="Close create trip dialog" onClick={() => setOpen(false)}><X size={19}/></button>
+            <div className="trip-create-icon"><Plane size={23}/></div>
+            <span className="trip-create-kicker">YOUR NEXT ADVENTURE</span>
+            <h2 id="trip-create-title">Create a new trip</h2>
+            <p className="trip-create-description">Give this adventure a name. You can add the details whenever you're ready.</p>
+            <label>Trip name<input required placeholder="e.g. Summer in the mountains" value={title} onChange={e => setTitle(e.target.value)} /></label>
+            <label>Destinations<input placeholder="e.g. Ubud, Seminyak, Bali" value={dest} onChange={e => setDest(e.target.value)} /></label>
+            <div className="trip-create-date-grid">
+              <label>Start date<input type="date" value={startDate} onChange={e => setStartDate(e.target.value)} /></label>
+              <label>End date<input type="date" min={startDate || undefined} value={endDate} onChange={e => setEndDate(e.target.value)} /></label>
+            </div>
+            <label>Estimated budget <span className="trip-create-optional">· optional</span><div className="trip-create-budget"><span>₹</span><input type="number" min="0" placeholder="50000" value={budget} onChange={e => setBudget(e.target.value)} /></div></label>
+            {message && <p className="trip-create-error" role="alert">{message}</p>}
+            <button className="trip-create-submit" disabled={busy}>{busy ? "Creating your trip…" : "Create trip"} <ArrowUpRight size={17}/></button>
+            <small className="trip-create-footnote">You can invite your travel crew after creating the trip.</small>
+          </form>
+        </div>, document.body
+      )}
     </div>
   );
 }
