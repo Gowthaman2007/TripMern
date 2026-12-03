@@ -2729,3 +2729,47 @@ body { background:#e7e0f7; color:#17113b; }
     background:linear-gradient(90deg,rgba(30,17,63,.9),rgba(40,24,77,.48));
   }
 }
+
+
+/* Uploaded TripMate section artwork — clear, distinct image banners */
+.trips-welcome,
+.groups-hero,
+.votes-hero,
+.expense-welcome,
+.calendar-hero,
+.vault-hero,
+.notifications-hero {
+  background-size: cover !important;
+  background-position: center 48% !important;
+  background-repeat: no-repeat !important;
+}
+.trips-welcome {
+  background-image: linear-gradient(90deg,rgba(25,16,55,.84) 0%,rgba(35,20,69,.48) 55%,rgba(35,20,69,.12) 100%),url("/images/my-trips.webp") !important;
+}
+.groups-hero {
+  background-image: linear-gradient(90deg,rgba(25,16,55,.86) 0%,rgba(35,20,69,.48) 58%,rgba(35,20,69,.12) 100%),url("/images/groups.webp") !important;
+}
+.votes-hero {
+  background-image: linear-gradient(90deg,rgba(25,16,55,.86) 0%,rgba(35,20,69,.48) 58%,rgba(35,20,69,.12) 100%),url("/images/group-votes.webp") !important;
+}
+.expense-welcome {
+  background-image: linear-gradient(90deg,rgba(25,16,55,.88) 0%,rgba(35,20,69,.5) 58%,rgba(35,20,69,.14) 100%),url("/images/expenses.webp") !important;
+}
+.calendar-hero {
+  background-image: linear-gradient(90deg,rgba(25,16,55,.86) 0%,rgba(35,20,69,.48) 58%,rgba(35,20,69,.12) 100%),url("/images/calendar.webp") !important;
+}
+.vault-hero {
+  background-image: linear-gradient(90deg,rgba(25,16,55,.86) 0%,rgba(35,20,69,.48) 58%,rgba(35,20,69,.12) 100%),url("/images/travel-vault.webp") !important;
+}
+.notifications-hero {
+  background-image: linear-gradient(90deg,rgba(25,16,55,.86) 0%,rgba(35,20,69,.48) 58%,rgba(35,20,69,.12) 100%),url("/images/notifications.webp") !important;
+}
+.discover-hero {
+  background-image: linear-gradient(90deg,rgba(25,16,55,.48),rgba(35,20,69,.08)),url("/images/discover.webp") !important;
+}
+.discover-hero > img { display:none !important; }
+@media (max-width:700px) {
+  .trips-welcome,.groups-hero,.votes-hero,.expense-welcome,.calendar-hero,.vault-hero,.notifications-hero {
+    background-position: center !important;
+  }
+}
