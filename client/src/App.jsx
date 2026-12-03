@@ -796,7 +796,7 @@ function Home({ user, setUser }) {
             <div className="atlas-grid">
               <section className="atlas-featured">
                 <div className="atlas-section-title">
-                  <h2>Featured Plan</h2><button onClick={() => setOpen(true)}><Plus size={15} /></button>
+                  <h2>Featured Trip</h2><button onClick={() => setOpen(true)}><Plus size={15} /></button>
                 </div>
                 {featured ? (
                   <Link to={`/app/trip/${featured._id}`} className="atlas-feature-card">
@@ -819,23 +819,23 @@ function Home({ user, setUser }) {
               </section>
 
               <section className="atlas-ai-card">
-                <small>YOUR PERSONAL TRAVEL ASSISTANT</small>
-                <h2>Find Your Dream<br />Travel Destination</h2>
-                <p>Start with a place you've been dreaming of.</p>
+                <small>AI TRIP PLANNER ✨</small>
+                <h2>Plan your next getaway ✨</h2>
+                <p>Let AI create a personalized itinerary for your next adventure.</p>
                 <form onSubmit={e => {
                   e.preventDefault();
                   setDest(planner);
                   setTitle(`Trip to ${planner}`);
                   setOpen(true);
                 }}>
-                  <input placeholder="e.g. beautiful and cool beach"
+                  <input placeholder="e.g. 5-day beach trip in Bali"
                     value={planner} onChange={e => setPlanner(e.target.value)} />
                   <button aria-label="Plan destination"><ArrowUpRight /></button>
                 </form>
               </section>
 
               <section className="atlas-near" id="atlas-discover">
-                <div className="atlas-section-title"><h2>Near Destination</h2>
+                <div className="atlas-section-title"><h2>Near Destinations</h2>
                   <button onClick={() => nav("/app/discover")}>See all</button></div>
                 <div className="atlas-near-list">
                   {destinations.slice(0, 2).map(d => (
@@ -866,8 +866,8 @@ function Home({ user, setUser }) {
               </section>
 
               <section className="atlas-location">
-                <div className="atlas-section-title"><h2>Location</h2>
-                  <small>Explore your destinations</small></div>
+                <div className="atlas-section-title"><h2>Your Travel Map</h2>
+                  <small>See where your journeys take you</small></div>
                 <div className="atlas-real-map">
                   <iframe
                     title="Map of your trip destinations"
@@ -905,7 +905,7 @@ function Home({ user, setUser }) {
             </div>
 
                           <section className="atlas-insights">
-                <div><small>✦ TRIPMATE INSIGHTS</small><h3>Your journeys are taking shape</h3>
+                <div><small>✦ TRIPMATE INSIGHTS</small><h3>Your travel plans at a glance</h3>
                   <p>You've planned ₹{totalBudget.toLocaleString("en-IN")} across {trips.length} trips with {trips.reduce((sum, trip) => sum + (trip.members?.length || 1), 0)} travel buddies.</p></div>
                 <span><ArrowUpRight /></span>
               </section>
