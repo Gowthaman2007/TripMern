@@ -2555,3 +2555,69 @@ button,input { font-family:inherit; }
 @media(max-width:760px){.profile-cover{min-height:170px;padding:22px}.profile-cover-art{width:48%;opacity:.8}.profile-layout{grid-template-columns:1fr}.profile-identity-card{max-width:none}.profile-fields{grid-template-columns:1fr}.profile-edit-card{padding:20px}.profile-form-actions{align-items:flex-start;flex-direction:column}.profile-save-button{width:100%}}
 @media(max-width:480px){.profile-cover-art{opacity:.4;width:60%}.profile-cover h2{font-size:31px}.profile-quick-grid{grid-template-columns:1fr 1fr}.profile-quick-card{padding:13px;min-height:155px}.profile-section-heading{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.profile-dashboard *{animation:none!important;transition:none!important}}
+
+
+/* Profile page — screenshot-matched layout; retain the existing Poppins font and TripMate image assets. */
+.page-profile > .atlas-topbar { display: none; }
+.page-profile .atlas-page-content { padding-top: 0; }
+.page-profile .profile-dashboard { gap: 20px; }
+.page-profile .profile-cover {
+  min-height: 142px;
+  padding: 25px 34px;
+  border-radius: 22px;
+  background-image: linear-gradient(90deg, rgba(249,242,255,.97) 0%, rgba(249,242,255,.88) 37%, rgba(249,242,255,.08) 75%), url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1800&q=85");
+  background-size: cover;
+  background-position: center 48%;
+}
+.page-profile .profile-cover-copy { max-width: 520px; }
+.page-profile .profile-cover h2 { margin: 0 0 7px; font-size: clamp(30px,3vw,40px); }
+.page-profile .profile-cover p { max-width: 480px; font-size: 13px; }
+.page-profile .profile-cover-art { display: none; }
+.page-profile .profile-layout { grid-template-columns: minmax(300px,.78fr) minmax(0,1.75fr); gap: 22px; }
+.page-profile .profile-identity-card,
+.page-profile .profile-edit-card { border-radius: 22px; box-shadow: 0 12px 34px rgba(82,48,130,.09); }
+.page-profile .profile-identity-card { padding: 0 25px 20px; }
+.page-profile .profile-landscape {
+  height: 142px; margin: 0 -25px;
+  background: url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85") center 54%/cover;
+}
+.page-profile .profile-landscape:before,
+.page-profile .profile-landscape:after { display: none; }
+.page-profile .profile-avatar-wrap { width: 104px; height: 104px; margin-top: -56px; }
+.page-profile .profile-avatar-large { width: 104px; height: 104px; font-size: 39px; }
+.page-profile .profile-identity h3 { font-size: 22px; }
+.page-profile .profile-identity p { font-size: 12px; }
+.page-profile .profile-plan { font-size: 11px; padding: 7px 13px; }
+.page-profile .profile-stats { margin-top: 20px; padding-top: 18px; }
+.page-profile .profile-stats b { font-size: 21px; }
+.page-profile .profile-stats span { font-size: 11px; }
+.page-profile .profile-edit-card { padding: 25px 27px; gap: 24px; }
+.page-profile .profile-card-heading h3 { font-size: 23px; }
+.page-profile .profile-card-heading p { font-size: 13px; }
+.page-profile .profile-fields { gap: 18px; }
+.page-profile .profile-fields label { font-size: 12px; }
+.page-profile .profile-fields input { height: 49px; font-size: 14px; border-radius: 13px; }
+.page-profile .profile-info-note { padding: 15px 17px; border: 0; }
+.page-profile .profile-info-note span { font-size: 11px; }
+.page-profile .profile-info-note b { font-size: 12px; }
+.page-profile .profile-save-hint { font-size: 10px; }
+.page-profile .profile-save-button { min-height: 48px; min-width: 155px; font-size: 12px; }
+.page-profile .profile-quick-section { gap: 15px; }
+.page-profile .profile-section-heading h3 { font-size: 26px; }
+.page-profile .profile-quick-grid { gap: 16px; }
+.page-profile .profile-quick-card { min-height: 132px; padding: 18px; border-radius: 18px; }
+.page-profile .profile-quick-card b { font-size: 13px; }
+.page-profile .profile-quick-card p { font-size: 11px; }
+.page-profile .profile-quick-card > small { font-size: 9px; }
+.page-profile .profile-quick-card:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(70,43,110,.13); }
+@media (max-width: 900px) {
+  .page-profile .profile-layout { grid-template-columns: 1fr; }
+  .page-profile .profile-identity-card { max-width: none; }
+}
+@media (max-width: 600px) {
+  .page-profile .profile-cover { min-height: 150px; padding: 22px; background-position: 60% center; }
+  .page-profile .profile-fields { grid-template-columns: 1fr; }
+  .page-profile .profile-quick-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .page-profile .profile-form-actions { align-items: stretch; flex-direction: column; }
+  .page-profile .profile-save-button { width: 100%; }
+}
