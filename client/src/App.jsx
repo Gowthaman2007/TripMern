@@ -390,17 +390,7 @@ function AppPage({ page, user, setUser }) {
 
             {page === "vault" && <VaultDashboard trips={trips} navigate={nav} />}
 
-            {page === "notifications" && <>
-              <PageHeading title="Recent trip activity"
-                text="Updates based on your saved trip records." />
-              {trips.length ? trips.slice().sort((a, b) =>
-                new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0)
-              ).map(t => <ListCard key={t._id}
-                title={`${t.title} was updated`}
-                detail={`Last changed ${new Date(t.updatedAt || t.createdAt).toLocaleString()}`}
-                action="View trip" onClick={() => nav(`/app/trip/${t._id}`)} />)
-                : <EmptyState title="Nothing new yet" text="Your trip updates will appear here." />}
-            </>}
+            {page === "notifications" && <NotificationsDashboard trips={trips} navigate={nav} />}
 
             {page === "profile" && <ProfilePanel user={user} setUser={setUser} notice={setNotice} />}
           </>
@@ -408,6 +398,61 @@ function AppPage({ page, user, setUser }) {
       </div>
     </PageFrame>
   );
+}
+
+
+function NotificationsDashboard({ trips, navigate }) {
+  const activity = trips.slice().sort((a, b) =>
+    new Date(b.updatedAt || b.createdAt || 0) - new Date(a.updatedAt || a.createdAt || 0)
+  );
+  const recentCount = activity.filter(t => {
+    const changed = new Date(t.updatedAt || t.createdAt || 0).getTime();
+    return changed && Date.now() - changed < 7 * 24 * 60 * 60 * 1000;
+  }).length;
+  const dateText = value => value
+    ? new Date(value).toLocaleString("en-IN", { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" })
+    : "Date unavailable";
+  return <section className="notifications-dashboard">
+    <div className="notifications-hero">
+      <div className="notifications-hero-copy">
+        <span className="notifications-kicker"><Bell size={14}/> YOUR TRIP, IN THE LOOP</span>
+        <h2>Good plans<br/><em>keep moving.</em></h2>
+        <p>Catch up on changes to your journeys and jump straight back into planning.</p>
+        <span className="notifications-live"><i/> ACTIVITY FROM YOUR TRIPS</span>
+      </div>
+      <div className="notifications-hero-art" aria-hidden="true">
+        <div className="notification-bell-orbit"><Bell size={54}/><span>✦</span></div>
+        <div className="notification-float-card"><span><Plane size={15}/></span><div><b>Trip update</b><small>Your plans are taking shape</small></div><i/></div>
+        <span className="notification-spark spark-a">✦</span><span className="notification-spark spark-b">✧</span>
+      </div>
+    </div>
+    <div className="notifications-summary">
+      <article><span><Bell size={18}/></span><div><b>{activity.length}</b><small>Total trip updates</small></div></article>
+      <article><span><Clock size={18}/></span><div><b>{recentCount}</b><small>Updated this week</small></div></article>
+      <article><span><Plane size={18}/></span><div><b>{trips.length}</b><small>Trips you're following</small></div></article>
+    </div>
+    <div className="notifications-section-heading">
+      <div><span>YOUR ACTIVITY</span><h2>Recent updates</h2><p>Stay in sync with the latest changes saved to your trips.</p></div>
+      <span className="notifications-count">{activity.length} {activity.length === 1 ? "update" : "updates"}</span>
+    </div>
+    {activity.length ? <div className="notifications-list">
+      {activity.map((trip, index) => <article className="notification-item" key={trip._id}
+        style={{"--notification-delay": `${index * 65}ms`}}>
+        <div className="notification-timeline"><span><Plane size={17}/></span></div>
+        <div className="notification-card">
+          <div className="notification-card-top"><span className="notification-type"><i/> TRIP ACTIVITY</span><time><Clock size={12}/>{dateText(trip.updatedAt || trip.createdAt)}</time></div>
+          <h3>{trip.title} <span>was updated</span></h3>
+          <p>{(trip.destinations || []).map(d => d.name).join(" · ") || "Your travel plan is ready for the next detail."}</p>
+          <button onClick={() => navigate(`/app/trip/${trip._id}`)}>View trip <ArrowUpRight size={14}/></button>
+        </div>
+      </article>)}
+    </div> : <div className="notifications-empty">
+      <span><Bell size={24}/></span><h3>All quiet for now</h3>
+      <p>When you create or update a trip, its activity will appear here.</p>
+      <button onClick={() => navigate("/app/trips")}>Explore my trips <ArrowUpRight size={14}/></button>
+    </div>}
+    <div className="notifications-footnote"><ShieldCheck size={16}/><span>These updates are based on changes saved to your trip records.</span></div>
+  </section>;
 }
 
 function PageHeading({ title, text }) {
