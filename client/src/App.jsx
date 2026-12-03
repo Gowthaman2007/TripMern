@@ -370,28 +370,8 @@ function AppPage({ page, user, setUser }) {
               category={wishlistCategory} setCategory={setWishlistCategory}
               sort={wishlistSort} setSort={setWishlistSort} navigate={nav} />}
 
-            {page === "discover" && <>
-              <PageHeading title="Find your next somewhere"
-                text="Explore curated places and start planning your next trip." />
-              <div className="atlas-page-search"><Search />
-                <input value={query} onChange={e => setQuery(e.target.value)}
-                  placeholder="Search destinations…" />
-              </div>
-              <div className="atlas-destination-grid">
-                {CATALOG.filter(d => d.name.toLowerCase().includes(query.toLowerCase()))
-                  .map(d => <DestinationCard key={d.name} d={d}>
-                    <div className="atlas-card-actions">
-                      <button className="atlas-outline" onClick={() => saveWish(d)}>
-                        <Heart size={14} /> {wishlist.some(x => x.name === d.name) ? "Saved" : "Save"}
-                      </button>
-                      <button className="atlas-lime" onClick={() =>
-                        nav("/app?destination=" + encodeURIComponent(d.name))}>
-                        Plan this trip <ArrowUpRight size={14} />
-                      </button>
-                    </div>
-                  </DestinationCard>)}
-              </div>
-            </>}
+            {page === "discover" && <DiscoverPage query={query} setQuery={setQuery}
+              wishlist={wishlist} saveWish={saveWish} navigate={nav} />}
 
             {page === "trips" && <TripsDashboard
               trips={trips} filteredTrips={filtered} query={query}
@@ -494,6 +474,48 @@ function AppPage({ page, user, setUser }) {
 
 function PageHeading({ title, text }) {
   return <div className="atlas-page-heading"><h2>{title}</h2><p>{text}</p></div>;
+}
+
+
+function DiscoverPage({ query, setQuery, wishlist, saveWish, navigate }) {
+  const [category, setCategory] = useState("All places");
+  const categories = ["All places", "Beaches", "Culture", "Coastal", "Mountains"];
+  const typeOf = d => d.name.includes("Bali") ? "Beaches" : d.name.includes("Kyoto") ? "Culture" : d.name.includes("Cinque") ? "Coastal" : "Mountains";
+  const results = CATALOG.filter(d => (category === "All places" || typeOf(d) === category) &&
+    (d.name+" "+d.type+" "+d.description).toLowerCase().includes(query.toLowerCase()));
+  return <section className="discover-page">
+    <div className="discover-hero">
+      <img src={P.bali} alt="Tropical Bali coastline"/>
+      <div className="discover-hero-shade"/>
+      <div className="discover-hero-copy"><span className="discover-kicker">FIND YOUR NEXT ESCAPE</span>
+        <h2>Somewhere new<br/><em>is calling.</em></h2>
+        <p>Handpicked places for the stories you'll tell later.</p>
+        <button onClick={()=>document.getElementById("discover-results")?.scrollIntoView({behavior:"smooth"})}>Explore destinations <ArrowUpRight size={16}/></button>
+      </div><div className="discover-hero-note"><Compass size={15}/> Your next chapter starts here</div>
+    </div>
+    <div className="discover-intro"><div><span className="discover-kicker dark">THE WORLD, YOUR WAY</span>
+      <h2>Find your next somewhere</h2><p>Explore inspiring places and save the ones you want to experience.</p></div>
+      <div className="discover-count"><b>{String(results.length).padStart(2,"0")}</b><span>places to explore</span></div>
+    </div>
+    <div className="discover-toolbar" id="discover-results">
+      <label className="discover-search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search a destination, vibe or experience…"/>
+        {query && <button type="button" onClick={()=>setQuery("")} aria-label="Clear search"><X size={16}/></button>}</label>
+      <div className="discover-filters" aria-label="Filter destinations">{categories.map(item=><button key={item} className={category===item?"selected":""} onClick={()=>setCategory(item)}>{item}</button>)}</div>
+    </div>
+    <div className="discover-results-heading"><div><span className="discover-kicker dark">CURATED FOR YOUR NEXT JOURNEY</span><h3>Places worth the journey</h3></div><span>{results.length} destinations</span></div>
+    {results.length ? <div className="discover-grid">{results.map((d,index)=>{
+      const saved=wishlist.some(x=>x.name===d.name);
+      return <article className="discover-card" key={d.name}>
+        <div className="discover-card-image"><img src={d.image} alt={d.name} loading="lazy"/>
+          <span className="discover-card-number">{String(index+1).padStart(2,"0")}</span>
+          <button className={saved?"saved":""} onClick={()=>saveWish(d)} aria-label={saved?"Remove from wishlist":"Save to wishlist"}><Heart size={17} fill={saved?"currentColor":"none"}/></button>
+          <span className="discover-card-type">{d.type}</span></div>
+        <div className="discover-card-body"><h4>{d.name}</h4><p>{d.description}</p>
+          <div className="discover-card-footer"><button className="discover-save" onClick={()=>saveWish(d)}><Heart size={14} fill={saved?"currentColor":"none"}/>{saved?"Saved":"Add to wishlist"}</button>
+            <button className="discover-plan" onClick={()=>navigate("/app?destination="+encodeURIComponent(d.name))}>Plan trip <ArrowUpRight size={15}/></button></div>
+        </div></article>;
+    })}</div> : <div className="discover-empty"><Compass size={30}/><h3>No destinations found</h3><p>Try another search or choose a different category.</p><button onClick={()=>{setQuery("");setCategory("All places");}}>Clear filters</button></div>}
+  </section>;
 }
 
 function DestinationCard({ d, children }) {
