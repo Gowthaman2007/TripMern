@@ -748,34 +748,26 @@ function Home({ user, setUser }) {
       </aside>
 
       <div className="atlas-art-panel">
-        <div className="atlas-map-card">
-          <div className="atlas-map-art"><span className="map-route" /><i>●</i><b>Geopark Ciletuh</b></div>
-          <strong>Geopark Ciletuh</strong>
-          <small>Listed site with majestic cliffs</small>
-          <span className="atlas-pin">⌖ Ciwara Village, Indonesia</span>
-        </div>
-        <div className="atlas-illustration">
-          <div className="sun" />
-          <div className="mountain-shape one" />
-          <div className="mountain-shape two" />
-          <div className="lake-shape" />
-          <div className="traveler-figure"><span>✦</span></div>
-        </div>
+        <div className="atlas-illustration" aria-hidden="true" />
         <div className="atlas-art-copy">
           <small>TRAVEL LIKE A PRO</small>
-          <h2>Every journey<br />starts somewhere.</h2>
-          <p>Bring your favourite people, places and plans together.</p>
-          <div><b>₹{totalBudget.toLocaleString("en-IN")}</b><span> planned budgets</span></div>
-          <button onClick={() => setOpen(true)}>Plan a trip <ArrowUpRight size={15} /></button>
+          <h2>Plan · Organize ·<br />Travel Together</h2>
+          <p>Turn your travel ideas into unforgettable journeys with your favourite people.</p>
+          <button onClick={() => setOpen(true)}>Plan a New Trip <ArrowUpRight size={15} /></button>
+          <div className="atlas-art-stats">
+            <span><Plane size={19}/><b>{trips.length}</b><small>Trips</small></span>
+            <span><Users size={19}/><b>{trips.reduce((sum, trip) => sum + (trip.members?.length || 1), 0)}</b><small>Travelers</small></span>
+            <span><Wallet size={19}/><b>₹{(totalBudget / 1000).toFixed(1)}K</b><small>Total Planned</small></span>
+          </div>
         </div>
       </div>
 
       <main className="atlas-main">
         <header className="atlas-topbar">
-          <div><h1>Hi, {user.name?.split(" ")[0] || "Traveller"}</h1>
-            <p>Welcome back and explore the world</p></div>
+          <div><h1>Hi, {user.name?.split(" ")[0] || "Traveller"} 👋</h1>
+            <p>Welcome back! Ready for your next adventure?</p></div>
           <label className="atlas-search"><Search size={17} />
-            <input placeholder="Search destination or trip..." value={search}
+            <input placeholder="Search destinations, trips, or anything..." value={search}
               onChange={e => setSearch(e.target.value)} />
           </label>
           <div className="atlas-user"><i>{user.name?.[0]?.toUpperCase() || "T"}</i>
