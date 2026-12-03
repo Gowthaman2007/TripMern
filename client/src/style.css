@@ -2238,3 +2238,52 @@ button,input { font-family:inherit; }
 .trip-create-footnote{display:block;margin-top:13px;text-align:center;color:#9991a5;font-size:9px}
 @media(max-width:600px){.trip-create-overlay{align-items:flex-end!important;padding:10px!important}.trip-create-dialog{width:100%!important;max-width:none!important;max-height:calc(100dvh - 20px)!important;padding:27px 20px 22px!important;border-radius:24px!important}.trip-create-date-grid{gap:10px}}
 @media(max-width:360px){.trip-create-date-grid{grid-template-columns:1fr;gap:0}.trip-create-dialog{padding:23px 16px 18px!important}}
+
+
+/* Expenses overview */
+.expense-dashboard{display:flex;flex-direction:column;gap:25px;padding:4px 0 34px}
+.expense-welcome{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:245px;overflow:hidden;padding:34px 40px;border-radius:25px;background:linear-gradient(115deg,#24163f 0%,#49306e 58%,#7850a5 100%);color:#fff}
+.expense-welcome:after{content:"";position:absolute;width:290px;height:290px;right:13%;top:-155px;border:1px solid #ffffff20;border-radius:50%;box-shadow:0 0 0 35px #ffffff08,0 0 0 70px #ffffff06}
+.expense-welcome>div:first-child{position:relative;z-index:1;max-width:440px}
+.expense-eyebrow{display:block;color:#9871d2;font-size:9px;font-weight:800;letter-spacing:.16em}
+.expense-welcome .expense-eyebrow{color:#d8c4ff}
+.expense-welcome h2{margin:12px 0 10px;color:#fff;font-size:clamp(27px,3.2vw,39px);line-height:1.12;letter-spacing:-.055em;font-weight:800}
+.expense-welcome h2 em{color:#d9f75b;font-style:normal}
+.expense-welcome p{max-width:390px;margin:0 0 20px;color:#e1d9eb;font-size:12px;line-height:1.8}
+.expense-welcome button,.expense-empty button{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border:0;border-radius:24px;background:#d6f522;color:#241c0c;font-size:11px;font-weight:800;cursor:pointer}
+.expense-welcome-art{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:12px;margin-right:5%;color:#e9dcff}
+.expense-orbit{display:grid;place-items:center;width:116px;height:116px;border:1px solid #ffffff65;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff35,#ffffff08 65%);box-shadow:0 0 0 14px #ffffff0c,0 18px 45px #120b2866;color:#e2f85c;font-size:52px;font-weight:700}
+.expense-welcome-art>span{font-size:8px;letter-spacing:.2em}
+.expense-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.expense-metrics article{min-width:0;padding:19px 18px;border:1px solid #eee9f5;border-radius:17px;background:#fff;box-shadow:0 7px 24px #25144208}
+.expense-metric-icon{display:grid;place-items:center;width:37px;height:37px;margin-bottom:14px;border-radius:12px}
+.expense-metric-icon.violet{background:#f0e7ff;color:#8051c4}.expense-metric-icon.lime{background:#f3f9d9;color:#718b13}.expense-metric-icon.peach{background:#fff0e8;color:#c77b4c}.expense-metric-icon.blue{background:#eaf2ff;color:#5279bc}
+.expense-metrics small{display:block;color:#817990;font-size:10px;font-weight:600}
+.expense-metrics b{display:block;margin:6px 0;color:#241a43;font-size:clamp(17px,2vw,23px);font-weight:800;letter-spacing:-.04em;overflow-wrap:anywhere}
+.expense-metrics p{margin:0;color:#a19aaa;font-size:9px}
+.expense-section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-top:5px}
+.expense-section-heading h2{margin:7px 0 5px;color:#21183e;font-size:24px;font-weight:800;letter-spacing:-.045em}
+.expense-section-heading p{margin:0;color:#898195;font-size:11px;line-height:1.7}
+.expense-count{padding:8px 12px;border-radius:20px;background:#f0e8fc;color:#7448b5;font-size:10px;font-weight:800;white-space:nowrap}
+.expense-trip-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.expense-trip-card{padding:21px;border:1px solid #eee9f5;border-radius:19px;background:#fff;box-shadow:0 8px 25px #25144208}
+.expense-trip-top{display:flex;align-items:center;gap:9px;color:#8a7e9d}
+.expense-trip-top>span{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#f0e7ff;color:#8051c4}
+.expense-trip-top small{font-size:8px;font-weight:800;letter-spacing:.12em}
+.expense-trip-top b{margin-left:auto;padding:6px 9px;border-radius:15px;background:#f7f4fa;color:#81758f;font-size:9px}
+.expense-trip-card h3{margin:18px 0 4px;color:#261b43;font-size:18px;font-weight:800}
+.expense-trip-destination{min-height:17px;margin:0;color:#938b9f;font-size:10px}
+.expense-trip-total{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:20px 0 14px;padding:13px 14px;border-radius:13px;background:#faf8fc}
+.expense-trip-total small{color:#887f96;font-size:10px}.expense-trip-total strong{color:#271d43;font-size:16px;font-weight:800}
+.expense-budget>div:first-child{display:flex;justify-content:space-between;color:#716780;font-size:10px}.expense-budget>div:first-child b{color:#34234f}
+.expense-progress{height:7px;margin:8px 0;border-radius:10px;background:#eeeaf3;overflow:hidden}.expense-progress i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#9a63df,#d3f522)}
+.expense-budget>small{color:#92899d;font-size:9px}.expense-no-budget{padding:10px 0;color:#a098aa;font-size:10px}
+.expense-trip-card>button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:17px;padding:11px;border:0;border-radius:22px;background:#d6f522;color:#28200d;font-size:10px;font-weight:800;cursor:pointer}
+.expense-empty{padding:45px 20px;text-align:center;border:1px dashed #dcd2e9;border-radius:20px;background:#fff}
+.expense-empty>span{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:17px;background:#f0e7ff;color:#8051c4}
+.expense-empty h3{margin:14px 0 6px;color:#281e44;font-size:18px}.expense-empty p{max-width:420px;margin:0 auto 18px;color:#8c8498;font-size:11px;line-height:1.7}
+.expense-tip{display:flex;align-items:flex-start;gap:13px;padding:16px 18px;border:1px solid #eee7f6;border-radius:15px;background:#fbf9fe}
+.expense-tip>span{color:#8a57cb;font-size:20px}.expense-tip b{color:#392a55;font-size:11px}.expense-tip p{margin:4px 0 0;color:#898196;font-size:10px;line-height:1.7}
+@media(max-width:900px){.expense-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.expense-welcome{padding:28px}.expense-welcome-art{margin-right:2%}}
+@media(max-width:620px){.expense-dashboard{gap:18px}.expense-welcome{min-height:0;padding:25px 22px}.expense-welcome-art{display:none}.expense-trip-grid{grid-template-columns:1fr}.expense-section-heading{align-items:flex-start}.expense-section-heading h2{font-size:21px}.expense-metrics article{padding:15px}.expense-trip-card{padding:17px}}
+@media(max-width:360px){.expense-metrics{grid-template-columns:1fr}.expense-welcome h2{font-size:27px}}
