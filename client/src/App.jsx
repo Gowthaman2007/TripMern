@@ -273,7 +273,7 @@ function PageFrame({ user, setUser, page, title, subtitle, children }) {
           <button onClick={logout}><LogOut size={18} /> Log out</button>
         </div>
       </aside>
-      <main className="atlas-main atlas-page-main">
+      <main className={`atlas-main atlas-page-main page-${page}`}>
         <header className="atlas-topbar">
           <button className="atlas-mobile-menu" onClick={() => setMobileOpen(true)}>
             <Menu />
@@ -951,9 +951,8 @@ function ProfilePanel({ user, setUser, notice, trips = [], wishlistCount = 0 }) 
     <section className="profile-dashboard">
       <div className="profile-cover">
         <div className="profile-cover-copy">
-          <span className="profile-eyebrow"><Compass size={14}/> YOUR JOURNEY, YOUR WAY</span>
-          <h2>A little space<br/><em>to call yours.</em></h2>
-          <p>Keep your details up to date and make every trip feel more personal.</p>
+          <h2>Your Profile</h2>
+          <p>Manage your TripMate account and personal details.</p>
         </div>
         <div className="profile-cover-art" aria-hidden="true">
           <span className="profile-sun"/>
@@ -1011,10 +1010,10 @@ function ProfilePanel({ user, setUser, notice, trips = [], wishlistCount = 0 }) 
       <div className="profile-quick-section">
         <div className="profile-section-heading"><div><span>ACCOUNT SHORTCUTS</span><h3>Quick actions</h3></div><small>More control, less hassle</small></div>
         <div className="profile-quick-grid">
-          <article className="profile-quick-card quick-purple"><span><Lock size={22}/></span><div><b>Password & security</b><p>Keep your account protected.</p></div><small>Managed through verified account flows</small></article>
-          <article className="profile-quick-card quick-lime"><span><ShieldCheck size={22}/></span><div><b>Email verification</b><p>Use a verified email for account recovery.</p></div><small>Verification flow required</small></article>
-          <article className="profile-quick-card quick-purple"><span><Star size={22}/></span><div><b>TripMate Premium</b><p>Explore more ways to plan together.</p></div><small>Premium features coming soon</small></article>
-          <article className="profile-quick-card quick-lime"><span><UserCircle size={22}/></span><div><b>Profile photo</b><p>Your initials identify your account.</p></div><small>Photo uploads aren't available yet</small></article>
+          <article className="profile-quick-card quick-purple"><span><Lock size={22}/></span><div><b>Change Password</b><p>Update your account password.</p></div><small>Use the verified password reset flow</small></article>
+          <article className="profile-quick-card quick-lime"><span><ShieldCheck size={22}/></span><div><b>Verify Email</b><p>Keep your account secure.</p></div><small>Email verification flow required</small></article>
+          <article className="profile-quick-card quick-purple"><span><Star size={22}/></span><div><b>Upgrade Plan</b><p>Unlock premium travel features.</p></div><small>Premium features coming soon</small></article>
+          <article className="profile-quick-card quick-lime"><span><UserCircle size={22}/></span><div><b>Edit Profile Photo</b><p>Update your display picture.</p></div><small>Photo uploads aren't available yet</small></article>
         </div>
       </div>
     </section>
