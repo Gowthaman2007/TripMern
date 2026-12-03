@@ -377,12 +377,9 @@ function AppPage({ page, user, setUser }) {
               trips={trips} filteredTrips={filtered} query={query}
               setQuery={setQuery} navigate={nav} onJoined={refresh} />}
 
-            {page === "groups" && <>
-              <PageHeading title="Trips shared with your crew"
-                text="Open a trip to copy its join code and manage member roles." />
-              <TripCards trips={trips.filter(t => (t.members || []).length > 1)} showMembers />
-              <JoinTrip onJoined={refresh} />
-            </>}
+            {page === "groups" && <GroupsDashboard
+              trips={trips.filter(t => (t.members || []).length > 1)}
+              onJoined={refresh} navigate={nav} />}
 
             {page === "votes" && <>
               <PageHeading title="Polls across your trips"
@@ -549,26 +546,38 @@ function ListCard({ title, detail, action, onClick }) {
   );
 }
 
-function TripCards({ trips, showMembers = false }) {
-  const nav = useNavigate();
-  return trips.length ? (
-    <div className="atlas-destination-grid">
-      {trips.map(t => (
-        <article className="atlas-destination-card" key={t._id}>
-          <img src={t.coverImage || P.mountain} alt={t.title} />
-          <div><b>{t.title}</b>
-            <small>{(t.destinations || []).map(d => d.name).join(" · ") || "Destination to be planned"}</small>
-            <p>{t.startDate ? new Date(t.startDate).toLocaleDateString() : "Dates not set"}
-              {" · "}{t.members?.length || 1} travellers {showMembers ? "· Shared trip" : ""}</p>
-            <button className="atlas-lime" onClick={() => nav(`/app/trip/${t._id}`)}>
-              Open trip <ArrowUpRight size={14} />
-            </button>
+function GroupsDashboard({ trips, onJoined, navigate }) {
+  const members = trips.reduce((sum, trip) => sum + (trip.members?.length || 1), 0);
+  const destinations = [...new Set(trips.flatMap(t => (t.destinations || []).map(d => d.name).filter(Boolean)))];
+  return (
+    <section className="groups-page">
+      <div className="groups-hero">
+        <div className="groups-hero-copy">
+          <span className="groups-eyebrow">BETTER JOURNEYS, TOGETHER</span>
+          <h2>Good trips are<br/><em>better shared.</em></h2>
+          <p>Bring your favourite people into the plan. Keep every shared journey, destination and travel detail together.</p>
+          <button onClick={() => navigate("/app")}>Plan a group trip <ArrowUpRight size={16}/></button>
+        </div>
+        <div className="groups-hero-art" aria-hidden="true"><span className="groups-orbit one"/><span className="groups-orbit two"/><Users size={66} strokeWidth={1.15}/><span>YOUR CREW, YOUR JOURNEY</span></div>
+      </div>
+      <div className="groups-stats">
+        <article><span><Users/></span><div><b>{trips.length}</b><small>Shared trips</small></div></article>
+        <article><span><UserCircle/></span><div><b>{members}</b><small>Travellers in your groups</small></div></article>
+        <article><span><MapPin/></span><div><b>{destinations.length}</b><small>Destinations together</small></div></article>
+      </div>
+      <div className="groups-section-head"><div><span className="groups-eyebrow dark">YOUR TRAVEL CREW</span><h3>Trips shared with your crew</h3><p>Open a trip to manage members, copy its join code and plan together.</p></div><span className="groups-count">{trips.length} {trips.length === 1 ? "group" : "groups"}</span></div>
+      {trips.length ? <div className="groups-grid">{trips.map((trip,index) => (
+        <article className="groups-card" key={trip._id}>
+          <div className="groups-card-image"><img src={trip.coverImage || P.mountain} alt={trip.title || "Group trip"} loading="lazy"/><span className="groups-card-index">GROUP JOURNEY · {String(index+1).padStart(2,"0")}</span><span className="groups-member-pill"><Users size={13}/>{trip.members?.length || 1} members</span></div>
+          <div className="groups-card-body"><span className="groups-destination"><MapPin size={14}/>{(trip.destinations || []).map(d=>d.name).filter(Boolean).join(" · ") || "Destination to be planned"}</span><h4>{trip.title || "Untitled trip"}</h4>
+            <div className="groups-card-meta"><span><CalendarDays size={14}/>{trip.startDate ? new Date(trip.startDate).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}) : "Dates not set"}</span><span><Users size={14}/>{trip.members?.length || 1} travellers</span></div>
+            <button className="groups-open" onClick={()=>navigate(`/app/trip/${trip._id}`)}>Open group trip <ArrowUpRight size={15}/></button>
           </div>
         </article>
-      ))}
-    </div>
-  ) : <EmptyState title="No trips found"
-    text="Create a trip or join one using its invitation code." />;
+      ))}</div> : <div className="groups-empty"><span><Users size={28}/></span><h3>Your crew's first trip starts here</h3><p>Create a trip and invite friends, or join a group with an invitation code below.</p><button onClick={()=>navigate("/app")}>Create a trip <ArrowUpRight size={15}/></button></div>}
+      <div className="groups-join-panel"><div><span className="groups-eyebrow dark">GOT AN INVITATION?</span><h3>Join your travel crew</h3><p>Enter the trip code shared by your friend to join their plans.</p></div><JoinTrip onJoined={onJoined}/></div>
+    </section>
+  );
 }
 
 function TripsDashboard({ trips, filteredTrips, query, setQuery, navigate, onJoined }) {
