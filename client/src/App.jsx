@@ -381,20 +381,7 @@ function AppPage({ page, user, setUser }) {
               trips={trips.filter(t => (t.members || []).length > 1)}
               onJoined={refresh} navigate={nav} />}
 
-            {page === "votes" && <>
-              <PageHeading title="Polls across your trips"
-                text="Vote and review group decisions inside each trip." />
-              {trips.filter(t => t.polls?.length).length
-                ? trips.filter(t => t.polls?.length).map(t => (
-                  <ListCard key={t._id} title={t.title}
-                    detail={`${t.polls.length} poll(s)`}
-                    action="Open group votes"
-                    onClick={() => nav(`/app/trip/${t._id}`)} />
-                ))
-                : <EmptyState title="No group polls yet"
-                  text="Create a poll from a trip's Group & votes tab."
-                  action="View my trips" onClick={() => nav("/app/trips")} />}
-            </>}
+            {page === "votes" && <VotesDashboard trips={trips} navigate={nav} /> }
 
             {page === "expenses" && <>
               <div className="atlas-stat-row">
@@ -544,6 +531,33 @@ function ListCard({ title, detail, action, onClick }) {
       <button className="atlas-lime" onClick={onClick}>{action}</button>
     </article>
   );
+}
+
+function VotesDashboard({ trips, navigate }) {
+  const pollTrips = trips.filter(t => Array.isArray(t.polls) && t.polls.length);
+  const pollCount = pollTrips.reduce((n,t) => n + t.polls.length, 0);
+  const members = pollTrips.reduce((n,t) => n + (t.members?.length || 1), 0);
+  return <section className="votes-page">
+    <div className="votes-hero"><div className="votes-hero-copy">
+      <span className="votes-eyebrow">MAKE THE PLAN TOGETHER</span>
+      <h2>Big decisions.<br/><em>One shared voice.</em></h2>
+      <p>Choose destinations, activities and the little details together. Every vote brings your next adventure closer.</p>
+      <button onClick={()=>navigate("/app/trips")}>Explore your trips <ArrowUpRight size={16}/></button>
+    </div><div className="votes-hero-art" aria-hidden="true"><span className="votes-orbit a"/><span className="votes-orbit b"/><Vote size={68} strokeWidth={1.15}/><span>YOUR CREW DECIDES</span></div></div>
+    <div className="votes-stats">
+      <article><span><Vote/></span><div><b>{pollCount}</b><small>Active polls</small></div></article>
+      <article><span><Plane/></span><div><b>{pollTrips.length}</b><small>Trips with decisions</small></div></article>
+      <article><span><Users/></span><div><b>{members}</b><small>Travellers involved</small></div></article>
+    </div>
+    <div className="votes-section-head"><div><span className="votes-eyebrow dark">YOUR GROUP DECISIONS</span><h3>Polls across your trips</h3><p>Open a trip to cast your vote or review the group's choices.</p></div><span className="votes-count">{pollCount} {pollCount===1?"poll":"polls"}</span></div>
+    {pollTrips.length ? <div className="votes-grid">{pollTrips.map((t,i)=><article className="votes-card" key={t._id}>
+      <div className="votes-card-top"><span className="votes-card-icon"><Vote size={22}/></span><span className="votes-card-number">TRIP DECISION · {String(i+1).padStart(2,"0")}</span><span className="votes-card-total">{t.polls.length} {t.polls.length===1?"poll":"polls"}</span></div>
+      <div className="votes-card-body"><span className="votes-trip-destination"><MapPin size={14}/>{(t.destinations||[]).map(d=>d.name).filter(Boolean).join(" · ")||"Destination to be planned"}</span><h4>{t.title||"Untitled trip"}</h4>
+      <div className="votes-card-meta"><span><Users size={14}/>{t.members?.length||1} travellers</span><span><CalendarDays size={14}/>{t.startDate?new Date(t.startDate).toLocaleDateString("en-IN",{day:"numeric",month:"short"}):"Dates not set"}</span></div>
+      <button className="votes-open" onClick={()=>navigate(`/app/trip/${t._id}`)}>Open group votes <ArrowUpRight size={15}/></button></div>
+    </article>)}</div> : <div className="votes-empty"><span><Vote size={28}/></span><small>YOUR FIRST GROUP DECISION</small><h3>No polls yet — let's decide something.</h3><p>Create a poll inside any trip to let everyone vote on destinations, activities and plans.</p><button onClick={()=>navigate("/app/trips")}>View my trips <ArrowUpRight size={15}/></button></div>}
+    <div className="votes-tip"><span><CheckCircle2 size={18}/></span><p><b>Good plans are made together.</b><br/>Open a trip to create a poll and bring everyone's ideas into the conversation.</p></div>
+  </section>;
 }
 
 function GroupsDashboard({ trips, onJoined, navigate }) {
