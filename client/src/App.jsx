@@ -392,7 +392,7 @@ function AppPage({ page, user, setUser }) {
 
             {page === "notifications" && <NotificationsDashboard trips={trips} navigate={nav} />}
 
-            {page === "profile" && <ProfilePanel user={user} setUser={setUser} notice={setNotice} />}
+            {page === "profile" && <ProfilePanel user={user} setUser={setUser} notice={setNotice} trips={trips} wishlistCount={wishlist.length} />}
           </>
         )}
       </div>
@@ -921,7 +921,7 @@ function JoinTrip({ onJoined }) {
   );
 }
 
-function ProfilePanel({ user, setUser, notice }) {
+function ProfilePanel({ user, setUser, notice, trips = [], wishlistCount = 0 }) {
   const [name, setName] = useState(user.name || "");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -943,21 +943,81 @@ function ProfilePanel({ user, setUser, notice }) {
     }
   }
 
+  const groupCount = trips.filter(t => (t.members || []).length > 1).length;
+  const tripCount = trips.length;
+  const firstName = (name || user.name || "traveller").trim().split(/\\s+/)[0];
+
   return (
-    <form className="atlas-profile-form" onSubmit={save}>
-      <div className="profile-avatar">{name?.[0]?.toUpperCase() || "T"}</div>
-      <label>Full name
-        <input value={name} onChange={e => setName(e.target.value)} required minLength="2" />
-      </label>
-      <label>Email address
-        <input value={user.email || ""} disabled />
-      </label>
-      {error && <p className="error">{error}</p>}
-      <button className="atlas-lime" disabled={busy}>
-        {busy ? "Saving…" : "Save profile"}
-      </button>
-      <p className="muted-note">Email changes and password resets need a verified account flow.</p>
-    </form>
+    <section className="profile-dashboard">
+      <div className="profile-cover">
+        <div className="profile-cover-copy">
+          <span className="profile-eyebrow"><Compass size={14}/> YOUR JOURNEY, YOUR WAY</span>
+          <h2>A little space<br/><em>to call yours.</em></h2>
+          <p>Keep your details up to date and make every trip feel more personal.</p>
+        </div>
+        <div className="profile-cover-art" aria-hidden="true">
+          <span className="profile-sun"/>
+          <span className="profile-mountain mountain-back"/>
+          <span className="profile-mountain mountain-front"/>
+          <span className="profile-hiker"><Plane size={19}/></span>
+          <i className="profile-star star-one">✦</i><i className="profile-star star-two">✧</i>
+        </div>
+      </div>
+
+      <div className="profile-layout">
+        <aside className="profile-identity-card">
+          <div className="profile-landscape"/>
+          <div className="profile-avatar-wrap">
+            <div className="profile-avatar-large">{(name || user.name || "T").trim().charAt(0).toUpperCase()}</div>
+            <span className="profile-avatar-status"><CheckCircle2 size={15}/></span>
+          </div>
+          <div className="profile-identity">
+            <h3>{user.name || "TripMate traveller"}</h3>
+            <p>{user.email}</p>
+            <span className="profile-plan"><Star size={12}/> Free plan</span>
+          </div>
+          <div className="profile-stats">
+            <article><Plane size={17}/><b>{tripCount}</b><span>Trips</span></article>
+            <article><Users size={17}/><b>{groupCount}</b><span>Groups</span></article>
+            <article><Heart size={17}/><b>{wishlistCount}</b><span>Saved</span></article>
+          </div>
+          <div className="profile-card-foot"><ShieldCheck size={15}/> Your account details stay private.</div>
+        </aside>
+
+        <form className="profile-edit-card" onSubmit={save}>
+          <div className="profile-card-heading">
+            <span><Settings size={21}/></span>
+            <div><h3>Edit profile</h3><p>Update your personal information.</p></div>
+          </div>
+          <div className="profile-fields">
+            <label><span><UserCircle size={16}/> Full name</span>
+              <input value={name} onChange={e => setName(e.target.value)} required minLength="2" placeholder="Enter your name"/>
+            </label>
+            <label><span><Lock size={16}/> Email address</span>
+              <input value={user.email || ""} disabled/>
+            </label>
+          </div>
+          <div className="profile-info-note"><ShieldCheck size={18}/><span><b>Account security</b>Email changes and password resets need a verified account flow.</span></div>
+          {error && <p className="error">{error}</p>}
+          <div className="profile-form-actions">
+            <span className="profile-save-hint">Your changes are saved to your TripMate account.</span>
+            <button className="profile-save-button" disabled={busy}>
+              {busy ? <><span className="profile-spinner"/> Saving…</> : <><CheckCircle2 size={17}/> Save profile</>}
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div className="profile-quick-section">
+        <div className="profile-section-heading"><div><span>ACCOUNT SHORTCUTS</span><h3>Quick actions</h3></div><small>More control, less hassle</small></div>
+        <div className="profile-quick-grid">
+          <article className="profile-quick-card quick-purple"><span><Lock size={22}/></span><div><b>Password & security</b><p>Keep your account protected.</p></div><small>Managed through verified account flows</small></article>
+          <article className="profile-quick-card quick-lime"><span><ShieldCheck size={22}/></span><div><b>Email verification</b><p>Use a verified email for account recovery.</p></div><small>Verification flow required</small></article>
+          <article className="profile-quick-card quick-purple"><span><Star size={22}/></span><div><b>TripMate Premium</b><p>Explore more ways to plan together.</p></div><small>Premium features coming soon</small></article>
+          <article className="profile-quick-card quick-lime"><span><UserCircle size={22}/></span><div><b>Profile photo</b><p>Your initials identify your account.</p></div><small>Photo uploads aren't available yet</small></article>
+        </div>
+      </div>
+    </section>
   );
 }
 
