@@ -12,7 +12,7 @@ import {
   FileText, Vote, Copy, Star, Bell, UserCircle, Trash2,
   CheckCircle2, Menu, X, ChevronLeft, ChevronRight, Settings,
   Clock, Map, Share2, Globe2, Mountain, Building2, Trees,
-  Umbrella, SlidersHorizontal, ChartNoAxesCombined
+  Umbrella, SlidersHorizontal, ChartNoAxesCombined, Lock, ShieldCheck, PackageCheck
 } from "lucide-react";
 import api from "./api";
 
@@ -388,15 +388,7 @@ function AppPage({ page, user, setUser }) {
 
             {page === "calendar" && <CalendarDashboard trips={trips} navigate={nav} />}
 
-            {page === "vault" && <>
-              <PageHeading title="Documents and packing lists"
-                text="Choose a trip to access its shared document links and checklist." />
-              {trips.map(t => <ListCard key={t._id} title={t.title}
-                detail={`${t.documents?.length || 0} documents · ${t.checklist?.length || 0} checklist items`}
-                action="Open travel vault" onClick={() => nav(`/app/trip/${t._id}`)} />)}
-              {!trips.length && <EmptyState title="Your travel vault is empty"
-                text="Create a trip to start storing travel links and checklists." />}
-            </>}
+            {page === "vault" && <VaultDashboard trips={trips} navigate={nav} />}
 
             {page === "notifications" && <>
               <PageHeading title="Recent trip activity"
@@ -420,6 +412,88 @@ function AppPage({ page, user, setUser }) {
 
 function PageHeading({ title, text }) {
   return <div className="atlas-page-heading"><h2>{title}</h2><p>{text}</p></div>;
+}
+
+
+function VaultDashboard({ trips, navigate }) {
+  const [opening, setOpening] = useState("");
+  function unlock(id) {
+    if (opening) return;
+    setOpening(id);
+    window.setTimeout(() => navigate(`/app/trip/${id}`), 760);
+  }
+  const documents = trips.reduce((sum, trip) => sum + (trip.documents?.length || 0), 0);
+  const checklist = trips.reduce((sum, trip) => sum + (trip.checklist?.length || 0), 0);
+  const packed = trips.reduce((sum, trip) => sum + (trip.checklist || []).filter(item => item.done).length, 0);
+  return <section className="vault-dashboard">
+    <div className="vault-hero">
+      <div className="vault-hero-copy">
+        <span className="vault-eyebrow"><ShieldCheck size={14}/> YOUR PRIVATE TRAVEL ARCHIVE</span>
+        <h2>Every detail.<br/><em>Safely kept.</em></h2>
+        <p>Keep tickets, bookings, important links and packing essentials together. One secure-feeling space for every journey.</p>
+        <a href="#vault-trips" className="vault-hero-link">Explore your vault <ArrowUpRight size={15}/></a>
+      </div>
+      <div className="vault-visual" aria-hidden="true">
+        <div className="vault-glow"/>
+        <div className="vault-safe">
+          <div className="vault-safe-rim">
+            <div className="vault-safe-face">
+              <div className="vault-safe-brand">TRIPMATE <span>• PRIVATE</span></div>
+              <div className="vault-wheel"><i/><b/><span/></div>
+              <div className="vault-safe-bolts"><i/><i/><i/><i/></div>
+              <div className="vault-safe-bottom"><Lock size={12}/> PERSONAL ARCHIVE</div>
+            </div>
+          </div>
+        </div>
+        <span className="vault-orbit orbit-a"/><span className="vault-orbit orbit-b"/>
+        <span className="vault-float-icon"><FileText size={17}/></span>
+        <span className="vault-float-check"><CheckCircle2 size={17}/></span>
+      </div>
+    </div>
+    <div className="vault-stats">
+      <article><span><FileText size={18}/></span><div><b>{documents}</b><small>Saved documents</small></div></article>
+      <article><span><PackageCheck size={18}/></span><div><b>{checklist}</b><small>Packing essentials</small></div></article>
+      <article><span><CheckCircle2 size={18}/></span><div><b>{packed}</b><small>Items checked off</small></div></article>
+    </div>
+    <div className="vault-section-heading" id="vault-trips">
+      <div><span>YOUR JOURNEYS</span><h2>Choose a vault to unlock</h2><p>Each trip has its own collection of documents and checklists.</p></div>
+      <b>{trips.length} {trips.length === 1 ? "vault" : "vaults"}</b>
+    </div>
+    {trips.length ? <div className="vault-trip-grid">
+      {trips.map((trip,index) => {
+        const done = (trip.checklist || []).filter(item => item.done).length;
+        const total = (trip.checklist || []).length;
+        const progress = total ? Math.round(done / total * 100) : 0;
+        const isOpening = opening === trip._id;
+        return <article className={`vault-trip-card ${isOpening ? "is-opening" : ""}`} key={trip._id}
+          style={{"--vault-delay": `${index * 75}ms`}}>
+          <div className="vault-card-top">
+            <span className="vault-card-icon"><Lock size={18}/></span>
+            <span className="vault-private"><ShieldCheck size={12}/> PRIVATE SPACE</span>
+          </div>
+          <div className="vault-card-content">
+            <h3>{trip.title}</h3>
+            <p>{(trip.destinations || []).map(d => d.name).join(" · ") || "Your travel collection"}</p>
+          </div>
+          <div className="vault-card-meta">
+            <span><FileText size={14}/>{trip.documents?.length || 0} documents</span>
+            <span><CheckCircle2 size={14}/>{total} checklist items</span>
+          </div>
+          <div className="vault-progress"><div><span>PACKING PROGRESS</span><b>{progress}%</b></div><i><span style={{width:`${progress}%`}}/></i></div>
+          <button type="button" onClick={() => unlock(trip._id)} disabled={!!opening}>
+            <span>{isOpening ? "Unlocking vault…" : "Unlock travel vault"}</span>
+            {isOpening ? <span className="vault-button-spinner"/> : <ArrowUpRight size={16}/>}
+          </button>
+          <div className="vault-card-shine"/>
+        </article>;
+      })}
+    </div> : <div className="vault-empty">
+      <span><Lock size={23}/></span><h3>Your vault is waiting</h3>
+      <p>Create your first trip to start keeping travel documents and packing essentials in one place.</p>
+      <button onClick={() => navigate("/app/trips")}>Create a trip <ArrowUpRight size={15}/></button>
+    </div>}
+    <div className="vault-security-note"><ShieldCheck size={17}/><p><b>Your plans, neatly organised.</b><span>Trip documents and checklists stay attached to their respective trips.</span></p></div>
+  </section>;
 }
 
 function CalendarDashboard({ trips, navigate }) {
