@@ -2287,3 +2287,56 @@ button,input { font-family:inherit; }
 @media(max-width:900px){.expense-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.expense-welcome{padding:28px}.expense-welcome-art{margin-right:2%}}
 @media(max-width:620px){.expense-dashboard{gap:18px}.expense-welcome{min-height:0;padding:25px 22px}.expense-welcome-art{display:none}.expense-trip-grid{grid-template-columns:1fr}.expense-section-heading{align-items:flex-start}.expense-section-heading h2{font-size:21px}.expense-metrics article{padding:15px}.expense-trip-card{padding:17px}}
 @media(max-width:360px){.expense-metrics{grid-template-columns:1fr}.expense-welcome h2{font-size:27px}}
+
+
+/* Travel calendar — editorial journey timeline */
+.calendar-dashboard{display:flex;flex-direction:column;gap:24px;padding:5px 0 38px}
+.calendar-hero{position:relative;display:flex;align-items:center;justify-content:space-between;gap:28px;min-height:275px;overflow:hidden;padding:35px 42px;border-radius:27px;background:linear-gradient(115deg,#261743 0%,#49306f 57%,#7953a2 100%);color:#fff}
+.calendar-hero:before,.calendar-hero:after{content:"";position:absolute;border:1px solid #ffffff18;border-radius:50%;pointer-events:none}
+.calendar-hero:before{width:360px;height:360px;right:3%;top:-220px;box-shadow:0 0 0 38px #ffffff08,0 0 0 78px #ffffff05}
+.calendar-hero:after{width:190px;height:190px;right:28%;bottom:-145px}
+.calendar-hero-copy{position:relative;z-index:1;max-width:490px}
+.calendar-kicker{display:inline-flex;align-items:center;gap:8px;color:#ddc9ff;font-size:9px;font-weight:800;letter-spacing:.15em}
+.calendar-hero h2{margin:13px 0 10px;color:#fff;font-size:clamp(30px,3.6vw,43px);line-height:1.08;letter-spacing:-.06em;font-weight:800}
+.calendar-hero h2 em{color:#d8f45a;font-style:normal}
+.calendar-hero p{max-width:390px;margin:0 0 20px;color:#e4dced;font-size:12px;line-height:1.8}
+.calendar-hero-copy>button{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:0 18px;border:0;border-radius:24px;background:#d6f522;color:#251f0d;font:800 11px "Poppins",sans-serif;cursor:pointer;transition:transform .2s}
+.calendar-hero-copy>button:hover{transform:translateY(-2px)}
+.calendar-hero-art{position:relative;z-index:1;display:grid;place-items:center;width:250px;min-width:220px;height:210px;margin-right:5%}
+.calendar-art-card{width:165px;padding:15px 17px 14px;border:1px solid #ffffff70;border-radius:18px;background:linear-gradient(145deg,#ffffffed,#eee6f9e8);color:#2b2046;box-shadow:0 18px 50px #140c2d55;transform:rotate(5deg)}
+.calendar-art-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #e8e0f1;color:#7d57ad;font-size:8px;font-weight:800;letter-spacing:.13em}
+.calendar-art-card>strong{display:block;margin-top:10px;font-size:48px;line-height:1;font-weight:800;letter-spacing:-.08em}
+.calendar-art-card>b{display:block;margin-top:3px;color:#8664ac;font-size:9px;letter-spacing:.17em}
+.calendar-art-dots{display:flex;gap:7px;margin:14px 0 12px}.calendar-art-dots i{width:8px;height:8px;border-radius:50%;background:#c9b5e6}.calendar-art-dots i:nth-child(3){background:#d5f322;box-shadow:0 0 0 4px #d5f32230}
+.calendar-art-caption{display:block;padding-top:9px;border-top:1px solid #e8e0f1;color:#8b8298;font-size:8px}
+.calendar-spark{position:absolute;color:#e3f77a;font-size:25px}.calendar-spark.one{top:12px;right:28px}.calendar-spark.two{bottom:18px;left:14px;color:#e8d9ff}
+.calendar-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.calendar-stats article{display:flex;align-items:center;gap:13px;min-height:83px;padding:16px 19px;border:1px solid #eee8f5;border-radius:18px;background:#fff;box-shadow:0 7px 23px #26164108}
+.cal-stat-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:14px}.cal-stat-icon.purple{background:#f0e7ff;color:#8051c4}.cal-stat-icon.green{background:#eff7dd;color:#6d8c1d}.cal-stat-icon.peach{background:#fff0e8;color:#c47b51}
+.calendar-stats b,.calendar-stats small{display:block}.calendar-stats b{color:#281e45;font-size:22px;font-weight:800}.calendar-stats small{margin-top:3px;color:#8b8297;font-size:10px}
+.calendar-section-title{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:4px 2px 0}
+.calendar-kicker-text{color:#9466c9;font-size:9px;font-weight:800;letter-spacing:.15em}
+.calendar-section-title h2{margin:6px 0 4px;color:#241a40;font-size:24px;font-weight:800;letter-spacing:-.045em}
+.calendar-section-title p{margin:0;color:#8c8498;font-size:11px;line-height:1.7}
+.calendar-total{padding:8px 12px;border-radius:20px;background:#f0e8fc;color:#7448b5;font-size:10px;font-weight:800;white-space:nowrap}
+.calendar-next{display:flex;align-items:center;gap:14px;padding:15px 18px;border:1px solid #e6dbf4;border-radius:17px;background:linear-gradient(100deg,#f7f1ff,#fff 75%);box-shadow:0 7px 22px #30204f08}
+.calendar-next-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:14px;background:#eadcff;color:#8051c4}
+.calendar-next>div:nth-child(2){display:flex;flex-direction:column;gap:3px;min-width:0}.calendar-next small{color:#9368c7;font-size:8px;font-weight:800;letter-spacing:.15em}.calendar-next b{color:#2a2045;font-size:13px}.calendar-next span{color:#898095;font-size:10px}
+.calendar-next button{display:flex;align-items:center;gap:6px;margin-left:auto;padding:9px 13px;border:0;border-radius:20px;background:#d6f522;color:#2b250f;font:800 9px "Poppins",sans-serif;white-space:nowrap;cursor:pointer}
+.calendar-trip-list{display:flex;flex-direction:column;gap:12px}
+.calendar-trip-card{display:flex;align-items:center;gap:18px;min-width:0;padding:17px 19px;border:1px solid #eee8f5;border-radius:19px;background:#fff;box-shadow:0 7px 23px #26164108;transition:transform .2s,box-shadow .2s}
+.calendar-trip-card:hover{transform:translateY(-2px);box-shadow:0 13px 28px #26164112}
+.calendar-date-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;width:67px;height:72px;flex:0 0 67px;border:1px solid #e9ddf7;border-radius:16px;background:linear-gradient(150deg,#f6efff,#eee4ff);color:#6e45a9}
+.calendar-date-tile b{font-size:26px;line-height:1;font-weight:800;letter-spacing:-.05em}.calendar-date-tile span{margin-top:6px;font-size:9px;font-weight:800;letter-spacing:.12em}
+.calendar-trip-info{flex:1;min-width:0}
+.calendar-trip-label{display:flex;align-items:center;gap:10px}.calendar-trip-label span{color:#8c5bc2;font-size:8px;font-weight:800;letter-spacing:.12em}.calendar-trip-label small{color:#aaa2b3;font-size:8px;font-weight:700;letter-spacing:.1em}
+.calendar-trip-info h3{margin:5px 0 5px;color:#281e43;font-size:16px;font-weight:800;overflow-wrap:anywhere}
+.calendar-trip-info p,.calendar-trip-dates{display:flex;align-items:center;gap:6px;margin:0;color:#8b8297;font-size:10px;line-height:1.6}
+.calendar-trip-info p svg,.calendar-trip-dates svg{flex:0 0 auto;color:#9166c4}
+.calendar-trip-dates{margin-top:4px;color:#6f667e}
+.calendar-open{display:flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:0 14px;border:1px solid #e8e0f1;border-radius:22px;background:#fff;color:#6e48a4;font:700 9px "Poppins",sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s,border-color .2s}
+.calendar-open:hover{border-color:#d4bbed;background:#f7f1ff}
+.calendar-dashboard .atlas-empty,.calendar-dashboard .empty-state{margin-top:0}
+@media(max-width:850px){.calendar-hero{padding:30px}.calendar-hero-art{margin-right:0}.calendar-trip-card{gap:13px}}
+@media(max-width:620px){.calendar-dashboard{gap:18px}.calendar-hero{min-height:0;padding:25px 22px}.calendar-hero-art{display:none}.calendar-hero h2{font-size:32px}.calendar-stats{grid-template-columns:1fr;gap:9px}.calendar-stats article{min-height:66px}.calendar-section-title{align-items:flex-start}.calendar-section-title h2{font-size:21px}.calendar-next{align-items:flex-start;flex-wrap:wrap}.calendar-next button{margin-left:56px}.calendar-trip-card{align-items:flex-start;flex-wrap:wrap;padding:14px}.calendar-date-tile{width:58px;height:64px;flex-basis:58px}.calendar-trip-info{width:calc(100% - 75px)}.calendar-open{margin-left:72px}}
+@media(max-width:370px){.calendar-trip-card{gap:10px}.calendar-trip-info{width:calc(100% - 68px)}.calendar-open{margin-left:68px}}
