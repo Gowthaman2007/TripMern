@@ -365,16 +365,10 @@ function AppPage({ page, user, setUser }) {
 
         {loading ? <div className="atlas-empty">Loading your travel plans…</div> : (
           <>
-            {page === "wishlist" && <>
-              <PageHeading title="Saved destinations" text="Your shortlist is stored in this browser." />
-              {wishlist.length ? <div className="atlas-destination-grid">
-                {wishlist.map(d => <DestinationCard key={d.name} d={d}>
-                  <button className="atlas-lime" onClick={() => saveWish(d)}>Remove saved</button>
-                </DestinationCard>)}
-              </div> : <EmptyState title="Your wishlist is waiting"
-                text="Save a destination from Discover to keep it here."
-                action="Explore destinations" onClick={() => nav("/app/discover")} />}
-            </>}
+            {page === "wishlist" && <Wishlist
+              wishlist={wishlist} saveWish={saveWish} query={query} setQuery={setQuery}
+              category={wishlistCategory} setCategory={setWishlistCategory}
+              sort={wishlistSort} setSort={setWishlistSort} navigate={nav} />}
 
             {page === "discover" && <>
               <PageHeading title="Find your next somewhere"
@@ -1218,4 +1212,55 @@ function TripDetail() {
       )}
     </div>
   );
+}
+
+function Wishlist({ wishlist, saveWish, query, setQuery, category, setCategory, sort, setSort, navigate }) {
+  const categories = ["All", "Beach", "Mountain", "City", "Nature"];
+  const matches = (d, c) => {
+    const v = (d.name + " " + (d.type || "")).toLowerCase();
+    if (c === "All") return true;
+    if (c === "Beach") return /island|beach|coast|sea/.test(v);
+    if (c === "Mountain") return /mountain|alpine|dolomit|peak/.test(v);
+    if (c === "City") return /city|culture|kyoto|italy/.test(v);
+    return /nature|forest|garden|island|mountain/.test(v);
+  };
+  const visible = wishlist.filter(d => (d.name+" "+(d.type||"")).toLowerCase().includes(query.toLowerCase()))
+    .filter(d => matches(d, category))
+    .sort((a,b) => sort === "name" ? a.name.localeCompare(b.name) : sort === "type" ? (a.type||"").localeCompare(b.type||"") : 0);
+  const ideas = CATALOG.filter(d => !wishlist.some(w => w.name === d.name));
+  const count = c => c === "All" ? wishlist.length : wishlist.filter(d => matches(d,c)).length;
+  return <section className="wishlist-page">
+    <div className="wishlist-hero">
+      <div className="wishlist-hero-copy">
+        <span className="wishlist-eyebrow">YOUR NEXT ADVENTURE STARTS HERE</span>
+        <h2>Keep the places<br/><em>you love</em> close.</h2>
+        <p>Your personal collection of places to explore, memories to make, and journeys waiting to happen.</p>
+        <button className="wishlist-hero-button" onClick={() => navigate("/app/discover")}>Discover places <ArrowUpRight size={16}/></button>
+        <div className="wishlist-hero-foot"><span><Heart size={16}/> Curate your dream list</span><span>✦ Made for your next getaway</span></div>
+      </div><div className="wishlist-hero-image" role="img" aria-label="Mountain lake landscape"/>
+    </div>
+    <div className="wishlist-intro"><div><span className="wishlist-eyebrow">YOUR TRAVEL COLLECTION</span><h2>Your wishlist</h2>
+      <p>All the destinations you want to experience, in one beautiful place.</p></div>
+      <label className="wishlist-search"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search saved destinations…"/></label>
+    </div>
+    <div className="wishlist-stats">
+      <div className="wishlist-stat violet"><span><Heart/></span><div><b>{wishlist.length}</b><small>Saved places</small></div></div>
+      <div className="wishlist-stat peach"><span><Umbrella/></span><div><b>{count("Beach")}</b><small>Beach escapes</small></div></div>
+      <div className="wishlist-stat blue"><span><Mountain/></span><div><b>{count("Mountain")}</b><small>Mountain retreats</small></div></div>
+      <div className="wishlist-stat green"><span><Compass/></span><div><b>{new Set(wishlist.map(d=>d.name.split(",").slice(-1)[0].trim())).size}</b><small>Regions to explore</small></div></div>
+    </div>
+    <div className="wishlist-toolbar"><div className="wishlist-categories">{categories.map(c=><button key={c} className={category===c?"selected":""} onClick={()=>setCategory(c)}>{c}<span>{count(c)}</span></button>)}</div>
+      <label className="wishlist-sort"><SlidersHorizontal size={15}/><select value={sort} onChange={e=>setSort(e.target.value)}><option value="recent">Recently saved</option><option value="name">Name A–Z</option><option value="type">Category</option></select></label>
+    </div>
+    {visible.length ? <div className="wishlist-grid">{visible.map(d=><article className="wishlist-card" key={d.name}>
+      <div className="wishlist-photo"><img src={d.image||P.hero} alt={d.name} loading="lazy"/><button className="wishlist-heart" aria-label={"Remove "+d.name} onClick={()=>saveWish(d)}><Heart fill="currentColor" size={18}/></button></div>
+      <div className="wishlist-card-body"><div className="wishlist-card-title"><h3>{d.name}</h3><span>{d.type||"Destination"}</span></div>
+        <p className="wishlist-country"><MapPin size={13}/>{d.name.split(",").slice(-1)[0].trim()}</p><p className="wishlist-description">{d.description||"A wonderful place for your next travel story."}</p>
+        <div className="wishlist-card-actions"><button className="wishlist-explore" onClick={()=>navigate("/app?destination="+encodeURIComponent(d.name))}>Plan this trip <ArrowUpRight size={14}/></button><button className="wishlist-remove" aria-label={"Remove "+d.name} onClick={()=>saveWish(d)}><Trash2 size={16}/></button></div>
+      </div></article>)}</div> : <div className="wishlist-empty"><span><Heart size={25}/></span><h3>{wishlist.length?"No places match these filters":"Your wishlist is waiting"}</h3>
+      <p>{wishlist.length?"Try another category or search term.":"Save beautiful places from Discover and they will appear here, ready for your next adventure."}</p>
+      <button className="wishlist-explore" onClick={()=>{setCategory("All");setQuery("");navigate("/app/discover");}}>Explore destinations <ArrowUpRight size={14}/></button></div>}
+    <div className="wishlist-suggestions"><div><span className="wishlist-eyebrow">A LITTLE INSPIRATION</span><h3>Places worth dreaming about</h3><p>Discover somewhere new and save it for later.</p></div><button onClick={()=>navigate("/app/discover")}>Explore all <ArrowUpRight size={15}/></button></div>
+    <div className="wishlist-grid wishlist-grid-suggested">{ideas.map(d=><article className="wishlist-card" key={d.name}><div className="wishlist-photo"><img src={d.image} alt={d.name} loading="lazy"/><button className="wishlist-heart" aria-label={"Save "+d.name} onClick={()=>saveWish(d)}><Heart size={18}/></button></div><div className="wishlist-card-body"><div className="wishlist-card-title"><h3>{d.name}</h3><span>{d.type}</span></div><p className="wishlist-description">{d.description}</p><button className="wishlist-explore" onClick={()=>saveWish(d)}>Save to wishlist <Heart size={14}/></button></div></article>)}</div>
+  </section>;
 }
