@@ -1186,23 +1186,6 @@ function Home({ user, setUser, darkMode, setDarkMode }) {
             </div>
           </div>
         </section>
-        <nav className="tm-dark-quick-links" aria-label="TripMate quick links">
-          {[
-            [Plane,"My Trips","Your travel plans","trips","violet"],
-            [Compass,"Discover","Explore destinations","discover","blue"],
-            [Users,"Groups","Travel with friends","groups","teal"],
-            [ChartNoAxesCombined,"Group Votes","Decide together","votes","amber"],
-            [Wallet,"Expenses","Track & split costs","expenses","pink"],
-            [CalendarDays,"Calendar","Your trip schedule","calendar","purple"],
-            [PackageCheck,"Travel Vault","Photos & memories","vault","cyan"],
-            [Bell,"Notifications","Updates & alerts","notifications","rose"]
-          ].map(([Icon,label,description,path,tone]) => (
-            <button type="button" className={`tm-quick-card ${tone}`} key={path} onClick={() => nav("/app/"+path)}>
-              <Icon size={25}/><b>{label}</b><small>{description}</small><ArrowUpRight size={15}/>
-            </button>
-          ))}
-        </nav>
-
         {message && <div className="atlas-notice" role="status">{message}
           <button onClick={() => setMessage("")}>×</button></div>}
 
