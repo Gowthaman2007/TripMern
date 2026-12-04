@@ -9,7 +9,7 @@ import { motion } from "framer-motion";
 import {
   Plane, MapPin, CalendarDays, Wallet, Users, Plus, Search,
   ArrowUpRight, Compass, LayoutDashboard, LogOut, Heart,
-  FileText, Vote, Copy, Star, Bell, UserCircle, Trash2,
+  FileText, Vote, Copy, Star, Bell, UserCircle, Trash2, Camera,
   CheckCircle2, Menu, X, ChevronLeft, ChevronRight, Settings,
   Clock, Map, Share2, Globe2, Mountain, Building2, Trees,
   Umbrella, SlidersHorizontal, ChartNoAxesCombined, Lock, ShieldCheck, PackageCheck, Sun, Moon
@@ -41,6 +41,7 @@ const NAV_ITEMS = [
   [Wallet, "Expenses", "expenses"],
   [CalendarDays, "Calendar", "calendar"],
   [FileText, "Travel vault", "vault"],
+  [Camera, "Travel memories", "memories"],
   [Bell, "Notifications", "notifications"],
   [UserCircle, "My profile", "profile"]
 ];
@@ -362,6 +363,7 @@ function AppPage({ page, user, setUser, darkMode, setDarkMode }) {
     expenses: ["Expense overview", "A clear view of shared travel spending"],
     calendar: ["Travel calendar", "Your trips and activities by date"],
     vault: ["Travel vault", "Documents and checklists for your journeys"],
+    memories: ["Travel memories", "Capture the moments and places that make every trip special"],
     notifications: ["Notifications", "Recent updates from your travel plans"],
     profile: ["Your profile", "Manage your TripMate account"]
   };
@@ -403,6 +405,8 @@ function AppPage({ page, user, setUser, darkMode, setDarkMode }) {
             {page === "calendar" && <CalendarDashboard trips={trips} navigate={nav} />}
 
             {page === "vault" && <VaultDashboard trips={trips} navigate={nav} />}
+
+            {page === "memories" && <TravelMemories trips={trips} />}
 
             {page === "notifications" && <NotificationsDashboard trips={trips} navigate={nav} />}
 
@@ -1630,6 +1634,180 @@ function TripDetail() {
       )}
     </div>
   );
+}
+
+
+function TravelMemories({ trips }) {
+  const [tripId, setTripId] = useState(trips[0]?._id || "");
+  const [memories, setMemories] = useState([]);
+  const [cameraOn, setCameraOn] = useState(false);
+  const [stream, setStream] = useState(null);
+  const [location, setLocation] = useState(null);
+  const [locationStatus, setLocationStatus] = useState("Location is optional");
+  const [caption, setCaption] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState("");
+  const videoRef = React.useRef(null);
+  const canvasRef = React.useRef(null);
+  const selectedTrip = trips.find(t => String(t._id) === String(tripId));
+
+  useEffect(() => {
+    if (!tripId) { setMemories([]); return; }
+    let active = true;
+    api.get(`/memories/trip/${tripId}`).then(({ data }) => {
+      if (active) setMemories(Array.isArray(data) ? data : []);
+    }).catch(e => { if (active) setMessage(e.response?.data?.message || "Could not load travel memories."); });
+    return () => { active = false; };
+  }, [tripId]);
+
+  useEffect(() => {
+    if (videoRef.current && stream) videoRef.current.srcObject = stream;
+  }, [stream, cameraOn]);
+
+  useEffect(() => () => {
+    if (stream) stream.getTracks().forEach(track => track.stop());
+  }, [stream]);
+
+  async function openCamera() {
+    setMessage("");
+    try {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error("Camera access needs HTTPS or localhost and a supported browser.");
+      }
+      const next = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "environment" }, width: { ideal: 1600 }, height: { ideal: 1200 } },
+        audio: false
+      });
+      setStream(next);
+      setCameraOn(true);
+    } catch (e) {
+      setMessage(e.name === "NotAllowedError"
+        ? "Camera permission was blocked. Allow camera access in your browser settings."
+        : (e.message || "Could not open the camera."));
+    }
+  }
+
+  function closeCamera() {
+    if (stream) stream.getTracks().forEach(track => track.stop());
+    setStream(null);
+    setCameraOn(false);
+  }
+
+  function tagLocation() {
+    if (!navigator.geolocation) {
+      setLocationStatus("Location is not supported by this browser.");
+      return;
+    }
+    setLocationStatus("Getting your location…");
+    navigator.geolocation.getCurrentPosition(position => {
+      setLocation({
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+        accuracy: Math.round(position.coords.accuracy)
+      });
+      setLocationStatus("Location added to your next photo.");
+    }, error => {
+      setLocationStatus(error.code === 1 ? "Location permission was denied." : "Could not get location. You can save without a GeoTag.");
+    }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 });
+  }
+
+  async function capturePhoto() {
+    const video = videoRef.current;
+    const canvas = canvasRef.current;
+    if (!video || !canvas || !video.videoWidth) {
+      setMessage("Camera is not ready yet. Please wait a moment.");
+      return;
+    }
+    canvas.width = video.videoWidth;
+    canvas.height = video.videoHeight;
+    canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+    let quality = 0.78;
+    let imageData = canvas.toDataURL("image/jpeg", quality);
+    while (imageData.length > 1250000 && quality > 0.42) {
+      quality -= 0.08;
+      imageData = canvas.toDataURL("image/jpeg", quality);
+    }
+    if (imageData.length > 1300000) {
+      setMessage("This photo is too large to save. Please move closer or try again.");
+      return;
+    }
+    setLoading(true);
+    try {
+      const { data } = await api.post("/memories", {
+        tripId,
+        imageData,
+        caption: caption.trim(),
+        latitude: location?.latitude,
+        longitude: location?.longitude,
+        accuracy: location?.accuracy,
+        capturedAt: new Date().toISOString()
+      });
+      setMemories(current => [data, ...current]);
+      setCaption("");
+      setMessage("Photo saved to this trip's memories.");
+      closeCamera();
+    } catch (e) {
+      setMessage(e.response?.data?.message || "Could not save this photo.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function deleteMemory(memoryId) {
+    if (!window.confirm("Delete this travel memory?")) return;
+    try {
+      await api.delete(`/memories/${memoryId}`);
+      setMemories(current => current.filter(item => item._id !== memoryId));
+      setMessage("Travel memory deleted.");
+    } catch (e) {
+      setMessage(e.response?.data?.message || "Could not delete this photo.");
+    }
+  }
+
+  return <section className="tm-memories">
+    <div className="tm-memory-hero">
+      <div><span className="tm-memory-kicker">YOUR JOURNEY, IN MOMENTS</span>
+        <h2>Places fade.<br/><em>Memories stay.</em></h2>
+        <p>Capture a photo, optionally add its location, and keep every moment with the trip it belongs to.</p>
+      </div>
+      <div className="tm-memory-hero-icon"><Camera size={54}/><MapPin size={23}/></div>
+    </div>
+    {message && <div className="atlas-notice" role="status">{message}<button onClick={() => setMessage("")} aria-label="Dismiss">×</button></div>}
+    <div className="tm-memory-toolbar">
+      <label>Choose a trip
+        <select value={tripId} onChange={e => { closeCamera(); setTripId(e.target.value); setLocation(null); }}>
+          {trips.map(t => <option key={t._id} value={t._id}>{t.title}</option>)}
+        </select>
+      </label>
+      <div className="tm-memory-actions">
+        <button type="button" className="btn green" disabled={!tripId || cameraOn} onClick={openCamera}><Camera size={17}/> Open camera</button>
+        <button type="button" className="btn outline" disabled={!tripId} onClick={tagLocation}><MapPin size={17}/> Add GeoTag</button>
+      </div>
+    </div>
+    <p className="tm-memory-location-status"><MapPin size={14}/>{locationStatus}{location ? ` (±${location.accuracy} m)` : ""}</p>
+    {cameraOn && <div className="tm-camera-panel">
+      <video ref={videoRef} autoPlay playsInline muted aria-label="Camera preview"/>
+      <canvas ref={canvasRef} hidden/>
+      <div className="tm-camera-controls">
+        <input value={caption} onChange={e => setCaption(e.target.value)} maxLength={160} placeholder="Add a caption (optional)"/>
+        <button type="button" className="btn green" disabled={loading} onClick={capturePhoto}>{loading ? "Saving…" : "Capture & save"}</button>
+        <button type="button" className="btn outline" onClick={closeCamera}>Close camera</button>
+      </div>
+    </div>}
+    {!trips.length && <div className="tm-memory-empty"><Camera size={30}/><h3>Create a trip first</h3><p>Your photos will be organized under the trip you select.</p></div>}
+    {tripId && <div className="tm-memory-gallery-heading"><div><span>YOUR COLLECTION</span><h2>{selectedTrip?.title || "Trip memories"}</h2></div><b>{memories.length} {memories.length === 1 ? "photo" : "photos"}</b></div>}
+    {memories.length ? <div className="tm-memory-grid">{memories.map(item => <article className="tm-memory-card" key={item._id}>
+      <img src={item.imageData} alt={item.caption || "Travel memory"} loading="lazy"/>
+      <div className="tm-memory-card-body">
+        <p>{item.caption || "A moment worth remembering"}</p>
+        <small>{new Date(item.capturedAt || item.createdAt).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</small>
+        {Number.isFinite(item.latitude) && Number.isFinite(item.longitude) &&
+          <a href={`https://www.openstreetmap.org/?mlat=${item.latitude}&mlon=${item.longitude}#map=16/${item.latitude}/${item.longitude}`} target="_blank" rel="noreferrer"><MapPin size={14}/> View photo location</a>}
+        <button type="button" className="tm-memory-delete" onClick={() => deleteMemory(item._id)}><Trash2 size={14}/> Delete</button>
+      </div>
+    </article>)}</div> : tripId && <div className="tm-memory-empty"><Camera size={30}/><h3>No memories yet</h3><p>Open the camera to capture your first moment from this trip.</p></div>}
+    <p className="tm-memory-privacy">Camera and location permissions are requested only when you choose to use them. GeoTagging is optional; photos can be saved without location data.</p>
+  </section>;
 }
 
 function Wishlist({ wishlist, saveWish, query, setQuery, category, setCategory, sort, setSort, navigate }) {
