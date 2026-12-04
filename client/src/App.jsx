@@ -12,7 +12,7 @@ import {
   FileText, Vote, Copy, Star, Bell, UserCircle, Trash2,
   CheckCircle2, Menu, X, ChevronLeft, ChevronRight, Settings,
   Clock, Map, Share2, Globe2, Mountain, Building2, Trees,
-  Umbrella, SlidersHorizontal, ChartNoAxesCombined, Lock, ShieldCheck, PackageCheck
+  Umbrella, SlidersHorizontal, ChartNoAxesCombined, Lock, ShieldCheck, PackageCheck, Sun, Moon
 } from "lucide-react";
 import api from "./api";
 
@@ -237,6 +237,8 @@ function Workspace({ user, setUser }) {
 function PageFrame({ user, setUser, page, title, subtitle, children }) {
   const nav = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("tm_theme") === "dark");
+  useEffect(() => { localStorage.setItem("tm_theme", darkMode ? "dark" : "light"); }, [darkMode]);
 
   function logout() {
     localStorage.removeItem("tm_token");
@@ -246,7 +248,7 @@ function PageFrame({ user, setUser, page, title, subtitle, children }) {
   }
 
   return (
-    <div className="atlas-workspace">
+    <div className="atlas-workspace" data-theme={darkMode ? "dark" : "light"}>
       <aside className={`atlas-sidebar ${mobileOpen ? "mobile-open" : ""}`}>
         <Brand />
         <button className="atlas-mobile-menu" onClick={() => setMobileOpen(false)}>
@@ -279,6 +281,7 @@ function PageFrame({ user, setUser, page, title, subtitle, children }) {
             <Menu />
           </button>
           <div><h1>{title}</h1><p>{subtitle}</p></div>
+          <button className="atlas-theme-toggle" type="button" onClick={() => setDarkMode(v => !v)} aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"} title={darkMode ? "Switch to light mode" : "Switch to dark mode"}>{darkMode ? <Sun size={18} /> : <Moon size={18} />}<span>{darkMode ? "Light mode" : "Dark mode"}</span></button>
           <div className="atlas-user">
             <i>{user.name?.[0]?.toUpperCase() || "T"}</i>
             <span><b>{user.name}</b><small>{user.email}</small></span>
