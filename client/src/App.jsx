@@ -61,6 +61,15 @@ function Brand() {
 }
 
 export default function App() {
+  const [darkMode, setDarkMode] = useState(() => {
+    try { return localStorage.getItem("tm_theme") === "dark"; }
+    catch { return false; }
+  });
+  useEffect(() => {
+    try { localStorage.setItem("tm_theme", darkMode ? "dark" : "light"); }
+    catch {}
+  }, [darkMode]);
+
   const [user, setUser] = useState(() => {
     try {
       return JSON.parse(localStorage.getItem("tm_user") || "null");
@@ -76,7 +85,7 @@ export default function App() {
       <Route path="/register" element={<Auth mode="register" done={setUser} />} />
       <Route path="/app/*" element={
         user
-          ? <Workspace user={user} setUser={setUser} />
+          ? <Workspace user={user} setUser={setUser} darkMode={darkMode} setDarkMode={setDarkMode} />
           : <Navigate to="/login" replace />
       } />
       <Route path="*" element={<Navigate to="/" replace />} />
@@ -220,25 +229,25 @@ function Auth({ mode, done }) {
   );
 }
 
-function Workspace({ user, setUser }) {
+function Workspace({ user, setUser, darkMode, setDarkMode }) {
   return (
-    <Routes>
-      <Route index element={<Home user={user} setUser={setUser} />} />
-      <Route path="trip/:id" element={<TripDetail />} />
-      {NAV_ITEMS.filter(x => x[2]).map(([, , page]) => (
-        <Route key={page} path={page}
-          element={<AppPage page={page} user={user} setUser={setUser} />} />
-      ))}
-      <Route path="*" element={<Navigate to="/app" replace />} />
-    </Routes>
+    <div className="tm-theme-root" data-theme={darkMode ? "dark" : "light"}>
+      <Routes>
+        <Route index element={<Home user={user} setUser={setUser} darkMode={darkMode} setDarkMode={setDarkMode} />} />
+        <Route path="trip/:id" element={<TripDetail />} />
+        {NAV_ITEMS.filter(x => x[2]).map(([, , page]) => (
+          <Route key={page} path={page}
+            element={<AppPage page={page} user={user} setUser={setUser} darkMode={darkMode} setDarkMode={setDarkMode} />} />
+        ))}
+        <Route path="*" element={<Navigate to="/app" replace />} />
+      </Routes>
+    </div>
   );
 }
 
-function PageFrame({ user, setUser, page, title, subtitle, children }) {
+function PageFrame({ user, setUser, page, title, subtitle, children, darkMode, setDarkMode }) {
   const nav = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("tm_theme") === "dark");
-  useEffect(() => { localStorage.setItem("tm_theme", darkMode ? "dark" : "light"); }, [darkMode]);
 
   function logout() {
     localStorage.removeItem("tm_token");
@@ -315,7 +324,7 @@ function useTrips() {
   return { trips, loading, error, refresh: load };
 }
 
-function AppPage({ page, user, setUser }) {
+function AppPage({ page, user, setUser, darkMode, setDarkMode }) {
   const { trips, loading, error, refresh } = useTrips();
   const nav = useNavigate();
   const [query, setQuery] = useState("");
@@ -358,7 +367,7 @@ function AppPage({ page, user, setUser }) {
   const [title, subtitle] = titles[page] || ["TripMate", "Your journeys"];
 
   return (
-    <PageFrame user={user} setUser={setUser} page={page} title={title} subtitle={subtitle}>
+    <PageFrame user={user} setUser={setUser} page={page} title={title} subtitle={subtitle} darkMode={darkMode} setDarkMode={setDarkMode}>
       <div className="atlas-page-content">
         {notice && <div className="atlas-notice" role="status">
           {notice}<button onClick={() => setNotice("")}>×</button>
@@ -1023,7 +1032,7 @@ function ProfilePanel({ user, setUser, notice, trips = [], wishlistCount = 0 }) 
   );
 }
 
-function Home({ user, setUser }) {
+function Home({ user, setUser, darkMode, setDarkMode }) {
   const nav = useNavigate();
   const location = useLocation();
   const params = new URLSearchParams(location.search);
@@ -1112,7 +1121,7 @@ function Home({ user, setUser }) {
   });
 
   return (
-    <div className="atlas-workspace">
+    <div className="atlas-workspace" data-theme={darkMode ? "dark" : "light"}>
       <aside className="atlas-sidebar">
         <Brand />
         <nav>
@@ -1161,6 +1170,7 @@ function Home({ user, setUser }) {
             <input placeholder="Search destinations, trips, or anything..." value={search}
               onChange={e => setSearch(e.target.value)} />
           </label>
+          <button className="atlas-theme-toggle" type="button" onClick={() => setDarkMode(v => !v)} aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"} title={darkMode ? "Switch to light mode" : "Switch to dark mode"}>{darkMode ? <Sun size={18} /> : <Moon size={18} />}<span>{darkMode ? "Light mode" : "Dark mode"}</span></button>
           <div className="atlas-user"><i>{user.name?.[0]?.toUpperCase() || "T"}</i>
             <span><b>{user.name}</b><small>{user.email}</small></span></div>
         </header>
