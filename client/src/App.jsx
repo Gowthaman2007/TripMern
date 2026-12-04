@@ -1194,7 +1194,7 @@ function Home({ user, setUser, darkMode, setDarkMode }) {
             [ChartNoAxesCombined,"Group Votes","Decide together","votes","amber"],
             [Wallet,"Expenses","Track & split costs","expenses","pink"],
             [CalendarDays,"Calendar","Your trip schedule","calendar","purple"],
-            [Layers,"Travel Vault","Photos & memories","vault","cyan"],
+            [PackageCheck,"Travel Vault","Photos & memories","vault","cyan"],
             [Bell,"Notifications","Updates & alerts","notifications","rose"]
           ].map(([Icon,label,description,path,tone]) => (
             <button type="button" className={`tm-quick-card ${tone}`} key={path} onClick={() => nav("/app/"+path)}>
