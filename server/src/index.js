@@ -1,6 +1,6 @@
 import "dotenv/config"; import express from "express"; import cors from "cors"; import mongoose from "mongoose"; import morgan from "morgan"; import rateLimit from "express-rate-limit";
-import auth from "./routes/auth.js"; import trips from "./routes/trips.js"; import memories from "./routes/memories.js";
+import auth from "./routes/auth.js"; import trips from "./routes/trips.js"; import memories from "./routes/memories.js"; import chat from "./routes/chat.js";
 const app=express(); app.set("trust proxy",1); app.use(cors({ origin: true, credentials: true })); app.use(express.json({limit:"2mb"})); app.use(morgan("dev")); app.use("/api",rateLimit({windowMs:900000,limit:300}));
-app.get("/api/health",(_,r)=>r.json({status:"ok"})); app.use("/api/auth",auth); app.use("/api/trips",trips); app.use("/api/memories",memories);
+app.get("/api/health",(_,r)=>r.json({status:"ok"})); app.use("/api/auth",auth); app.use("/api/trips",trips); app.use("/api/memories",memories); app.use("/api/chat",chat);
 app.use((e,_,r,n)=>{const status=e.name==="CastError"?400:(e.status||500);r.status(status).json({message:status===500?"Server error":(e.message||"Invalid request")})});
 mongoose.connect(process.env.MONGO_URI||"mongodb://127.0.0.1:27017/tripmate").then(()=>app.listen(process.env.PORT||5000,"0.0.0.0",()=>console.log("TripMate API ready"))).catch(e=>{console.error(e);process.exit(1)});
