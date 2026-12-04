@@ -2934,3 +2934,108 @@ body { background:#e7e0f7; color:#17113b; }
 .atlas-workspace[data-theme="dark"] .atlas-section-title h2,
 .atlas-workspace[data-theme="dark"] .atlas-near-list b {color:#f6f3ff;}
 @media(max-width:700px){.atlas-theme-toggle span{display:none}.atlas-theme-toggle{width:38px;min-height:38px;padding:0;margin-left:auto}}
+
+
+/* App-wide dark theme: scoped to the user's selected theme only.
+   Light mode keeps the existing original stylesheet unchanged. */
+.tm-theme-root { min-height: 100vh; }
+.tm-theme-root[data-theme="dark"] { color-scheme: dark; background:#090d1b; color:#f4f2ff; }
+.tm-theme-root[data-theme="dark"] .atlas-workspace,
+.tm-theme-root[data-theme="dark"] .atlas-main,
+.tm-theme-root[data-theme="dark"] .atlas-page-main,
+.tm-theme-root[data-theme="dark"] .detail {
+  background:#0b1020 !important; color:#f4f2ff !important;
+}
+.tm-theme-root[data-theme="dark"] .atlas-sidebar {
+  background:linear-gradient(180deg,#10172d 0%,#0b1122 72%,#15102f 100%) !important;
+  border-color:#34335d !important;
+}
+.tm-theme-root[data-theme="dark"] .atlas-sidebar .brand,
+.tm-theme-root[data-theme="dark"] .atlas-sidebar nav button,
+.tm-theme-root[data-theme="dark"] .atlas-side-bottom button { color:#f0edff !important; }
+.tm-theme-root[data-theme="dark"] .atlas-sidebar nav button:hover {
+  color:#fff !important; background:linear-gradient(100deg,#7135bd66,#8b5cf622) !important;
+  box-shadow:0 7px 22px #05071366,0 0 18px #a855f722 !important;
+}
+.tm-theme-root[data-theme="dark"] .atlas-sidebar nav button.active {
+  color:#fff !important; background:linear-gradient(105deg,#8b35e8,#5c2eb4) !important;
+  box-shadow:0 7px 22px #7c3aed55,0 0 22px #a855f744 !important;
+}
+.tm-theme-root[data-theme="dark"] .atlas-premium {
+  color:#fff !important; background:linear-gradient(145deg,#241747,#17152e) !important;
+  border-color:#8b5cf655 !important;
+}
+.tm-theme-root[data-theme="dark"] .atlas-premium small { color:#c2bddb !important; }
+.tm-theme-root[data-theme="dark"] .atlas-topbar {
+  background:#0b1225ed !important; border-color:#303653 !important;
+}
+.tm-theme-root[data-theme="dark"] .atlas-topbar h1,
+.tm-theme-root[data-theme="dark"] .atlas-main h1,
+.tm-theme-root[data-theme="dark"] .atlas-main h2,
+.tm-theme-root[data-theme="dark"] .atlas-main h3,
+.tm-theme-root[data-theme="dark"] .atlas-page-main h1,
+.tm-theme-root[data-theme="dark"] .atlas-page-main h2,
+.tm-theme-root[data-theme="dark"] .atlas-page-main h3,
+.tm-theme-root[data-theme="dark"] .detail h1,
+.tm-theme-root[data-theme="dark"] .detail h2,
+.tm-theme-root[data-theme="dark"] .detail h3 { color:#f7f7ff !important; }
+.tm-theme-root[data-theme="dark"] .atlas-main p,
+.tm-theme-root[data-theme="dark"] .atlas-page-main p,
+.tm-theme-root[data-theme="dark"] .atlas-topbar p,
+.tm-theme-root[data-theme="dark"] .atlas-main small,
+.tm-theme-root[data-theme="dark"] .atlas-page-main small { color:#c1c7dc; }
+.tm-theme-root[data-theme="dark"] .atlas-user b,
+.tm-theme-root[data-theme="dark"] .atlas-user small { color:#f5f2ff !important; }
+.tm-theme-root[data-theme="dark"] .atlas-user>i { background:#302450 !important; color:#fff !important; }
+.tm-theme-root[data-theme="dark"] .atlas-theme-toggle {
+  color:#fff !important; background:#211a38 !important; border-color:#49366e !important;
+}
+.tm-theme-root[data-theme="dark"] .atlas-page-content article,
+.tm-theme-root[data-theme="dark"] .atlas-page-content section,
+.tm-theme-root[data-theme="dark"] .atlas-page-content [class*="card"],
+.tm-theme-root[data-theme="dark"] .atlas-page-content [class*="panel"],
+.tm-theme-root[data-theme="dark"] .atlas-page-content [class*="summary"],
+.tm-theme-root[data-theme="dark"] .atlas-page-content [class*="list"],
+.tm-theme-root[data-theme="dark"] .atlas-page-content [class*="row"],
+.tm-theme-root[data-theme="dark"] .atlas-stat-strip,
+.tm-theme-root[data-theme="dark"] .atlas-feature-card,
+.tm-theme-root[data-theme="dark"] .atlas-ai-card,
+.tm-theme-root[data-theme="dark"] .atlas-near,
+.tm-theme-root[data-theme="dark"] .atlas-calendar,
+.tm-theme-root[data-theme="dark"] .atlas-location,
+.tm-theme-root[data-theme="dark"] .atlas-schedule,
+.tm-theme-root[data-theme="dark"] .atlas-trip-card,
+.tm-theme-root[data-theme="dark"] .atlas-panel,
+.tm-theme-root[data-theme="dark"] .atlas-card,
+.tm-theme-root[data-theme="dark"] .atlas-section,
+.tm-theme-root[data-theme="dark"] .atlas-form-card {
+  color:#f4f2ff !important; background-color:#151e34 !important; border-color:#303b5d !important;
+}
+.tm-theme-root[data-theme="dark"] .atlas-stat-tile,
+.tm-theme-root[data-theme="dark"] .calendar-days span {
+  background:#202a43 !important; color:#f7f7ff !important;
+}
+.tm-theme-root[data-theme="dark"] input,
+.tm-theme-root[data-theme="dark"] textarea,
+.tm-theme-root[data-theme="dark"] select {
+  color:#fff !important; background:#111a30 !important; border-color:#455171 !important;
+}
+.tm-theme-root[data-theme="dark"] input::placeholder,
+.tm-theme-root[data-theme="dark"] textarea::placeholder { color:#aeb8d0 !important; }
+.tm-theme-root[data-theme="dark"] .atlas-page-content a,
+.tm-theme-root[data-theme="dark"] .atlas-section-title>button { color:#d28bff !important; }
+.tm-theme-root[data-theme="dark"] .atlas-notice { color:#effffb !important; background:#1d3041 !important; }
+.tm-theme-root[data-theme="dark"] .atlas-page-content button:not(.atlas-theme-toggle) { color:inherit; }
+.tm-theme-root[data-theme="dark"] .atlas-art-panel,
+.tm-theme-root[data-theme="dark"] .trips-welcome,
+.tm-theme-root[data-theme="dark"] .groups-hero,
+.tm-theme-root[data-theme="dark"] .votes-hero,
+.tm-theme-root[data-theme="dark"] .expense-welcome,
+.tm-theme-root[data-theme="dark"] .calendar-hero,
+.tm-theme-root[data-theme="dark"] .vault-hero,
+.tm-theme-root[data-theme="dark"] .notifications-hero,
+.tm-theme-root[data-theme="dark"] .discover-hero { background-blend-mode:normal; }
+.tm-theme-root[data-theme="dark"] .detail a { color:#d28bff; }
+@media (prefers-reduced-motion: reduce) {
+ .tm-theme-root *, .tm-theme-root *::before, .tm-theme-root *::after { transition-duration:.01ms !important; animation-duration:.01ms !important; }
+}
