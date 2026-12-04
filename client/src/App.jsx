@@ -15,6 +15,7 @@ import {
   Umbrella, SlidersHorizontal, ChartNoAxesCombined, Lock, ShieldCheck, PackageCheck, Sun, Moon
 } from "lucide-react";
 import api from "./api";
+import TripChat from "./TripChat";
 
 const P = {
   hero: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=85",
@@ -779,6 +780,7 @@ function GroupsDashboard({ trips, onJoined, navigate }) {
           <div className="groups-card-image"><img src={trip.coverImage || P.mountain} alt={trip.title || "Group trip"} loading="lazy"/><span className="groups-card-index">GROUP JOURNEY · {String(index+1).padStart(2,"0")}</span><span className="groups-member-pill"><Users size={13}/>{trip.members?.length || 1} members</span></div>
           <div className="groups-card-body"><span className="groups-destination"><MapPin size={14}/>{(trip.destinations || []).map(d=>d.name).filter(Boolean).join(" · ") || "Destination to be planned"}</span><h4>{trip.title || "Untitled trip"}</h4>
             <div className="groups-card-meta"><span><CalendarDays size={14}/>{trip.startDate ? new Date(trip.startDate).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}) : "Dates not set"}</span><span><Users size={14}/>{trip.members?.length || 1} travellers</span></div>
+            <TripChat trip={trip}/>
             <button className="groups-open" onClick={()=>navigate(`/app/trip/${trip._id}`)}>Open group trip <ArrowUpRight size={15}/></button>
           </div>
         </article>
