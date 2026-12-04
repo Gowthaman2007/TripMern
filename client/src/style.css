@@ -3508,3 +3508,40 @@ body { background:#e7e0f7; color:#17113b; }
 [data-theme="dark"] .tm-memory-kicker,[data-theme="dark"] .tm-memory-gallery-heading>div>span{color:#a4c5a8}
 [data-theme="dark"] .tm-memory-hero-icon{background:#ffffff12;color:#b4d4b9}
 @media(max-width:640px){.tm-memory-hero{padding:23px;min-height:unset}.tm-memory-hero-icon{width:76px;height:76px;border-radius:24px}.tm-memory-hero-icon svg:first-child{width:36px}.tm-memory-hero-icon svg+svg{width:17px;right:10px;bottom:10px}.tm-memory-toolbar{align-items:stretch}.tm-memory-toolbar label{min-width:100%}.tm-memory-actions{width:100%}.tm-memory-actions button{flex:1;justify-content:center}.tm-camera-controls{display:grid}.tm-camera-controls input{width:100%}.tm-memory-grid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px}.tm-memory-card>img{height:160px}}
+
+
+/* Per-trip group chat */
+.trip-chat{margin:14px 0 10px;border:1px solid var(--tm-border,#dce5dc);border-radius:15px;overflow:hidden;background:var(--tm-surface,#fff)}
+.trip-chat-toggle{width:100%;display:flex;align-items:center;gap:11px;padding:12px 13px;border:0;background:transparent;color:var(--tm-text,#26352d);text-align:left;cursor:pointer}
+.trip-chat-toggle-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#eaf3eb;color:#39734d;flex:none}
+.trip-chat-toggle>span:nth-child(2){display:grid;gap:3px;min-width:0;flex:1}
+.trip-chat-toggle b{font-size:13px}.trip-chat-toggle small{font-size:11px;color:var(--tm-muted,#718075);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trip-chat-toggle-action{display:inline-flex;align-items:center;gap:5px;color:var(--tm-accent,#39734d);font-size:12px;font-weight:750;white-space:nowrap}
+.trip-chat-panel{border-top:1px solid var(--tm-border,#dce5dc);padding:12px;background:var(--tm-surface,#fff)}
+.trip-chat-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:2px 2px 11px}
+.trip-chat-heading>div{display:grid;gap:3px}.trip-chat-heading b{font-size:13px;color:var(--tm-text,#26352d)}.trip-chat-heading small{font-size:11px;color:var(--tm-muted,#718075)}
+.trip-chat-heading button{width:32px;height:32px;border:1px solid var(--tm-border,#dce5dc);border-radius:9px;background:transparent;color:var(--tm-text,#26352d);cursor:pointer}
+.trip-chat-messages{height:260px;overflow:auto;display:flex;flex-direction:column;gap:11px;padding:12px 5px;background:var(--tm-chat-bg,#f6f8f5);border-radius:12px}
+.trip-chat-message{display:flex;align-items:flex-end;gap:7px;max-width:88%}
+.trip-chat-message.own{align-self:flex-end;flex-direction:row-reverse}
+.trip-chat-avatar{width:27px;height:27px;display:grid;place-items:center;flex:none;border-radius:50%;background:#e3eee4;color:#356b46;font-size:11px;font-weight:800}
+.trip-chat-bubble{min-width:0;padding:8px 10px;border:1px solid var(--tm-border,#e2e8e0);border-radius:12px 12px 12px 3px;background:var(--tm-surface,#fff);color:var(--tm-text,#26352d)}
+.trip-chat-message.own .trip-chat-bubble{border-color:#d6e9d9;background:#eaf4eb;border-radius:12px 12px 3px 12px}
+.trip-chat-bubble>div{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.trip-chat-bubble b{font-size:10px;color:var(--tm-accent,#39734d)}.trip-chat-bubble time{font-size:9px;color:var(--tm-muted,#718075)}
+.trip-chat-bubble p{font-size:12px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 0}
+.trip-chat-empty{margin:auto;display:grid;justify-items:center;gap:7px;text-align:center;color:var(--tm-muted,#718075);font-size:12px;padding:18px}.trip-chat-empty b{color:var(--tm-text,#26352d)}
+.trip-chat-compose{display:flex;gap:8px;margin-top:10px}.trip-chat-compose input{min-width:0;flex:1;height:42px;padding:0 12px;border:1px solid var(--tm-border,#dce5dc);border-radius:11px;background:var(--tm-surface,#fff);color:var(--tm-text,#26352d);outline:none}.trip-chat-compose input:focus{border-color:var(--tm-accent,#39734d)}
+.trip-chat-compose button{width:43px;height:42px;display:grid;place-items:center;border:0;border-radius:11px;background:#39734d;color:white;cursor:pointer}.trip-chat-compose button:disabled{opacity:.45;cursor:not-allowed}
+.trip-chat-error{margin:8px 0 0;color:#b94b45;font-size:11px}.trip-chat-footnote{display:block;margin-top:8px;color:var(--tm-muted,#718075);font-size:10px}
+[data-theme="dark"] .trip-chat{background:#151f35;border-color:#34415e}
+[data-theme="dark"] .trip-chat-toggle{color:#f4f2ff}
+[data-theme="dark"] .trip-chat-toggle-icon{background:#203c32;color:#a4d7ae}
+[data-theme="dark"] .trip-chat-panel{background:#151f35;border-color:#34415e}
+[data-theme="dark"] .trip-chat-heading b,[data-theme="dark"] .trip-chat-empty b{color:#f4f2ff}
+[data-theme="dark"] .trip-chat-heading button{color:#f4f2ff;border-color:#435171}
+[data-theme="dark"] .trip-chat-messages{background:#0e172b}
+[data-theme="dark"] .trip-chat-bubble{background:#1c2943;border-color:#354564;color:#f4f2ff}
+[data-theme="dark"] .trip-chat-message.own .trip-chat-bubble{background:#203b32;border-color:#37644c}
+[data-theme="dark"] .trip-chat-avatar{background:#244333;color:#c4f0ce}
+[data-theme="dark"] .trip-chat-compose input{background:#0e172b;border-color:#435171;color:#fff}
+@media(max-width:640px){.trip-chat-toggle{padding:10px}.trip-chat-toggle-action{font-size:11px}.trip-chat-panel{padding:9px}.trip-chat-messages{height:230px}}
