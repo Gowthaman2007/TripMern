@@ -2773,3 +2773,118 @@ body { background:#e7e0f7; color:#17113b; }
     background-position: center !important;
   }
 }
+
+
+/* ===== Fixed TripMate navigation + refined hover motion ===== */
+@media (min-width: 851px) {
+  .atlas-workspace {
+    min-height: 100vh;
+    align-items: start;
+  }
+
+  .atlas-sidebar {
+    position: sticky;
+    top: 6px;
+    align-self: start;
+    height: calc(100vh - 12px);
+    min-height: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    z-index: 30;
+  }
+
+  .atlas-sidebar nav {
+    flex: 0 0 auto;
+    gap: 5px;
+  }
+
+  .atlas-sidebar nav button {
+    min-height: 42px;
+    height: 42px;
+    transform-origin: left center;
+    transition:
+      transform 220ms cubic-bezier(.2,.8,.2,1),
+      background 220ms ease,
+      color 220ms ease,
+      box-shadow 220ms ease;
+    will-change: transform;
+  }
+
+  .atlas-sidebar nav button:hover {
+    transform: translateX(5px) scale(1.025);
+    background: linear-gradient(100deg, #f2eaff, #e8d9ff);
+    color: #5424a5;
+    box-shadow: 0 7px 18px rgba(103, 61, 174, .12);
+  }
+
+  .atlas-sidebar nav button.active {
+    transform: translateX(2px);
+    box-shadow: inset 3px 0 0 #8b45f2, 0 5px 16px rgba(103, 61, 174, .10);
+  }
+
+  .atlas-sidebar nav button:active {
+    transform: translateX(3px) scale(.985);
+  }
+
+  .atlas-sidebar nav button:focus-visible,
+  .atlas-side-bottom button:focus-visible {
+    outline: 3px solid rgba(137, 75, 234, .38);
+    outline-offset: 2px;
+  }
+
+  .atlas-premium {
+    flex: 0 0 auto;
+    margin-top: auto;
+  }
+
+  .atlas-side-bottom {
+    flex: 0 0 auto;
+  }
+
+  /* Keep the navigation stationary; only the content pane scrolls. */
+  .atlas-main,
+  .atlas-page-main {
+    height: calc(100vh - 12px);
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+  }
+
+  .atlas-main::-webkit-scrollbar,
+  .atlas-page-main::-webkit-scrollbar {
+    width: 9px;
+  }
+
+  .atlas-main::-webkit-scrollbar-thumb,
+  .atlas-page-main::-webkit-scrollbar-thumb {
+    background: #d5c6ef;
+    border: 2px solid transparent;
+    border-radius: 20px;
+    background-clip: padding-box;
+  }
+
+  .atlas-main::-webkit-scrollbar-thumb:hover,
+  .atlas-page-main::-webkit-scrollbar-thumb:hover {
+    background: #ad91df;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+  }
+}
+
+@media (max-height: 780px) and (min-width: 851px) {
+  .atlas-sidebar { padding-top: 18px; padding-bottom: 12px; }
+  .atlas-sidebar > .brand { margin-bottom: 22px; }
+  .atlas-sidebar nav { gap: 3px; }
+  .atlas-sidebar nav button { height: 38px; min-height: 38px; }
+  .atlas-premium { padding: 10px 12px; gap: 4px; }
+  .atlas-premium > small { font-size: 9px; }
+  .atlas-premium > button { padding: 7px 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-sidebar nav button,
+  .atlas-side-bottom button {
+    transition: none !important;
+  }
+}
