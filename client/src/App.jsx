@@ -1175,6 +1175,34 @@ function Home({ user, setUser, darkMode, setDarkMode }) {
             <span><b>{user.name}</b><small>{user.email}</small></span></div>
         </header>
 
+        <section className="tm-dark-dashboard-hero">
+          <div className="tm-dark-dashboard-hero-copy">
+            <span className="tm-dark-hero-kicker"><MapPin size={14}/> TRIPMATE</span>
+            <h2>Plan Your Next<br/><em>Adventure</em></h2>
+            <p>Create trips, collaborate with friends, manage expenses,<br className="tm-hero-break"/> and keep your travel memories in one place.</p>
+            <div className="tm-dark-hero-actions">
+              <button type="button" onClick={() => setOpen(true)}><Plus size={18}/> Create New Trip</button>
+              <button type="button" onClick={() => nav("/app/discover")}><Compass size={18}/> Discover Places</button>
+            </div>
+          </div>
+        </section>
+        <nav className="tm-dark-quick-links" aria-label="TripMate quick links">
+          {[
+            [Plane,"My Trips","Your travel plans","trips","violet"],
+            [Compass,"Discover","Explore destinations","discover","blue"],
+            [Users,"Groups","Travel with friends","groups","teal"],
+            [ChartNoAxesCombined,"Group Votes","Decide together","votes","amber"],
+            [Wallet,"Expenses","Track & split costs","expenses","pink"],
+            [CalendarDays,"Calendar","Your trip schedule","calendar","purple"],
+            [Layers,"Travel Vault","Photos & memories","vault","cyan"],
+            [Bell,"Notifications","Updates & alerts","notifications","rose"]
+          ].map(([Icon,label,description,path,tone]) => (
+            <button type="button" className={`tm-quick-card ${tone}`} key={path} onClick={() => nav("/app/"+path)}>
+              <Icon size={25}/><b>{label}</b><small>{description}</small><ArrowUpRight size={15}/>
+            </button>
+          ))}
+        </nav>
+
         {message && <div className="atlas-notice" role="status">{message}
           <button onClick={() => setMessage("")}>×</button></div>}
 
