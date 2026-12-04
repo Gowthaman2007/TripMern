@@ -248,6 +248,7 @@ function Workspace({ user, setUser, darkMode, setDarkMode }) {
 function PageFrame({ user, setUser, page, title, subtitle, children, darkMode, setDarkMode }) {
   const nav = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [frameNotice, setFrameNotice] = useState("");
 
   function logout() {
     localStorage.removeItem("tm_token");
@@ -278,13 +279,14 @@ function PageFrame({ user, setUser, page, title, subtitle, children, darkMode, s
         <div className="atlas-premium">
           <span>♛</span><b>Go Premium</b>
           <small>Unlock AI travel plans, price alerts &amp; more.</small>
-          <button type="button" onClick={() => setMessage("Premium features are coming soon.")}>Upgrade <ArrowUpRight size={13} /></button>
+          <button type="button" onClick={() => setFrameNotice("Premium features are coming soon.")}>Upgrade <ArrowUpRight size={13} /></button>
         </div>
         <div className="atlas-side-bottom">
           <button onClick={logout}><LogOut size={18} /> Log out</button>
         </div>
       </aside>
       <main className={`atlas-main atlas-page-main page-${page}`}>
+        {frameNotice && <div className="atlas-notice" role="status"><span>{frameNotice}</span><button type="button" onClick={() => setFrameNotice("")} aria-label="Dismiss message">×</button></div>}
         <header className="atlas-topbar">
           <button className="atlas-mobile-menu" onClick={() => setMobileOpen(true)}>
             <Menu />
