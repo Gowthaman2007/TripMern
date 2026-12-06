@@ -10,5 +10,11 @@ app.get("/api/health",(_,r)=>r.json({status:"ok"})); app.post("/api/telemetry/er
   } catch(e) { console.error("Error telemetry forwarding failed:",e.message); return res.status(502).json({message:"Error collector unavailable"}); }
 });
  app.use("/api/auth",auth); app.use("/api/trips",trips); app.use("/api/memories",memories); app.use("/api/chat",chat);
-app.use((e,_,r,n)=>{const status=e.name==="CastError"?400:(e.status||500);r.status(status).json({message:status===500?"Server error":(e.message||"Invalid request")})});
+app.use((e,req,r,n)=>{
+  const status=e.name==="CastError"?400:(e.status||500);
+  if(status>=500 && process.env.ERROR_API_URL && process.env.ERROR_INGEST_KEY){
+    fetch(process.env.ERROR_API_URL.replace(/\\/$/,"")+"/api/events",{method:"POST",headers:{"Content-Type":"application/json","x-ingest-key":process.env.ERROR_INGEST_KEY},body:JSON.stringify({title:e.message||"Unhandled backend exception",type:e.name||"Error",level:"fatal",message:e.message||"Server error",stack:e.stack||"",route:req.path||"unknown",release:"api@current",environment:process.env.NODE_ENV||"production"})}).catch(x=>console.error("Error telemetry forwarding failed:",x.message));
+  }
+  r.status(status).json({message:status===500?"Server error":(e.message||"Invalid request")});
+});
 mongoose.connect(process.env.MONGO_URI||"mongodb://127.0.0.1:27017/tripmate").then(()=>app.listen(process.env.PORT||5000,"0.0.0.0",()=>console.log("TripMate API ready"))).catch(e=>{console.error(e);process.exit(1)});
