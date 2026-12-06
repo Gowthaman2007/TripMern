@@ -20,7 +20,7 @@ function App(){
    if(!apiUrl||!apiKey){setConnected(false);return;}
    setLoading(true);setError("");
    try{
-     const base=apiUrl.replace(/\\/$/,"");
+     const base=apiUrl.replace(/\/$/,"");
      const response=await fetch(base+"/logs?limit=500&since="+encodeURIComponent(sinceFor(range)),{headers:{"x-admin-key":apiKey}});
      if(!response.ok){const body=await response.json().catch(()=>({}));throw new Error(body.error||"API returned "+response.status);}
      const data=await response.json();
@@ -39,7 +39,7 @@ function App(){
  }).sort((a,b)=>sort==="newest"?new Date(b.time)-new Date(a.time):new Date(a.time)-new Date(b.time)),[rows,level,stream,service,query,sort,nav]);
  const counts={ERROR:filtered.filter(x=>x.level==="ERROR").length,WARN:filtered.filter(x=>x.level==="WARN").length,INFO:filtered.filter(x=>x.level==="INFO").length,DEBUG:filtered.filter(x=>x.level==="DEBUG").length};
  const exportCsv=()=>{const cols=["time","level","message","service","stream","route","status","durationMs","source","environment"];const csv=[cols.join(","),...filtered.map(r=>cols.map(k=>'"'+String(r[k]??"").replaceAll('"','""')+'"').join(","))].join("\n");const url=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));const a=document.createElement("a");a.href=url;a.download="tripmate-live-logs.csv";a.click();URL.revokeObjectURL(url);notify("Live log results exported");};
- const saveSettings=()=>{const cleanUrl=apiUrl.replace(/\\/$/,"");if(!cleanUrl||!apiKey.trim()){notify("Enter the API URL and admin key");return;}localStorage.setItem("tm-observe-admin",apiKey.trim());setApiUrl(cleanUrl.endsWith("/api")?cleanUrl:cleanUrl+"/api");setSettings(false);notify("Connection settings saved");};
+ const saveSettings=()=>{const cleanUrl=apiUrl.replace(/\/$/,"");if(!cleanUrl||!apiKey.trim()){notify("Enter the API URL and admin key");return;}localStorage.setItem("tm-observe-admin",apiKey.trim());setApiUrl(cleanUrl.endsWith("/api")?cleanUrl:cleanUrl+"/api");setSettings(false);notify("Connection settings saved");};
  const copyLink=async()=>{try{await navigator.clipboard.writeText(location.origin+location.pathname+"?search="+encodeURIComponent(query));notify("Search link copied");}catch{notify("Clipboard unavailable");}};
  const navItems=[["Container Logs",Terminal],["Events",Clock3],["Services",Server],["Errors",AlertCircle]];
  const title=nav==="Container Logs"?"Container Logs":nav;
