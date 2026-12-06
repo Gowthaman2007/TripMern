@@ -12,6 +12,7 @@ const required=["MONGO_URI","ERROR_INGEST_KEY","ERROR_ADMIN_KEY"];
 const missing=required.filter(k=>!process.env[k]);
 if(missing.length){console.error("Missing required environment variables:",missing.join(", "));process.exit(1);}
 const origins=(process.env.CLIENT_URL||"").split(",").map(x=>x.trim()).filter(Boolean);
+app.set("trust proxy", 1);
 app.use(helmet());
 app.use(cors({origin(origin,cb){if(!origin||origins.length===0||origins.includes(origin))return cb(null,true);return cb(new Error("Origin not allowed by Error API CORS policy"));},methods:["GET","POST","PATCH","OPTIONS"],allowedHeaders:["Content-Type","x-ingest-key","x-admin-key"]}));
 app.use(express.json({limit:"40kb"}));
