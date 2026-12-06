@@ -1,6 +1,18 @@
 import "dotenv/config"; import express from "express"; import cors from "cors"; import mongoose from "mongoose"; import morgan from "morgan"; import rateLimit from "express-rate-limit";
 import auth from "./routes/auth.js"; import trips from "./routes/trips.js"; import memories from "./routes/memories.js"; import chat from "./routes/chat.js";
-const app=express(); app.set("trust proxy",1); app.use(cors({ origin: true, credentials: true })); app.use(express.json({limit:"2mb"})); app.use(morgan("dev")); app.use("/api",rateLimit({windowMs:900000,limit:300}));
+const app=express(); app.set("trust proxy",1); app.use(cors({ origin: true, credentials: true })); app.use(express.json({limit:"2mb"})); app.use(morgan("dev"));
+app.use((req,res,next)=>{
+  const started=Date.now();
+  res.on("finish",()=>{
+    if(!process.env.ERROR_API_URL||!process.env.ERROR_INGEST_KEY||req.path==="/api/health"||req.path==="/api/telemetry/errors")return;
+    const status=res.statusCode;
+    const level=status>=500?"ERROR":status>=400?"WARN":"INFO";
+    const payload={level,message:req.method+" "+req.path+" completed with "+status,service:"tripmate-api",route:req.path,method:req.method,status,durationMs:Date.now()-started,source:"HTTP",environment:process.env.NODE_ENV||"production"};
+    fetch(process.env.ERROR_API_URL.replace(/\\/$/,"")+"/api/logs",{method:"POST",headers:{"Content-Type":"application/json","x-ingest-key":process.env.ERROR_INGEST_KEY},body:JSON.stringify(payload)}).catch(e=>console.error("Log telemetry forwarding failed:",e.message));
+  });
+  next();
+});
+app.use("/api",rateLimit({windowMs:900000,limit:300}));
 app.get("/api/health",(_,r)=>r.json({status:"ok"})); app.post("/api/telemetry/errors",async(req,res)=>{
   try {
     if(!process.env.ERROR_API_URL || !process.env.ERROR_INGEST_KEY) return res.status(503).json({message:"Error tracking is not configured"});
