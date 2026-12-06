@@ -71,8 +71,10 @@ app.get("/api/analytics/overview", requireAdmin, asyncRoute(async (_req, res) =>
   });
 }));
 
-app.get("/api/analytics/activity", requireAdmin, asyncRoute(async (_req, res) => {
-  const since = new Date(Date.now() - 29 * 24 * 60 * 60 * 1000);
+app.get("/api/analytics/activity", requireAdmin, asyncRoute(async (req, res) => {
+  const requestedDays = Number.parseInt(req.query.days, 10);
+  const days = [7, 30, 90].includes(requestedDays) ? requestedDays : 30;
+  const since = new Date(Date.now() - (days - 1) * 24 * 60 * 60 * 1000);
   const [users, trips] = await Promise.all([
     User.aggregate([{ $match: { createdAt: { $gte: since } } }, { $group: { _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } }, count: { $sum: 1 } } }, { $sort: { _id: 1 } }]),
     Trip.aggregate([{ $match: { createdAt: { $gte: since } } }, { $group: { _id: { $dateToString: { format: "%Y-%m-%d", date: "$createdAt" } }, count: { $sum: 1 } } }, { $sort: { _id: 1 } }])
