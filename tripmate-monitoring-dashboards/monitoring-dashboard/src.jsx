@@ -3,7 +3,7 @@ import{createRoot}from"react-dom/client";
 import{Activity,AlertCircle,Box,Clock3,Download,FileText,Filter,Layers,Link2,Moon,MoreHorizontal,PanelRight,RefreshCw,Search,Server,Settings2,Sun,Terminal,Workflow,X,ShieldCheck,Radio,Copy,Save,Play,Pause}from"lucide-react";
 import"./style.css";
 
-const RAW_API=(import.meta.env.VITE_ERROR_API_URL||"").replace(/\\/$/,"");
+const RAW_API=(import.meta.env.VITE_ERROR_API_URL||"").replace(/\/$/,"");
 const API=RAW_API?(RAW_API.endsWith("/api")?RAW_API:RAW_API+"/api"):"";
 const fmt=(value)=>value?new Date(value).toLocaleString(): "—";
 const sinceFor=(range)=>new Date(Date.now()-({ "1h":3600000,"4h":14400000,"24h":86400000,"7d":604800000 }[range]||14400000)).toISOString();
