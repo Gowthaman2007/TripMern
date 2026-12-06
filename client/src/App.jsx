@@ -15,6 +15,7 @@ import {
   Umbrella, SlidersHorizontal, ChartNoAxesCombined, Lock, ShieldCheck, PackageCheck, Sun, Moon
 } from "lucide-react";
 import api from "./api";
+import { initializeErrorTracking } from "./errorTracking";
 import TripChat from "./TripChat";
 
 const P = {
@@ -63,6 +64,7 @@ function Brand() {
 }
 
 export default function App() {
+  useEffect(() => initializeErrorTracking(), []);
   const [darkMode, setDarkMode] = useState(() => {
     try { return localStorage.getItem("tm_theme") === "dark"; }
     catch { return false; }
