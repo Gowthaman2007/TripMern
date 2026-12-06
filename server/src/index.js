@@ -7,7 +7,7 @@ app.use((req,res,next)=>{
     if(!process.env.ERROR_API_URL||!process.env.ERROR_INGEST_KEY||req.path==="/api/health"||req.path==="/api/telemetry/errors")return;
     const status=res.statusCode;
     const level=status>=500?"ERROR":status>=400?"WARN":"INFO";
-    const payload={level,message:req.method+" "+req.originalUrl+" completed with "+status,service:"tripmate-api",route:req.originalUrl,method:req.method,status,durationMs:Date.now()-started,source:"HTTP",environment:process.env.NODE_ENV||"production"};
+    const payload={level,message:req.method+" "+req.path+" completed with "+status,service:"tripmate-api",route:req.path,method:req.method,status,durationMs:Date.now()-started,source:"HTTP",environment:process.env.NODE_ENV||"production"};
     fetch(process.env.ERROR_API_URL.replace(/\\/$/,"")+"/api/logs",{method:"POST",headers:{"Content-Type":"application/json","x-ingest-key":process.env.ERROR_INGEST_KEY},body:JSON.stringify(payload)}).catch(e=>console.error("Log telemetry forwarding failed:",e.message));
   });
   next();
