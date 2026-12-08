@@ -984,6 +984,28 @@ function TripsDashboard({ trips, filteredTrips, query, setQuery, navigate, onJoi
   );
 }
 
+function TravelLoadingOverlay({ message = "Getting your trip ready..." }) {
+  return createPortal(
+    <div className="tm-travel-loader" role="alert" aria-live="assertive" aria-label={message}>
+      <div className="tm-travel-loader-frame">
+        <div className="tm-travel-loader-sky" aria-hidden="true">
+          <span className="tm-travel-cloud cloud-one" />
+          <span className="tm-travel-cloud cloud-two" />
+          <span className="tm-travel-hill hill-one" />
+          <span className="tm-travel-hill hill-two" />
+        </div>
+        <div className="tm-travel-loader-road" aria-hidden="true">
+          <span className="tm-travel-road-line" />
+          <span className="tm-travel-vehicle" role="img" aria-label="Moving car">🚙</span>
+        </div>
+        <p className="tm-travel-loader-title">{message}</p>
+        <span className="tm-travel-loader-caption">GOOD JOURNEYS TAKE A MOMENT</span>
+      </div>
+    </div>,
+    document.body
+  );
+}
+
 function JoinTrip({ onJoined }) {
   const [code, setCode] = useState("");
   const [message, setMessage] = useState("");
@@ -1006,14 +1028,17 @@ function JoinTrip({ onJoined }) {
   }
 
   return (
-    <div className="atlas-join">
-      <input placeholder="Enter a trip join code" value={code}
-        onChange={e => setCode(e.target.value.toUpperCase())} />
-      <button onClick={join} disabled={busy}>
-        {busy ? "Joining…" : "Join a trip"} <ArrowUpRight size={14} />
-      </button>
-      {message && <small role="status">{message}</small>}
-    </div>
+    <>
+      {busy && <TravelLoadingOverlay message="Joining your travel crew..." />}
+      <div className="atlas-join">
+        <input placeholder="Enter a trip join code" value={code}
+          onChange={e => setCode(e.target.value.toUpperCase())} />
+        <button onClick={join} disabled={busy}>
+          {busy ? "Joining…" : "Join a trip"} <ArrowUpRight size={14} />
+        </button>
+        {message && <small role="status">{message}</small>}
+      </div>
+    </>
   );
 }
 
@@ -1432,6 +1457,8 @@ function Home({ user, setUser, darkMode, setDarkMode }) {
           </>
         )}
       </main>
+
+      {busy && <TravelLoadingOverlay message="Creating your new adventure..." />}
 
       {open && createPortal(
         <div className="trip-create-overlay" role="presentation"
