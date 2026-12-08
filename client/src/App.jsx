@@ -1013,16 +1013,11 @@ function TravelLoadingOverlay({ message = "Getting your trip ready..." }) {
   return createPortal(
     <div className="tm-travel-loader" role="alert" aria-live="assertive" aria-label={message}>
       <div className="tm-travel-loader-frame">
-        <div className="tm-travel-loader-sky" aria-hidden="true">
-          <span className="tm-travel-cloud cloud-one" />
-          <span className="tm-travel-cloud cloud-two" />
-          <span className="tm-travel-hill hill-one" />
-          <span className="tm-travel-hill hill-two" />
-        </div>
-        <div className="tm-travel-loader-road" aria-hidden="true">
-          <span className="tm-travel-road-line" />
-          <span className="tm-travel-vehicle" role="img" aria-label="Moving car">🚙</span>
-        </div>
+        <img
+          className="tm-travel-loader-scene"
+          src="/tripmate-travel-loader.gif"
+          alt="A yellow road-trip SUV driving from left to right through a mountain landscape"
+        />
         <p className="tm-travel-loader-title">{message}</p>
         <span className="tm-travel-loader-caption">GOOD JOURNEYS TAKE A MOMENT</span>
       </div>
