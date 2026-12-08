@@ -158,6 +158,67 @@ function Auth({ mode, done }) {
   const nav = useNavigate();
   const reg = mode === "register";
 
+  useEffect(() => {
+    const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID;
+    const mountButton = () => {
+      const host = document.getElementById("google-signin-button");
+      if (!host || !window.google?.accounts?.id || !clientId) return;
+      window.google.accounts.id.initialize({
+        client_id: clientId,
+        callback: async (response) => {
+          if (!response?.credential) {
+            setError("Google did not return a valid sign-in credential.");
+            return;
+          }
+          setBusy(true);
+          setError("");
+          try {
+            const { data } = await api.post("/auth/google", { credential: response.credential });
+            localStorage.setItem("tm_token", data.token);
+            localStorage.setItem("tm_user", JSON.stringify(data.user));
+            done(data.user);
+            nav("/app");
+          } catch (e) {
+            setError(e.response?.data?.message || "Google sign-in failed. Please try again.");
+          } finally {
+            setBusy(false);
+          }
+        }
+      });
+      host.innerHTML = "";
+      window.google.accounts.id.renderButton(host, {
+        type: "standard",
+        theme: "outline",
+        size: "large",
+        text: "continue_with",
+        shape: "rectangular",
+        width: Math.min(360, host.parentElement?.clientWidth || 360)
+      });
+    };
+
+    if (!clientId) {
+      setError("Google sign-in is not configured. Please try email sign-in.");
+      return;
+    }
+    if (window.google?.accounts?.id) {
+      mountButton();
+      return;
+    }
+    let script = document.querySelector('script[src="https://accounts.google.com/gsi/client"]');
+    const onLoad = () => mountButton();
+    if (!script) {
+      script = document.createElement("script");
+      script.src = "https://accounts.google.com/gsi/client";
+      script.async = true;
+      script.defer = true;
+      script.addEventListener("load", onLoad);
+      document.head.appendChild(script);
+    } else {
+      script.addEventListener("load", onLoad);
+    }
+    return () => script?.removeEventListener("load", onLoad);
+  }, [done, nav, mode]);
+
   async function submit(e) {
     e.preventDefault();
     setError("");
@@ -199,10 +260,9 @@ function Auth({ mode, done }) {
           <small>{reg ? "YOUR JOURNEY BEGINS" : "WELCOME BACK"}</small>
           <h2>{reg ? "Create your account" : "Good to see you."}</h2>
           <p>{reg ? "A few details and you're ready to go." : "Pick up where your next adventure begins."}</p>
-          <button type="button" className="social"
-            onClick={() => setError("Google sign-in needs OAuth provider credentials.")}>
-            G　Continue with Google
-          </button>
+          <div className="social google-signin-wrap">
+            <div id="google-signin-button" />
+          </div>
           <div className="or">or use your email</div>
           <form onSubmit={submit}>
             {reg && <label>Full name
