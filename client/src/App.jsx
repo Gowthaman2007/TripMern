@@ -1019,9 +1019,33 @@ function TravelLoadingOverlay({ message = "Getting your trip ready..." }) {
           <span className="tm-travel-hill hill-one" />
           <span className="tm-travel-hill hill-two" />
         </div>
-        <div className="tm-travel-loader-road" aria-hidden="true">
-          <span className="tm-travel-road-line" />
-          <span className="tm-travel-vehicle" role="img" aria-label="Moving car">🚙</span>
+        <div className="tm-travel-scene" aria-hidden="true">
+          <div className="tm-scene-sun" />
+          <div className="tm-scene-mountains" />
+          <div className="tm-scene-hills" />
+          <div className="tm-scene-trees"><i /><i /><i /><i /><i /></div>
+          <div className="tm-travel-loader-road">
+            <span className="tm-travel-road-line" />
+            <svg className="tm-travel-vehicle" viewBox="0 0 300 150" role="img" aria-label="Car travelling">
+              <g className="tm-car-body">
+                <path d="M37 82 49 54Q54 43 69 41L100 36 121 13Q128 5 143 5H194Q207 5 216 17L235 43 260 49Q273 52 277 67L282 91H27Z" fill="#f6b51b" stroke="#20252b" strokeWidth="6" strokeLinejoin="round"/>
+                <path d="M111 38 128 16Q132 12 143 12H166V42Z" fill="#8ed0dc" stroke="#20252b" strokeWidth="5"/>
+                <path d="M174 12H193Q201 12 208 22L222 42H174Z" fill="#8ed0dc" stroke="#20252b" strokeWidth="5"/>
+                <path d="M35 77H276V99H27V88Q27 79 35 77Z" fill="#f6b51b" stroke="#20252b" strokeWidth="6"/>
+                <path d="M151 44V96M229 49V96" stroke="#20252b" strokeWidth="5"/>
+                <path d="M43 64H62M258 64H275" stroke="#fff3b0" strokeWidth="7" strokeLinecap="round"/>
+                <path d="M76 56 94 56M190 57 211 57" stroke="#20252b" strokeWidth="5" strokeLinecap="round"/>
+                <path d="M95 94H221" stroke="#20252b" strokeWidth="5"/>
+                <circle cx="83" cy="103" r="25" fill="#252a30" stroke="#101418" strokeWidth="5"/>
+                <circle cx="83" cy="103" r="12" fill="#c9d0d4" stroke="#515a60" strokeWidth="4"/>
+                <circle cx="226" cy="103" r="25" fill="#252a30" stroke="#101418" strokeWidth="5"/>
+                <circle cx="226" cy="103" r="12" fill="#c9d0d4" stroke="#515a60" strokeWidth="4"/>
+                <path d="M105 4H193L204 12H98Z" fill="#343b40" stroke="#20252b" strokeWidth="4"/>
+                <rect x="123" y="-1" width="48" height="13" rx="4" fill="#4e8e36" stroke="#20252b" strokeWidth="4"/>
+                <rect x="175" y="0" width="30" height="12" rx="4" fill="#d94d32" stroke="#20252b" strokeWidth="4"/>
+              </g>
+            </svg>
+          </div>
         </div>
         <p className="tm-travel-loader-title">{message}</p>
         <span className="tm-travel-loader-caption">GOOD JOURNEYS TAKE A MOMENT</span>
