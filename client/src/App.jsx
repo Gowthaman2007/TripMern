@@ -7,7 +7,7 @@ import {
 } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
-  Plane, MapPin, CalendarDays, Wallet, Users, Plus, Search,
+  Plane, BusFront, MapPin, CalendarDays, Wallet, Users, Plus, Search,
   ArrowUpRight, Compass, LayoutDashboard, LogOut, Heart,
   FileText, Vote, Copy, Star, Bell, UserCircle, Trash2, Camera,
   CheckCircle2, Menu, X, ChevronLeft, ChevronRight, Settings,
@@ -1050,14 +1050,28 @@ function JoinTrip({ onJoined }) {
   return (
     <>
       {busy && <TravelLoadingOverlay message="Joining your travel crew..." />}
-      <div className="atlas-join">
-        <input placeholder="Enter a trip join code" value={code}
-          onChange={e => setCode(e.target.value.toUpperCase())} />
-        <button onClick={join} disabled={busy}>
-          {busy ? "Joining…" : "Join a trip"} <ArrowUpRight size={14} />
-        </button>
-        {message && <small role="status">{message}</small>}
-      </div>
+      <section className="atlas-join-card" aria-label="Join a trip">
+        <div className="atlas-join-bus" aria-hidden="true">
+          <span className="atlas-join-road" />
+          <BusFront size={58} strokeWidth={1.6} />
+          <span className="atlas-join-spark">✦</span>
+        </div>
+        <div className="atlas-join-copy">
+          <span className="atlas-join-kicker">TRAVEL IS BETTER TOGETHER</span>
+          <h3>Meet your crew on the road.</h3>
+          <p>Have an invite code? Enter it below and join the adventure.</p>
+        </div>
+        <div className="atlas-join">
+          <label className="sr-only" htmlFor="trip-join-code">Trip join code</label>
+          <input id="trip-join-code" placeholder="Enter your trip code" value={code}
+            onChange={e => setCode(e.target.value.toUpperCase())}
+            onKeyDown={e => { if (e.key === "Enter") join(); }} />
+          <button type="button" onClick={join} disabled={busy}>
+            {busy ? "Joining…" : "Join trip"} <ArrowUpRight size={15} />
+          </button>
+          {message && <small role="status">{message}</small>}
+        </div>
+      </section>
     </>
   );
 }
