@@ -996,7 +996,7 @@ function TravelLoadingOverlay({ message = "Getting your trip ready..." }) {
         </div>
         <div className="tm-travel-loader-road" aria-hidden="true">
           <span className="tm-travel-road-line" />
-          <span className="tm-travel-vehicle">🚌</span>
+          <span className="tm-travel-vehicle" role="img" aria-label="Moving car">🚙</span>
         </div>
         <p className="tm-travel-loader-title">{message}</p>
         <span className="tm-travel-loader-caption">GOOD JOURNEYS TAKE A MOMENT</span>
