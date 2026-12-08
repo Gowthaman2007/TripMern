@@ -152,7 +152,7 @@ function Landing() {
 }
 
 function Auth({ mode, done }) {
-  const [form, setForm] = useState({ name: "", email: "", password: "" });
+  const [form, setForm] = useState({ name: "", email: "", password: "", confirmPassword: "" });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const nav = useNavigate();
@@ -161,9 +161,16 @@ function Auth({ mode, done }) {
   async function submit(e) {
     e.preventDefault();
     setError("");
+    if (reg && form.password !== form.confirmPassword) {
+      setError("Passwords do not match. Please check both password fields.");
+      return;
+    }
     setBusy(true);
     try {
-      const { data } = await api.post("/auth/" + mode, form);
+      const payload = reg
+        ? { name: form.name.trim(), email: form.email.trim(), password: form.password, confirmPassword: form.confirmPassword }
+        : { email: form.email.trim(), password: form.password };
+      const { data } = await api.post("/auth/" + mode, payload);
       localStorage.setItem("tm_token", data.token);
       localStorage.setItem("tm_user", JSON.stringify(data.user));
       done(data.user);
@@ -216,6 +223,12 @@ function Auth({ mode, done }) {
                 value={form.password}
                 onChange={e => setForm({ ...form, password: e.target.value })} />
             </label>
+            {reg && <label>Confirm password
+              <input type="password" minLength="8" required
+                placeholder="Re-enter your password"
+                value={form.confirmPassword}
+                onChange={e => setForm({ ...form, confirmPassword: e.target.value })} />
+            </label>}
             {error && <p className="error">{error}</p>}
             <button className="btn green" disabled={busy}>
               {busy ? "Please wait…" : reg ? "Create account" : "Log in"}
@@ -301,6 +314,9 @@ function PageFrame({ user, setUser, page, title, subtitle, children, darkMode, s
             <i>{user.name?.[0]?.toUpperCase() || "T"}</i>
             <span><b>{user.name}</b><small>{user.email}</small></span>
           </div>
+          <button className="atlas-logout-button" type="button" onClick={logout}>
+            <LogOut size={17} /><span>Log out</span>
+          </button>
         </header>
         {children}
       </main>
