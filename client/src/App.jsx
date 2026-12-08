@@ -1015,7 +1015,7 @@ function TravelLoadingOverlay({ message = "Getting your trip ready..." }) {
       <div className="tm-travel-loader-frame">
         <img
           className="tm-travel-loader-scene"
-          src="/tripmate-travel-loader.gif"
+          src="/images/tripmate-travel-loader.gif"
           alt="A yellow road-trip SUV driving from left to right through a mountain landscape"
         />
         <p className="tm-travel-loader-title">{message}</p>
