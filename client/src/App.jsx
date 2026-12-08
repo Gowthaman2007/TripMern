@@ -1199,6 +1199,14 @@ function Home({ user, setUser, darkMode, setDarkMode }) {
           <button className="atlas-theme-toggle" type="button" onClick={() => setDarkMode(v => !v)} aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"} title={darkMode ? "Switch to light mode" : "Switch to dark mode"}>{darkMode ? <Sun size={18} /> : <Moon size={18} />}<span>{darkMode ? "Light mode" : "Dark mode"}</span></button>
           <div className="atlas-user"><i>{user.name?.[0]?.toUpperCase() || "T"}</i>
             <span><b>{user.name}</b><small>{user.email}</small></span></div>
+          <button className="atlas-logout-button" type="button" onClick={() => {
+            localStorage.removeItem("tm_token");
+            localStorage.removeItem("tm_user");
+            setUser(null);
+            nav("/login");
+          }}>
+            <LogOut size={17} /><span>Log out</span>
+          </button>
         </header>
 
         <section className="tm-dark-dashboard-hero">
