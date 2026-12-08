@@ -84,6 +84,54 @@ r.post("/register", async (req, res, next) => {
   }
 });
 
+
+r.post("/google", async (req, res, next) => {
+  try {
+    const credential = String(req.body?.credential || "");
+    if (!credential) {
+      return res.status(400).json({ message: "Google credential is required." });
+    }
+    if (!process.env.GOOGLE_CLIENT_ID) {
+      return res.status(503).json({ message: "Google sign-in is not configured on the server." });
+    }
+
+    // Ask Google's tokeninfo endpoint to validate the signed ID token.
+    const verifyResponse = await fetch(
+      "https://oauth2.googleapis.com/tokeninfo?id_token=" + encodeURIComponent(credential)
+    );
+    if (!verifyResponse.ok) {
+      return res.status(401).json({ message: "Google sign-in token is invalid or expired." });
+    }
+    const profile = await verifyResponse.json();
+    if (
+      profile.aud !== process.env.GOOGLE_CLIENT_ID ||
+      profile.email_verified !== "true" ||
+      !profile.sub ||
+      !profile.email
+    ) {
+      return res.status(401).json({ message: "Google account could not be verified for this app." });
+    }
+
+    const email = String(profile.email).trim().toLowerCase();
+    let user = await User.findOne({ email });
+    if (!user) {
+      user = await User.create({
+        name: String(profile.name || email.split("@")[0]).trim().slice(0, 80) || "TripMate traveller",
+        email,
+        avatar: profile.picture || ""
+      });
+    } else if (profile.picture && !user.avatar) {
+      user.avatar = profile.picture;
+      await user.save();
+    }
+
+    return res.json({ token: token(user._id), user: safe(user) });
+  } catch (error) {
+    console.error("Google sign-in failed:", error?.message || error);
+    return next(error);
+  }
+});
+
 r.post("/login", async (req, res, next) => {
   try {
     const email = String(req.body?.email || "").trim().toLowerCase();
