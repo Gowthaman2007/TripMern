@@ -3545,3 +3545,10 @@ body { background:#e7e0f7; color:#17113b; }
 [data-theme="dark"] .trip-chat-avatar{background:#244333;color:#c4f0ce}
 [data-theme="dark"] .trip-chat-compose input{background:#0e172b;border-color:#435171;color:#fff}
 @media(max-width:640px){.trip-chat-toggle{padding:10px}.trip-chat-toggle-action{font-size:11px}.trip-chat-panel{padding:9px}.trip-chat-messages{height:230px}}
+
+/* Workspace header logout action */
+.atlas-logout-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border:1px solid var(--tm-border,#dce5dc);border-radius:11px;background:var(--tm-surface,#fff);color:var(--tm-text,#26352d);font:inherit;font-size:13px;font-weight:650;cursor:pointer;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.atlas-logout-button:hover{background:#fff1ef;border-color:#e8b8b1;color:#a33d35;transform:translateY(-1px)}
+[data-theme="dark"] .atlas-logout-button{background:#1c2943;border-color:#435171;color:#f4f2ff}
+[data-theme="dark"] .atlas-logout-button:hover{background:#402629;border-color:#8b4b50;color:#ffd9d5}
+@media(max-width:640px){.atlas-logout-button{min-height:36px;padding:0 10px}.atlas-logout-button span{display:none}}
