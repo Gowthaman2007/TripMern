@@ -76,7 +76,7 @@ function RouteTravelLoader() {
     if (!previous.startsWith("/app") || !pathname.startsWith("/app")) return;
 
     setVisible(true);
-    const timer = window.setTimeout(() => setVisible(false), 850);
+    const timer = window.setTimeout(() => setVisible(false), 2350);
     return () => window.clearTimeout(timer);
   }, [pathname]);
 
@@ -1062,14 +1062,17 @@ function JoinTrip({ onJoined }) {
 
   async function join() {
     if (!code.trim()) return setMessage("Enter a join code first.");
+    const animationStartedAt = Date.now();
     setBusy(true);
     setMessage("");
     try {
       await api.post("/trips/join", { code: code.trim().toUpperCase() });
+      await new Promise(resolve => window.setTimeout(resolve, Math.max(0, 2200 - (Date.now() - animationStartedAt))));
       setMessage("You joined the trip successfully.");
       setCode("");
       onJoined?.();
     } catch (e) {
+      await new Promise(resolve => window.setTimeout(resolve, Math.max(0, 2200 - (Date.now() - animationStartedAt))));
       setMessage(e.response?.data?.message || "Could not join this trip.");
     } finally {
       setBusy(false);
@@ -1226,6 +1229,7 @@ function Home({ user, setUser, darkMode, setDarkMode }) {
 
   async function create(e) {
     e.preventDefault();
+    const animationStartedAt = Date.now();
     setBusy(true);
     setMessage("");
     try {
@@ -1237,8 +1241,10 @@ function Home({ user, setUser, darkMode, setDarkMode }) {
         destinations: dest.split(",").map(x => x.trim()).filter(Boolean).map(name => ({ name })),
         coverImage: P.mountain
       });
+      await new Promise(resolve => window.setTimeout(resolve, Math.max(0, 2200 - (Date.now() - animationStartedAt))));
       nav(`/app/trip/${data._id}`);
     } catch (e) {
+      await new Promise(resolve => window.setTimeout(resolve, Math.max(0, 2200 - (Date.now() - animationStartedAt))));
       setMessage(e.response?.data?.message || "Could not create trip.");
     } finally {
       setBusy(false);
