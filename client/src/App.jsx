@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import {
   Routes, Route, Link, Navigate, useNavigate, useParams,
@@ -63,6 +63,28 @@ function Brand() {
   );
 }
 
+function RouteTravelLoader() {
+  const { pathname } = useLocation();
+  const previousPath = useRef("");
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const previous = previousPath.current;
+    previousPath.current = pathname;
+    if (!previous || previous === pathname) return;
+    // Show the travel animation only while moving between pages inside the app.
+    if (!previous.startsWith("/app") || !pathname.startsWith("/app")) return;
+
+    setVisible(true);
+    const timer = window.setTimeout(() => setVisible(false), 850);
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
+
+  return visible
+    ? <TravelLoadingOverlay message="Taking you to your next adventure..." />
+    : null;
+}
+
 export default function App() {
   useEffect(() => initializeErrorTracking(), []);
   const [darkMode, setDarkMode] = useState(() => {
@@ -83,6 +105,7 @@ export default function App() {
   });
 
   return (
+    <>
     <Routes>
       <Route path="/" element={user ? <Navigate to="/app" replace /> : <Landing />} />
       <Route path="/login" element={<Auth mode="login" done={setUser} />} />
@@ -94,6 +117,8 @@ export default function App() {
       } />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    <RouteTravelLoader />
+    </>
   );
 }
 
