@@ -16,7 +16,7 @@ export function initializeErrorTracking() {
       });
       const host = window.location.hostname;
       const fallback = `${window.location.protocol}//${host}:5000/api`;
-      const url = (import.meta.env.VITE_API_URL || fallback).replace(/\\/$/,"") + "/telemetry/errors";
+      const url = (import.meta.env.VITE_API_URL || fallback).replace(/\/$/,"") + "/telemetry/errors";
       if (navigator.sendBeacon) navigator.sendBeacon(url, new Blob([body], { type: "application/json" }));
       else fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body, keepalive: true }).catch(() => {});
     } catch {}
