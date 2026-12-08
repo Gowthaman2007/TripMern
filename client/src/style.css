@@ -3576,12 +3576,12 @@ body { background:#e7e0f7; color:#17113b; }
   background:linear-gradient(180deg,#fff 0%,#f9ffff 58%,#fff 100%);
 }
 .tm-travel-loader-sky {position:absolute;inset:0;overflow:hidden;z-index:-2}
-.tm-travel-cloud {position:absolute;width:clamp(90px,22vw,250px);height:34px;border-radius:40px;background:#d8eef5;opacity:.9;animation:tm-cloud-drift 9s ease-in-out infinite alternate}
+.tm-travel-cloud {position:absolute;width:clamp(90px,22vw,250px);height:34px;border-radius:40px;background:#d8eef5;opacity:.9;animation:none}
 .tm-travel-cloud::before,.tm-travel-cloud::after {content:"";position:absolute;bottom:4px;border-radius:50%;background:inherit}
 .tm-travel-cloud::before {width:55px;height:55px;left:22px}
 .tm-travel-cloud::after {width:42px;height:42px;left:75px}
 .tm-travel-cloud.cloud-one {top:12%;left:10%}
-.tm-travel-cloud.cloud-two {top:18%;right:9%;animation-delay:-4s}
+.tm-travel-cloud.cloud-two {top:18%;right:9%;animation:none}
 .tm-travel-scene {position:absolute;inset:0 0 19%;overflow:hidden}
 .tm-scene-sun {position:absolute;top:29%;left:54%;width:clamp(58px,9vw,120px);aspect-ratio:1;border-radius:50%;background:#ffe7a8}
 .tm-scene-mountains {position:absolute;left:-5%;right:-5%;bottom:23%;height:45%;background:#b9e1df;clip-path:polygon(0 75%,18% 26%,28% 57%,43% 9%,57% 60%,70% 20%,83% 62%,93% 40%,100% 72%,100% 100%,0 100%)}
@@ -3589,14 +3589,14 @@ body { background:#e7e0f7; color:#17113b; }
 .tm-scene-trees {position:absolute;left:0;right:0;bottom:13%;height:22%;display:flex;align-items:flex-end;justify-content:space-around;opacity:.8}
 .tm-scene-trees i {width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-bottom:64px solid #4f9876;filter:drop-shadow(0 8px 0 #4f9876)}
 .tm-travel-loader-road {position:absolute;left:0;right:0;bottom:7%;height:clamp(48px,8vh,82px);display:flex;align-items:center;overflow:hidden;background:#777b87;border-top:6px solid #d8e8a8;border-bottom:6px solid #d8e8a8}
-.tm-travel-road-line {position:absolute;left:0;right:0;top:50%;height:5px;background:repeating-linear-gradient(90deg,#fff 0 54px,transparent 54px 104px);transform:translateY(-50%);animation:tm-road-move .65s linear infinite}
-.tm-travel-vehicle {position:absolute;left:0;bottom:calc(100% - 17px);width:clamp(170px,27vw,340px);height:auto;filter:drop-shadow(0 10px 5px #344c3c44);animation:tm-car-drive 3.4s ease-in-out infinite}
+.tm-travel-road-line {position:absolute;left:0;right:0;top:50%;height:5px;background:repeating-linear-gradient(90deg,#fff 0 54px,transparent 54px 104px);transform:translateY(-50%);animation:tm-road-move 2.2s linear 1 forwards}
+.tm-travel-vehicle {position:absolute;left:0;bottom:calc(100% - 17px);width:clamp(170px,27vw,340px);height:auto;filter:drop-shadow(0 10px 5px #344c3c44);animation:tm-car-drive 2.2s cubic-bezier(.2,.72,.24,1) 1 forwards}
 .tm-car-body {transform-origin:center;animation:tm-car-bounce .32s ease-in-out infinite alternate}
 .tm-travel-loader-title {position:relative;margin:0 0 10px;color:#243c35;font-size:clamp(17px,2vw,25px);font-weight:800;text-align:center}
 .tm-travel-loader-caption {position:relative;margin:0 0 3vh;color:#6d8d7d;font-size:10px;font-weight:800;letter-spacing:.22em;text-align:center}
-@keyframes tm-car-drive {0%{left:-25%;transform:translateX(0)}100%{left:100%;transform:translateX(0)}}
+@keyframes tm-car-drive {0%{left:-30%;transform:translateX(0)}100%{left:110%;transform:translateX(0)}}
 @keyframes tm-car-bounce {to{transform:translateY(-3px) rotate(-.5deg)}}
-@keyframes tm-road-move {to{background-position:-104px 0}}
+@keyframes tm-road-move {to{background-position:-312px 0}}
 @keyframes tm-cloud-drift {to{translate:35px 0}}
 @media(prefers-reduced-motion:reduce){.tm-travel-vehicle,.tm-travel-road-line,.tm-travel-cloud,.tm-car-body{animation:none}.tm-travel-vehicle{left:calc(50% - 150px)}}
 @media(max-width:480px) {
