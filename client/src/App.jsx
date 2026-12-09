@@ -1763,7 +1763,7 @@ function TripDetail() {
                 <div className="poll-options">
                   {(p.options || []).map(o => (
                     <button type="button" className="vote" key={o._id}
-                      disabled={!!p.closed || busy}
+                      disabled={!!p.closed}
                       onClick={() => vote(p._id, o._id)}>
                       <span>{o.label}</span><strong>{(o.votes || []).length} {(o.votes || []).length === 1 ? "vote" : "votes"}</strong>
                     </button>
