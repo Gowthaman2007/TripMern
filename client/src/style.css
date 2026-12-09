@@ -3778,3 +3778,173 @@ body { background:#e7e0f7; color:#17113b; }
   .detail .tabs button { padding: 0 10px; font-size: 10px; }
   .detail .detail-grid > article, .detail .detail-panel { padding: 17px; }
 }
+
+
+/* Miniature camper-van join-code scene */
+.atlas-join-camper {
+  display: block;
+  padding: 22px 26px 20px;
+  background:
+    radial-gradient(ellipse at 84% 12%, rgba(215,202,255,.5), transparent 34%),
+    linear-gradient(120deg,#fbf9ff 0%,#fff 52%,#f3edff 100%);
+}
+.atlas-join-camper .atlas-join-copy { position: relative; z-index: 2; margin-bottom: 4px; }
+.atlas-join-camper .atlas-join-copy h3 { font-size: 20px; }
+.atlas-join-scene {
+  position: relative;
+  min-height: 124px;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px 4px 0;
+  isolation: isolate;
+}
+.atlas-join-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 8px;
+  z-index: -2;
+  border-radius: 18px;
+  background: linear-gradient(105deg,rgba(239,231,255,.2),rgba(231,220,255,.55) 48%,rgba(247,243,255,.2));
+}
+.atlas-join-van {
+  position: absolute;
+  z-index: 1;
+  top: -3px;
+  left: 7%;
+  width: 142px;
+  height: 74px;
+  animation: camper-van-cruise 5s ease-in-out infinite alternate;
+  filter: drop-shadow(0 8px 5px rgba(67,43,113,.16));
+}
+.atlas-join-van svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.atlas-join-roadline {
+  position: absolute;
+  left: 0; right: 0; bottom: 8px;
+  height: 13px;
+  border-top: 2px dashed #bba8e3;
+  border-bottom: 1px solid rgba(164,143,205,.25);
+}
+.atlas-join-scene .atlas-join {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+  margin: 0 0 17px;
+  padding: 14px;
+  border: 1px solid rgba(188,169,225,.8);
+  border-radius: 18px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 9px 25px rgba(61,42,99,.09), inset 0 0 0 4px rgba(244,239,255,.95);
+  backdrop-filter: blur(7px);
+}
+.atlas-join-scene .atlas-join input {
+  flex: 1 1 190px;
+  min-width: 0;
+  height: 50px;
+  padding: 0 16px;
+  border: 1px solid #e2d8f1;
+  border-radius: 12px;
+  outline: none;
+  background: #fff;
+  color: #281d40;
+  font: 600 12px "Poppins",sans-serif;
+  letter-spacing: .08em;
+  box-shadow: inset 0 2px 5px rgba(47,31,78,.035);
+  transition: border-color .2s, box-shadow .2s;
+}
+.atlas-join-scene .atlas-join input:focus {
+  border-color: #8053d2;
+  box-shadow: 0 0 0 3px rgba(128,83,210,.13);
+}
+.atlas-join-scene .atlas-join input::placeholder { color: #a49bb2; letter-spacing: 0; font-weight: 400; }
+.atlas-join-scene .atlas-join button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 50px; padding: 0 23px; border: 0; border-radius: 12px;
+  background: linear-gradient(135deg,#8150df,#5e31bb); color: #fff;
+  font: 700 11px "Poppins",sans-serif; cursor: pointer;
+  box-shadow: 0 7px 16px rgba(102,57,193,.2); transition: transform .2s, box-shadow .2s;
+}
+.atlas-join-scene .atlas-join button:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(102,57,193,.25); }
+.atlas-join-scene .atlas-join button:disabled { opacity: .65; cursor: wait; transform: none; }
+.atlas-join-scene .atlas-join small { flex-basis: 100%; color: #6841ae; font-size: 10px; }
+@keyframes camper-van-cruise {
+  from { transform: translateX(0) rotate(-1deg); }
+  to { transform: translateX(22px) rotate(1deg); }
+}
+
+/* Full-viewport travel animation: the scene covers the entire app, not a small card */
+.tm-travel-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  padding: 0;
+  overflow: hidden;
+  background: #171329;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.tm-travel-loader-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #171329;
+  box-shadow: none;
+  text-align: center;
+}
+.tm-travel-loader-scene {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  background: #171329;
+}
+.tm-travel-loader-frame::after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  pointer-events: none;
+  background: linear-gradient(180deg,transparent,rgba(15,11,31,.7));
+}
+.tm-travel-loader-title {
+  position: absolute;
+  z-index: 2;
+  left: 16px; right: 16px; bottom: 46px;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(18px,2.2vw,28px);
+  text-shadow: 0 2px 12px rgba(0,0,0,.55);
+}
+.tm-travel-loader-caption {
+  position: absolute;
+  z-index: 2;
+  left: 16px; right: 16px; bottom: 23px;
+  margin: 0;
+  color: rgba(255,255,255,.82);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .2em;
+  text-shadow: 0 1px 8px rgba(0,0,0,.6);
+}
+@media (max-width: 680px) {
+  .atlas-join-camper { padding: 18px 15px 15px; }
+  .atlas-join-camper .atlas-join-copy h3 { font-size: 17px; }
+  .atlas-join-scene { min-height: 146px; }
+  .atlas-join-van { left: 2%; width: 112px; height: 64px; }
+  .atlas-join-scene .atlas-join { padding: 10px; gap: 8px; }
+  .atlas-join-scene .atlas-join input, .atlas-join-scene .atlas-join button { min-height: 45px; height: 45px; }
+  .tm-travel-loader-title { bottom: 42px; font-size: 17px; }
+}
