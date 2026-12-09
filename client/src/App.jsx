@@ -591,7 +591,7 @@ function VaultDashboard({ trips, navigate }) {
   function unlock(id) {
     if (opening) return;
     setOpening(id);
-    window.setTimeout(() => navigate(`/app/trip/${id}`), 760);
+    window.setTimeout(() => navigate(`/app/trip/${id}?section=vault`), 760);
   }
   const documents = trips.reduce((sum, trip) => sum + (trip.documents?.length || 0), 0);
   const checklist = trips.reduce((sum, trip) => sum + (trip.checklist?.length || 0), 0);
@@ -856,7 +856,7 @@ function VotesDashboard({ trips, navigate }) {
       <div className="votes-card-top"><span className="votes-card-icon"><Vote size={22}/></span><span className="votes-card-number">TRIP DECISION · {String(i+1).padStart(2,"0")}</span><span className="votes-card-total">{t.polls.length} {t.polls.length===1?"poll":"polls"}</span></div>
       <div className="votes-card-body"><span className="votes-trip-destination"><MapPin size={14}/>{(t.destinations||[]).map(d=>d.name).filter(Boolean).join(" · ")||"Destination to be planned"}</span><h4>{t.title||"Untitled trip"}</h4>
       <div className="votes-card-meta"><span><Users size={14}/>{t.members?.length||1} travellers</span><span><CalendarDays size={14}/>{t.startDate?new Date(t.startDate).toLocaleDateString("en-IN",{day:"numeric",month:"short"}):"Dates not set"}</span></div>
-      <button className="votes-open" onClick={()=>navigate(`/app/trip/${t._id}`)}>Open group votes <ArrowUpRight size={15}/></button></div>
+      <button className="votes-open" onClick={()=>navigate(`/app/trip/${t._id}?section=votes`)}>Open group votes <ArrowUpRight size={15}/></button></div>
     </article>)}</div> : <div className="votes-empty"><span><Vote size={28}/></span><small>YOUR FIRST GROUP DECISION</small><h3>No polls yet — let's decide something.</h3><p>Create a poll inside any trip to let everyone vote on destinations, activities and plans.</p><button onClick={()=>navigate("/app/trips")}>View my trips <ArrowUpRight size={15}/></button></div>}
     <div className="votes-tip"><span><CheckCircle2 size={18}/></span><p><b>Good plans are made together.</b><br/>Open a trip to create a poll and bring everyone's ideas into the conversation.</p></div>
   </section>;
@@ -1535,7 +1535,11 @@ function TripDetail() {
   const { id } = useParams();
   const nav = useNavigate();
   const [trip, setTrip] = useState(null);
-  const [tab, setTab] = useState("Overview");
+  const location = useLocation();
+  const [tab, setTab] = useState(() => {
+    const section = new URLSearchParams(location.search).get("section");
+    return ({ itinerary: "Itinerary", expenses: "Expenses", votes: "Group & votes", vault: "Travel vault" })[section] || "Overview";
+  });
   const [error, setError] = useState("");
   const [message, setMessage] = useState("");
   const [text, setText] = useState("");
@@ -1554,6 +1558,12 @@ function TripDetail() {
   }
 
   useEffect(() => { load(); }, [id]);
+
+  useEffect(() => {
+    const section = new URLSearchParams(location.search).get("section");
+    const selected = ({ itinerary: "Itinerary", expenses: "Expenses", votes: "Group & votes", vault: "Travel vault" })[section] || "Overview";
+    setTab(selected);
+  }, [location.search]);
 
   async function add(path, body) {
     try {
@@ -1619,7 +1629,11 @@ function TripDetail() {
 
       <nav className="tabs">
         {tabs.map(x => <button key={x} className={tab === x ? "on" : ""}
-          onClick={() => setTab(x)}>{x}</button>)}
+          onClick={() => {
+            setTab(x);
+            const section = ({ "Itinerary": "itinerary", "Expenses": "expenses", "Group & votes": "votes", "Travel vault": "vault" })[x];
+            nav(section ? "/app/trip/" + id + "?section=" + section : "/app/trip/" + id, { replace: true });
+          }}>{x}</button>)}
       </nav>
 
       {error && <p className="error">{error}</p>}
