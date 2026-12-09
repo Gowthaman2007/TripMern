@@ -1291,11 +1291,6 @@ function Home({ user, setUser, darkMode, setDarkMode }) {
             </button>
           ))}
         </nav>
-        <div className="atlas-premium">
-          <span>♛</span><b>Go Premium</b>
-          <small>Unlock AI travel plans, price alerts &amp; more.</small>
-          <button type="button" onClick={() => setMessage("Premium features are coming soon.")}>Upgrade <ArrowUpRight size={13} /></button>
-        </div>
         <div className="atlas-side-bottom">
           <button onClick={() => {
             localStorage.removeItem("tm_token");
