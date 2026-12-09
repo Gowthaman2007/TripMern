@@ -376,11 +376,6 @@ function PageFrame({ user, setUser, page, title, subtitle, children, darkMode, s
             </button>
           ))}
         </nav>
-        <div className="atlas-premium">
-          <span>♛</span><b>Go Premium</b>
-          <small>Unlock AI travel plans, price alerts &amp; more.</small>
-          <button type="button" onClick={() => setFrameNotice("Premium features are coming soon.")}>Upgrade <ArrowUpRight size={13} /></button>
-        </div>
         <div className="atlas-side-bottom">
           <button onClick={logout}><LogOut size={18} /> Log out</button>
         </div>
@@ -1189,7 +1184,6 @@ function ProfilePanel({ user, setUser, notice, trips = [], wishlistCount = 0 }) 
         <div className="profile-quick-grid">
           <article className="profile-quick-card quick-purple"><span><Lock size={22}/></span><div><b>Change Password</b><p>Update your account password.</p></div><small>Use the verified password reset flow</small></article>
           <article className="profile-quick-card quick-lime"><span><ShieldCheck size={22}/></span><div><b>Verify Email</b><p>Keep your account secure.</p></div><small>Email verification flow required</small></article>
-          <article className="profile-quick-card quick-purple"><span><Star size={22}/></span><div><b>Upgrade Plan</b><p>Unlock premium travel features.</p></div><small>Premium features coming soon</small></article>
           <article className="profile-quick-card quick-lime"><span><UserCircle size={22}/></span><div><b>Edit Profile Photo</b><p>Update your display picture.</p></div><small>Photo uploads aren't available yet</small></article>
         </div>
       </div>
