@@ -4323,3 +4323,64 @@ body {
  .detail .poll-create-button { width:100%; }
  .detail .poll-permission-note { grid-column:auto; }
 }
+
+
+/* Final scroll fix: use the document as the scroll container on desktop and mobile.
+   The previous fixed 100vh inner scroller trapped long trip sections and hid the page scrollbar. */
+html, body, #root {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+body {
+  position: relative;
+  overflow-y: auto !important;
+}
+.tm-theme-root,
+.tm-theme-root .atlas-workspace {
+  height: auto !important;
+  min-height: 100vh !important;
+  overflow: visible !important;
+  align-items: start;
+}
+.tm-theme-root .atlas-sidebar {
+  align-self: start;
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+.tm-theme-root .atlas-main,
+.tm-theme-root .atlas-page-main {
+  height: auto !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  overflow: visible !important;
+  overscroll-behavior: auto !important;
+}
+.tm-theme-root .detail {
+  height: auto !important;
+  min-height: calc(100vh - 48px);
+  max-height: none !important;
+  overflow: visible !important;
+  padding-bottom: 64px !important;
+}
+@media (max-width: 700px) {
+  .tm-theme-root .atlas-sidebar {
+    position: sticky;
+    top: 0;
+    max-height: none;
+    overflow: visible;
+  }
+  .tm-theme-root .atlas-main,
+  .tm-theme-root .atlas-page-main {
+    height: auto !important;
+    min-height: calc(100vh - 60px) !important;
+    overflow: visible !important;
+  }
+  .tm-theme-root .detail {
+    min-height: calc(100vh - 20px);
+    padding-bottom: 48px !important;
+  }
+}
