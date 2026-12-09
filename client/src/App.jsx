@@ -1050,26 +1050,37 @@ function JoinTrip({ onJoined }) {
   return (
     <>
       {busy && <TravelLoadingOverlay message="Joining your travel crew..." />}
-      <section className="atlas-join-card" aria-label="Join a trip">
-        <div className="atlas-join-bus" aria-hidden="true">
-          <span className="atlas-join-road" />
-          <BusFront size={58} strokeWidth={1.6} />
-          <span className="atlas-join-spark">✦</span>
-        </div>
+      <section className="atlas-join-card atlas-join-camper" aria-label="Join a trip">
         <div className="atlas-join-copy">
           <span className="atlas-join-kicker">TRAVEL IS BETTER TOGETHER</span>
           <h3>Meet your crew on the road.</h3>
           <p>Have an invite code? Enter it below and join the adventure.</p>
         </div>
-        <div className="atlas-join">
-          <label className="sr-only" htmlFor="trip-join-code">Trip join code</label>
-          <input id="trip-join-code" placeholder="Enter your trip code" value={code}
-            onChange={e => setCode(e.target.value.toUpperCase())}
-            onKeyDown={e => { if (e.key === "Enter") join(); }} />
-          <button type="button" onClick={join} disabled={busy}>
-            {busy ? "Joining…" : "Join trip"} <ArrowUpRight size={15} />
-          </button>
-          {message && <small role="status">{message}</small>}
+        <div className="atlas-join-scene">
+          <div className="atlas-join-van" aria-hidden="true">
+            <svg viewBox="0 0 180 92" role="img" aria-label="Miniature purple camper van">
+              <path d="M17 29Q17 20 28 20H112L145 39H158Q166 39 166 48V69H13V38Q13 29 17 29Z" fill="#7650c9"/>
+              <path d="M30 27H108V48H27V31Q27 27 30 27Z" fill="#f4efff"/>
+              <path d="M116 27 144 43H116Z" fill="#c9b5f3"/>
+              <path d="M35 33H63V43H35Z M70 33H101V43H70Z" fill="#b9d9e9"/>
+              <path d="M13 52H166V66H13Z" fill="#5836a9"/>
+              <circle cx="46" cy="68" r="12" fill="#33244e"/><circle cx="46" cy="68" r="5" fill="#e9e1f7"/>
+              <circle cx="137" cy="68" r="12" fill="#33244e"/><circle cx="137" cy="68" r="5" fill="#e9e1f7"/>
+              <path d="M22 53H34M151 52H160" stroke="#d8ff65" strokeWidth="4" strokeLinecap="round"/>
+              <path d="M78 20V13H103V20" fill="none" stroke="#7650c9" strokeWidth="4" strokeLinecap="round"/>
+            </svg>
+          </div>
+          <span className="atlas-join-roadline" aria-hidden="true" />
+          <div className="atlas-join">
+            <label className="sr-only" htmlFor="trip-join-code">Trip join code</label>
+            <input id="trip-join-code" placeholder="Enter your trip code" value={code}
+              onChange={e => setCode(e.target.value.toUpperCase())}
+              onKeyDown={e => { if (e.key === "Enter") join(); }} />
+            <button type="button" onClick={join} disabled={busy}>
+              {busy ? "Joining…" : "Join trip"} <ArrowUpRight size={15} />
+            </button>
+            {message && <small role="status">{message}</small>}
+          </div>
         </div>
       </section>
     </>
