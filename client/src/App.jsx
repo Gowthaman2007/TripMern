@@ -1725,6 +1725,10 @@ function TripDetail() {
 
   const tabs = ["Overview", "Itinerary", "Expenses", "Group & votes", "Travel vault"];
   const totalExpenses = (trip.expenses || []).reduce((s, e) => s + Number(e.amount || 0), 0);
+  const signedInUser = (() => { try { return JSON.parse(localStorage.getItem("tm_user") || "null"); } catch { return null; } })();
+  const signedInId = String(signedInUser?._id || signedInUser?.id || "");
+  const myTripRole = (trip.members || []).find(m => String(m.user?._id || m.user) === signedInId)?.role;
+  const canCreatePoll = ["owner", "editor"].includes(myTripRole) || signedInUser?.role === "admin";
 
   return (
     <div className="detail">
@@ -1836,8 +1840,8 @@ function TripDetail() {
       )}
 
       {tab === "Group & votes" && (
-        <div className="detail-grid">
-          <article>
+        <div className="detail-grid poll-layout">
+          <article className="poll-crew-panel">
             <h2>Your travel crew</h2>
             {(trip.members || []).map(m => {
               const memberId = m.user?._id || m.user;
@@ -1851,22 +1855,22 @@ function TripDetail() {
               </p>;
             })}
           </article>
-          <article>
-            <h2>Group decisions</h2>
-            <form onSubmit={e => {
+          <article className="poll-decisions-panel">
+            <div className="poll-section-heading"><div><span>MAKE A PLAN TOGETHER</span><h2>Group decisions</h2></div><span className="poll-total">{(trip.polls || []).length} polls</span></div>
+            {canCreatePoll ? <form className="poll-create-form" onSubmit={e => {
               e.preventDefault();
               const options = extra.split(",").map(x => x.trim()).filter(Boolean);
-              if (options.length < 2) {
-                setMessage("Enter at least two poll options separated by commas.");
+              if (!text.trim() || options.length < 2) {
+                setMessage("Add a poll question and at least two comma-separated options.");
                 return;
               }
-              add("polls", { question: text, options });
+              add("polls", { question: text.trim(), options });
             }}>
-              <input required placeholder="Poll question" value={text} onChange={e => setText(e.target.value)} />
-              <input required placeholder="Options separated by commas" value={extra} onChange={e => setExtra(e.target.value)} />
-              <button type="submit" className="btn green">Create poll</button>
-              <small className="poll-permission-note">Owners and Editors can create polls. Every trip member can vote.</small>
-            </form>
+              <label className="poll-field"><span>Poll question</span><input required placeholder="e.g. Which place should we visit?" value={text} onChange={e => setText(e.target.value)} /></label>
+              <label className="poll-field"><span>Answer options</span><input required placeholder="Beach, Mountain, City…" value={extra} onChange={e => setExtra(e.target.value)} /></label>
+              <button type="submit" className="poll-create-button"><Plus size={16}/> Create poll</button>
+              <small className="poll-permission-note">Trip admins (owners) and editors can create polls. Everyone in this trip can vote.</small>
+            </form> : <div className="poll-member-note"><Users size={16}/> You can vote in any open poll. Poll creation is available to trip admins and editors.</div>}
             {(trip.polls || []).length ? (trip.polls || []).map(p => (
               <div className={`poll-card ${p.closed ? "is-closed" : ""}`} key={p._id}>
                 <div className="poll-card-heading">
