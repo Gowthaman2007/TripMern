@@ -7,7 +7,7 @@ import {
 } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
-  Plane, BusFront, MapPin, CalendarDays, Wallet, Users, Plus, Search,
+  Plane, MapPin, CalendarDays, Wallet, Users, Plus, Search,
   ArrowUpRight, Compass, LayoutDashboard, LogOut, Heart,
   FileText, Vote, Copy, Star, Bell, UserCircle, Trash2, Camera,
   CheckCircle2, Menu, X, ChevronLeft, ChevronRight, Settings,
