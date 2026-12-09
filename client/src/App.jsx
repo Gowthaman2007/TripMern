@@ -407,6 +407,12 @@ function PageFrame({ user, setUser, page, title, subtitle, children, darkMode, s
   );
 }
 
+function notifyTripUpdated() {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new Event("tripmate:trip-updated"));
+  }
+}
+
 function useTrips() {
   const [trips, setTrips] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -425,7 +431,12 @@ function useTrips() {
     }
   };
 
-  useEffect(() => { load(); }, []);
+  useEffect(() => {
+    load();
+    const refreshAfterTripChange = () => load();
+    window.addEventListener("tripmate:trip-updated", refreshAfterTripChange);
+    return () => window.removeEventListener("tripmate:trip-updated", refreshAfterTripChange);
+  }, []);
   return { trips, loading, error, refresh: load };
 }
 
@@ -1560,6 +1571,7 @@ function TripDetail() {
       await api.post(`/trips/${id}/${path}`, body);
       setText(""); setExtra(""); setAmount(""); setDay("1");
       setMessage("Saved successfully.");
+      notifyTripUpdated();
       await load();
     } catch (e) {
       setMessage(e.response?.data?.message || "Could not save.");
@@ -1569,6 +1581,7 @@ function TripDetail() {
   async function updateChecklist(itemId, done) {
     try {
       await api.patch(`/trips/${id}/checklist/${itemId}`, { done });
+      notifyTripUpdated();
       await load();
     } catch (e) {
       setMessage(e.response?.data?.message || "Could not update checklist.");
@@ -1578,6 +1591,7 @@ function TripDetail() {
   async function changeRole(memberId, role) {
     try {
       await api.patch(`/trips/${id}/members/${memberId}`, { role });
+      notifyTripUpdated();
       await load();
     } catch (e) {
       setMessage(e.response?.data?.message || "Could not update member role.");
@@ -1587,6 +1601,8 @@ function TripDetail() {
   async function vote(pollId, optionId) {
     try {
       await api.post(`/trips/${id}/polls/${pollId}/vote`, { optionId });
+      setMessage("Your vote has been saved.");
+      notifyTripUpdated();
       await load();
     } catch (e) {
       setMessage(e.response?.data?.message || "Could not submit vote.");
@@ -1735,18 +1751,27 @@ function TripDetail() {
             }}>
               <input required placeholder="Poll question" value={text} onChange={e => setText(e.target.value)} />
               <input required placeholder="Options separated by commas" value={extra} onChange={e => setExtra(e.target.value)} />
-              <button className="btn green">Create poll</button>
+              <button type="submit" className="btn green">Create poll</button>
+              <small className="poll-permission-note">Owners and Editors can create polls. Every trip member can vote.</small>
             </form>
-            {(trip.polls || []).map(p => (
-              <div className="poll-card" key={p._id}>
-                <b>{p.question}</b>
-                {(p.options || []).map(o => (
-                  <button className="vote" key={o._id} onClick={() => vote(p._id, o._id)}>
-                    {o.label} · {(o.votes || []).length} votes
-                  </button>
-                ))}
+            {(trip.polls || []).length ? (trip.polls || []).map(p => (
+              <div className={`poll-card ${p.closed ? "is-closed" : ""}`} key={p._id}>
+                <div className="poll-card-heading">
+                  <b>{p.question}</b>
+                  <span className={p.closed ? "poll-status closed" : "poll-status"}>{p.closed ? "Closed" : "Open"}</span>
+                </div>
+                <div className="poll-options">
+                  {(p.options || []).map(o => (
+                    <button type="button" className="vote" key={o._id}
+                      disabled={!!p.closed || busy}
+                      onClick={() => vote(p._id, o._id)}>
+                      <span>{o.label}</span><strong>{(o.votes || []).length} {(o.votes || []).length === 1 ? "vote" : "votes"}</strong>
+                    </button>
+                  ))}
+                </div>
+                <small className="poll-hint">{p.closed ? "This poll is closed." : "Select an option to cast or change your vote."}</small>
               </div>
-            ))}
+            )) : <EmptyState title="No group polls yet" text="Create a poll to let your travel crew decide together." />}
           </article>
         </div>
       )}
