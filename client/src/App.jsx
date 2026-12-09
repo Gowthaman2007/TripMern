@@ -9,7 +9,7 @@ import { motion } from "framer-motion";
 import {
   Plane, MapPin, CalendarDays, Wallet, Users, Plus, Search,
   ArrowUpRight, Compass, LayoutDashboard, LogOut, Heart,
-  FileText, Vote, Copy, Star, Bell, UserCircle, Trash2, Camera,
+  FileText, Vote, Copy, Star, Bell, UserCircle, Trash2, Camera, ScanLine,
   CheckCircle2, Menu, X, ChevronLeft, ChevronRight, Settings,
   Clock, Map, Share2, Globe2, Mountain, Building2, Trees,
   Umbrella, SlidersHorizontal, ChartNoAxesCombined, Lock, ShieldCheck, PackageCheck, Sun, Moon
@@ -1890,7 +1890,7 @@ function TripDetail() {
       )}
 
       {tab === "Travel vault" && (() => {
-        const bills = (trip.documents || []).filter(d => d.category === "Bill" || /^data:image\\//.test(d.url || "") || /^data:application\\/pdf/.test(d.url || ""));
+        const bills = (trip.documents || []).filter(d => d.category === "Bill" || (d.url || "").startsWith("data:image/") || (d.url || "").startsWith("data:application/pdf"));
         const links = (trip.documents || []).filter(d => !bills.includes(d));
         const currentBill = bills[billPage];
         return <section className="trip-vault">
@@ -1930,8 +1930,8 @@ function TripDetail() {
                 {bills.length > billPage + 1 && <div className="vault-book-under"/>}
                 <article className="vault-bill-page" key={currentBill._id || billPage}>
                   <div className="vault-bill-page-top"><span>TRIPMATE · RECEIPT</span><b>{String(billPage + 1).padStart(2,"0")}</b></div>
-                  {/^data:image\\//.test(currentBill.url || "") ? <img src={currentBill.url} alt={currentBill.name || "Scanned bill"}/> :
-                    /^data:application\\/pdf/.test(currentBill.url || "") ? <div className="vault-pdf-preview"><FileText size={42}/><b>PDF receipt</b><a href={currentBill.url} target="_blank" rel="noreferrer">Open document <ArrowUpRight size={14}/></a></div> :
+                  {(currentBill.url || "").startsWith("data:image/") ? <img src={currentBill.url} alt={currentBill.name || "Scanned bill"}/> :
+                    (currentBill.url || "").startsWith("data:application/pdf") ? <div className="vault-pdf-preview"><FileText size={42}/><b>PDF receipt</b><a href={currentBill.url} target="_blank" rel="noreferrer">Open document <ArrowUpRight size={14}/></a></div> :
                     <div className="vault-pdf-preview"><FileText size={42}/><b>{currentBill.name}</b><a href={currentBill.url} target="_blank" rel="noreferrer">Open document</a></div>}
                   <div className="vault-bill-caption"><b>{currentBill.name}</b><span>Saved in this trip's vault</span></div>
                 </article>
