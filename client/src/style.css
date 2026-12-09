@@ -4116,3 +4116,95 @@ body { background:#e7e0f7; color:#17113b; }
   .detail .detail-grid > article form button,
   .detail .detail-panel form button { width: 100%; }
 }
+
+
+/* App-wide scroll recovery: keep every sidebar and page section reachable. */
+html, body, #root {
+  min-height: 100%;
+  height: auto;
+}
+body {
+  overflow-y: auto;
+}
+.tm-theme-root,
+.tm-theme-root .atlas-workspace {
+  min-height: 100vh;
+  height: auto;
+}
+.tm-theme-root .atlas-main,
+.tm-theme-root .atlas-page-main {
+  min-height: 100vh;
+}
+.tm-theme-root .atlas-page-content,
+.tm-theme-root .detail,
+.tm-theme-root .detail-grid,
+.tm-theme-root .detail-panel {
+  min-width: 0;
+  max-width: 100%;
+}
+.tm-theme-root[data-theme="dark"] .atlas-sidebar {
+  height: 100vh !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #7251a7 #11172a;
+}
+.tm-theme-root[data-theme="dark"] .atlas-sidebar nav,
+.tm-theme-root[data-theme="dark"] .atlas-side-bottom {
+  flex: 0 0 auto !important;
+}
+.tm-theme-root[data-theme="dark"] .atlas-main,
+.tm-theme-root[data-theme="dark"] .atlas-page-main {
+  height: 100vh !important;
+  min-height: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #7251a7 #11172a;
+}
+.tm-theme-root[data-theme="dark"] .atlas-main > *,
+.tm-theme-root[data-theme="dark"] .atlas-page-main > * {
+  min-width: 0;
+}
+@media (max-width: 850px) {
+  .tm-theme-root[data-theme="dark"] .atlas-workspace {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 100vh !important;
+    height: auto !important;
+  }
+  .tm-theme-root[data-theme="dark"] .atlas-sidebar {
+    position: sticky !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: min(42vh, 320px) !important;
+    min-height: 0 !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    z-index: 100 !important;
+  }
+  .tm-theme-root[data-theme="dark"] .atlas-sidebar nav {
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+  .tm-theme-root[data-theme="dark"] .atlas-sidebar nav button {
+    width: auto !important;
+    min-width: 0 !important;
+    min-height: 42px !important;
+    height: 42px !important;
+    flex: 1 1 145px !important;
+  }
+  .tm-theme-root[data-theme="dark"] .atlas-main,
+  .tm-theme-root[data-theme="dark"] .atlas-page-main {
+    width: 100% !important;
+    height: auto !important;
+    min-height: calc(100vh - 70px) !important;
+    overflow: visible !important;
+    padding: 0 16px 36px !important;
+  }
+}
