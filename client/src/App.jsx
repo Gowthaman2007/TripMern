@@ -1546,6 +1546,13 @@ function TripDetail() {
   const [extra, setExtra] = useState("");
   const [amount, setAmount] = useState("");
   const [day, setDay] = useState("1");
+  const [cameraOpen, setCameraOpen] = useState(false);
+  const [cameraStream, setCameraStream] = useState(null);
+  const [billBusy, setBillBusy] = useState(false);
+  const [billPage, setBillPage] = useState(0);
+  const cameraVideoRef = useRef(null);
+  const billInputRef = useRef(null);
+
 
   async function load() {
     try {
@@ -1584,6 +1591,109 @@ function TripDetail() {
       await load();
     } catch (e) {
       setMessage(e.response?.data?.message || "Could not update checklist.");
+    }
+  }
+
+
+  useEffect(() => {
+    if (cameraVideoRef.current && cameraStream) cameraVideoRef.current.srcObject = cameraStream;
+  }, [cameraStream, cameraOpen]);
+
+  useEffect(() => () => {
+    cameraStream?.getTracks().forEach(track => track.stop());
+  }, [cameraStream]);
+
+  async function startBillCamera() {
+    setMessage("");
+    try {
+      if (!navigator.mediaDevices?.getUserMedia) throw new Error("Camera access requires HTTPS or localhost.");
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "environment" }, width: { ideal: 1600 }, height: { ideal: 1200 } },
+        audio: false
+      });
+      setCameraStream(stream);
+      setCameraOpen(true);
+    } catch (e) {
+      setMessage(e.name === "NotAllowedError"
+        ? "Camera permission is blocked. Allow camera access in your browser settings."
+        : (e.message || "Could not open the camera."));
+    }
+  }
+
+  function stopBillCamera() {
+    cameraStream?.getTracks().forEach(track => track.stop());
+    setCameraStream(null);
+    setCameraOpen(false);
+  }
+
+  async function saveBillImage(dataUrl, name) {
+    await api.post(`/trips/${id}/documents`, {
+      name, url: dataUrl, category: "Bill"
+    });
+  }
+
+  async function captureBill() {
+    const video = cameraVideoRef.current;
+    if (!video?.videoWidth) {
+      setMessage("Camera is not ready yet. Please wait a moment.");
+      return;
+    }
+    setBillBusy(true);
+    try {
+      const canvas = document.createElement("canvas");
+      const scale = Math.min(1, 1600 / video.videoWidth);
+      canvas.width = Math.round(video.videoWidth * scale);
+      canvas.height = Math.round(video.videoHeight * scale);
+      canvas.getContext("2d").drawImage(video, 0, 0, canvas.width, canvas.height);
+      let quality = 0.78;
+      let dataUrl = canvas.toDataURL("image/jpeg", quality);
+      while (dataUrl.length > 1250000 && quality > 0.42) {
+        quality -= 0.08;
+        dataUrl = canvas.toDataURL("image/jpeg", quality);
+      }
+      if (dataUrl.length > 1250000) throw new Error("This bill image is too large. Move closer and capture again.");
+      await saveBillImage(dataUrl, `Bill ${new Date().toLocaleString()}`);
+      setMessage("Bill scanned and saved to this trip.");
+      setBillPage(0);
+      await load();
+      stopBillCamera();
+    } catch (e) {
+      setMessage(e.response?.data?.message || e.message || "Could not save the scanned bill.");
+    } finally {
+      setBillBusy(false);
+    }
+  }
+
+  async function uploadBillFiles(event) {
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+    setBillBusy(true);
+    setMessage("");
+    let saved = 0;
+    try {
+      for (const file of files) {
+        if (!file.type.startsWith("image/") && file.type !== "application/pdf") continue;
+        if (file.size > 900 * 1024) {
+          throw new Error(`${file.name} is larger than 900 KB. Please compress it before uploading.`);
+        }
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(reader.result);
+          reader.onerror = () => reject(new Error(`Could not read ${file.name}.`));
+          reader.readAsDataURL(file);
+        });
+        await saveBillImage(dataUrl, file.name);
+        saved += 1;
+      }
+      await load();
+      setBillPage(0);
+      setMessage(saved ? `${saved} bill file${saved === 1 ? "" : "s"} uploaded successfully.` : "Choose an image or PDF file.");
+    } catch (e) {
+      setMessage(e.response?.data?.message || e.message || "Bill upload failed.");
+      if (saved) await load();
+    } finally {
+      setBillBusy(false);
+      event.target.value = "";
     }
   }
 
@@ -1779,45 +1889,80 @@ function TripDetail() {
         </div>
       )}
 
-      {tab === "Travel vault" && (
-        <div className="detail-grid">
-          <article>
-            <h2>Travel documents</h2>
-            <form onSubmit={e => {
-              e.preventDefault();
-              add("documents", { name: text, url: extra, category: "Travel document" });
-            }}>
-              <input required placeholder="Document name" value={text} onChange={e => setText(e.target.value)} />
-              <input required type="url" placeholder="https:// document link"
-                value={extra} onChange={e => setExtra(e.target.value)} />
-              <button className="btn green">Add link</button>
-            </form>
-            {(trip.documents || []).map(d => (
-              <p className="detail-item" key={d._id}>
-                <FileText /> <a href={d.url} target="_blank" rel="noreferrer">{d.name}</a>
-              </p>
-            ))}
-          </article>
-          <article>
-            <h2>Shared checklist</h2>
-            <form onSubmit={e => {
-              e.preventDefault();
-              add("checklist", { text });
-            }}>
-              <input required placeholder="Packing or prep item" value={text}
-                onChange={e => setText(e.target.value)} />
-              <button className="btn green">Add item</button>
-            </form>
-            {(trip.checklist || []).map(c => (
-              <label className="checkitem" key={c._id}>
-                <input type="checkbox" checked={!!c.done}
-                  onChange={e => updateChecklist(c._id, e.target.checked)} />
-                <span style={{ textDecoration: c.done ? "line-through" : "none" }}>{c.text}</span>
-              </label>
-            ))}
-          </article>
-        </div>
-      )}
+      {tab === "Travel vault" && (() => {
+        const bills = (trip.documents || []).filter(d => d.category === "Bill" || /^data:image\\//.test(d.url || "") || /^data:application\\/pdf/.test(d.url || ""));
+        const links = (trip.documents || []).filter(d => !bills.includes(d));
+        const currentBill = bills[billPage];
+        return <section className="trip-vault">
+          <div className="trip-vault-heading">
+            <div><span className="trip-vault-kicker"><ShieldCheck size={14}/> YOUR TRIP, SAFELY FILED</span>
+              <h2>Travel vault</h2><p>Keep receipts, tickets and important travel papers together.</p></div>
+            <div className="trip-vault-count"><FileText size={17}/><b>{bills.length}</b><span>scanned bills</span></div>
+          </div>
+
+          <div className="vault-upload-panel">
+            <div className="vault-upload-copy"><span className="vault-upload-icon"><ScanLine size={22}/></span>
+              <div><h3>Save a bill or receipt</h3><p>Scan it with your camera or upload images and PDFs from your device.</p></div>
+            </div>
+            <div className="vault-upload-actions">
+              <button type="button" className="vault-action-primary" onClick={startBillCamera} disabled={billBusy}><Camera size={17}/> Scan with camera</button>
+              <button type="button" className="vault-action-secondary" onClick={() => billInputRef.current?.click()} disabled={billBusy}><Plus size={17}/> Upload bills</button>
+              <input ref={billInputRef} className="vault-file-input" type="file" accept="image/*,application/pdf" multiple onChange={uploadBillFiles}/>
+            </div>
+            <small>Images and PDFs · Upload multiple bills at once</small>
+          </div>
+
+          {cameraOpen && <div className="vault-camera-card">
+            <div className="vault-camera-top"><div><b>Scan your bill</b><small>Place the full receipt inside the frame</small></div>
+              <button type="button" className="vault-camera-close" onClick={stopBillCamera} aria-label="Close camera"><X size={18}/></button></div>
+            <video ref={cameraVideoRef} autoPlay playsInline muted/>
+            <div className="vault-camera-controls"><span>Use good lighting and keep the receipt flat.</span>
+              <button type="button" className="vault-action-primary" onClick={captureBill} disabled={billBusy}><Camera size={16}/>{billBusy ? "Saving…" : "Capture & save"}</button></div>
+          </div>}
+
+          <div className="vault-bills-section">
+            <div className="vault-subheading"><div><span>YOUR RECEIPTS</span><h3>Bill book</h3></div>
+              <small>{bills.length ? `Page ${billPage + 1} of ${bills.length}` : "No bills added yet"}</small></div>
+            {currentBill ? <div className="vault-book">
+              <button type="button" className="vault-book-arrow previous" onClick={() => setBillPage(n => Math.max(0,n-1))} disabled={billPage === 0} aria-label="Previous bill"><ChevronLeft size={22}/></button>
+              <div className="vault-book-pages" aria-live="polite">
+                {bills.length > billPage + 2 && <div className="vault-book-back"/>}
+                {bills.length > billPage + 1 && <div className="vault-book-under"/>}
+                <article className="vault-bill-page" key={currentBill._id || billPage}>
+                  <div className="vault-bill-page-top"><span>TRIPMATE · RECEIPT</span><b>{String(billPage + 1).padStart(2,"0")}</b></div>
+                  {/^data:image\\//.test(currentBill.url || "") ? <img src={currentBill.url} alt={currentBill.name || "Scanned bill"}/> :
+                    /^data:application\\/pdf/.test(currentBill.url || "") ? <div className="vault-pdf-preview"><FileText size={42}/><b>PDF receipt</b><a href={currentBill.url} target="_blank" rel="noreferrer">Open document <ArrowUpRight size={14}/></a></div> :
+                    <div className="vault-pdf-preview"><FileText size={42}/><b>{currentBill.name}</b><a href={currentBill.url} target="_blank" rel="noreferrer">Open document</a></div>}
+                  <div className="vault-bill-caption"><b>{currentBill.name}</b><span>Saved in this trip's vault</span></div>
+                </article>
+              </div>
+              <button type="button" className="vault-book-arrow next" onClick={() => setBillPage(n => Math.min(bills.length-1,n+1))} disabled={billPage >= bills.length-1} aria-label="Next bill"><ChevronRight size={22}/></button>
+            </div> : <div className="vault-bill-empty"><span><FileText size={25}/></span><b>Your bill book is empty</b><p>Scan your first receipt or upload a bill. Your saved pages will appear here, one after another.</p></div>}
+            {bills.length > 1 && <div className="vault-book-dots">{bills.map((bill,index) => <button type="button" key={bill._id || index} className={index === billPage ? "active" : ""} onClick={() => setBillPage(index)} aria-label={`Open bill ${index+1}`}/>)}</div>}
+          </div>
+
+          <div className="vault-lower-grid">
+            <article className="vault-links-card"><div className="vault-subheading"><div><span>TRAVEL PAPERS</span><h3>Saved documents & links</h3></div><span className="vault-small-count">{links.length}</span></div>
+              <form onSubmit={e => {e.preventDefault(); add("documents",{name:text,url:extra,category:"Travel document"});}}>
+                <input required placeholder="Document name" value={text} onChange={e=>setText(e.target.value)}/>
+                <input required type="url" placeholder="Paste a document link" value={extra} onChange={e=>setExtra(e.target.value)}/>
+                <button className="vault-action-primary"><Plus size={15}/> Add link</button>
+              </form>
+              {links.map(d => <div className="vault-saved-link" key={d._id}><FileText size={16}/><a href={d.url} target="_blank" rel="noreferrer">{d.name}</a><ArrowUpRight size={14}/></div>)}
+            </article>
+            <article className="vault-checklist-card"><div className="vault-subheading"><div><span>BE READY TO GO</span><h3>Shared checklist</h3></div><span className="vault-small-count">{(trip.checklist||[]).filter(c=>c.done).length}/{(trip.checklist||[]).length}</span></div>
+              <form onSubmit={e=>{e.preventDefault();add("checklist",{text});}}>
+                <input required placeholder="Add a packing or prep item" value={text} onChange={e=>setText(e.target.value)}/>
+                <button className="vault-action-primary"><Plus size={15}/> Add item</button>
+              </form>
+              {(trip.checklist||[]).map(c=><label className={`vault-check-row ${c.done?"done":""}`} key={c._id}>
+                <input type="checkbox" checked={!!c.done} onChange={e=>updateChecklist(c._id,e.target.checked)}/>
+                <span>{c.text}</span><CheckCircle2 size={16}/>
+              </label>)}
+            </article>
+          </div>
+        </section>;
+      })()}}
     </div>
   );
 }
