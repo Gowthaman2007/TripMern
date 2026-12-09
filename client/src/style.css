@@ -3948,3 +3948,171 @@ body { background:#e7e0f7; color:#17113b; }
   .atlas-join-scene .atlas-join input, .atlas-join-scene .atlas-join button { min-height: 45px; height: 45px; }
   .tm-travel-loader-title { bottom: 42px; font-size: 17px; }
 }
+
+
+/* Trip sub-pages: consistent controls and interactive group polls */
+.detail .detail-grid > article form,
+.detail .detail-panel form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+.detail .detail-grid > article form input,
+.detail .detail-grid > article form select,
+.detail .detail-panel form input,
+.detail .detail-panel form select {
+  flex: 1 1 155px;
+  width: auto;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0 13px;
+  border: 1px solid #e6def1;
+  border-radius: 11px;
+  outline: none;
+  background: #fff;
+  color: #2b2340;
+  font: 500 11px "Poppins",sans-serif;
+  box-shadow: 0 2px 7px rgba(48,32,75,.025);
+  transition: border-color .18s, box-shadow .18s;
+}
+.detail .detail-grid > article form input:focus,
+.detail .detail-grid > article form select:focus,
+.detail .detail-panel form input:focus,
+.detail .detail-panel form select:focus {
+  border-color: #9871d9;
+  box-shadow: 0 0 0 3px rgba(128,83,210,.12);
+}
+.detail .detail-grid > article form button,
+.detail .detail-panel form button {
+  min-height: 44px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(135deg,#8150df,#6034bd);
+  color: #fff;
+  font: 700 10px "Poppins",sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(102,57,193,.15);
+  transition: transform .18s, box-shadow .18s;
+}
+.detail .detail-grid > article form button:hover,
+.detail .detail-panel form button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 9px 18px rgba(102,57,193,.2);
+}
+.detail .poll-permission-note {
+  flex-basis: 100%;
+  color: #8c829e;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.detail .poll-card {
+  margin: 13px 0 0;
+  padding: 17px;
+  border: 1px solid #e9e1f3;
+  border-radius: 15px;
+  background: linear-gradient(145deg,#fff,#faf7ff);
+  box-shadow: 0 7px 18px rgba(50,34,80,.035);
+}
+.detail .poll-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: #281d40;
+  font-size: 13px;
+}
+.detail .poll-status {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #edf8d7;
+  color: #52710d;
+  font-size: 9px;
+  font-weight: 700;
+}
+.detail .poll-status.closed {
+  background: #f1edf5;
+  color: #817990;
+}
+.detail .poll-options {
+  display: grid;
+  gap: 8px;
+}
+.detail .poll-options .vote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 47px;
+  margin: 0;
+  padding: 10px 13px;
+  border: 1px solid #e7def2;
+  border-radius: 11px;
+  background: #fff;
+  color: #54378d;
+  text-align: left;
+  font: 600 11px "Poppins",sans-serif;
+  cursor: pointer;
+  transition: border-color .18s, background .18s, transform .18s;
+}
+.detail .poll-options .vote:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: #a98bdd;
+  background: #f7f2ff;
+}
+.detail .poll-options .vote strong {
+  flex: 0 0 auto;
+  color: #8b7ba5;
+  font-size: 9px;
+  font-weight: 700;
+}
+.detail .poll-options .vote:disabled {
+  cursor: not-allowed;
+  opacity: .62;
+}
+.detail .poll-hint {
+  display: block;
+  margin-top: 10px;
+  color: #8e859d;
+  font-size: 9px;
+}
+.detail .memberline {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.detail .memberline select {
+  margin-left: auto;
+  min-height: 34px;
+  padding: 0 9px;
+  border: 1px solid #e7e0f0;
+  border-radius: 9px;
+  background: #fff;
+  color: #54378d;
+  font: 600 10px "Poppins",sans-serif;
+}
+.detail .detail-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  line-height: 1.5;
+}
+.detail .detail-item small {
+  margin-left: auto;
+}
+@media (max-width: 760px) {
+  .detail .detail-grid > article form input,
+  .detail .detail-grid > article form select,
+  .detail .detail-panel form input,
+  .detail .detail-panel form select { flex-basis: 100%; }
+  .detail .detail-grid > article form button,
+  .detail .detail-panel form button { width: 100%; }
+}
