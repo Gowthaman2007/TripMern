@@ -1962,7 +1962,7 @@ function TripDetail() {
             </article>
           </div>
         </section>;
-      })()}}
+      })()}
     </div>
   );
 }
