@@ -418,8 +418,8 @@ function useTrips() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const load = async () => {
-    setLoading(true);
+  const load = async (silent = false) => {
+    if (!silent) setLoading(true);
     try {
       const { data } = await api.get("/trips");
       setTrips(Array.isArray(data) ? data : []);
@@ -427,13 +427,13 @@ function useTrips() {
     } catch (e) {
       setError(e.response?.data?.message || "Unable to load trips. Check your connection.");
     } finally {
-      setLoading(false);
+      if (!silent) setLoading(false);
     }
   };
 
   useEffect(() => {
     load();
-    const refreshAfterTripChange = () => load();
+    const refreshAfterTripChange = () => load(true);
     window.addEventListener("tripmate:trip-updated", refreshAfterTripChange);
     return () => window.removeEventListener("tripmate:trip-updated", refreshAfterTripChange);
   }, []);
