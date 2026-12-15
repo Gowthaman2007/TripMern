@@ -4491,3 +4491,180 @@ body {
   .vault-bill-page > img, .vault-pdf-frame { height: 210px; min-height: 210px; }
   .vault-bill-page { padding: 12px 12px 10px 17px; }
 }
+
+
+/* Trip detail scroll recovery: the document is the only vertical scroll container. */
+html, body, #root {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  height: auto !important;
+  overflow-x: clip !important;
+  overflow-y: auto !important;
+}
+body {
+  position: relative !important;
+  overscroll-behavior-y: auto;
+}
+#root, #root > .tm-theme-root {
+  min-height: 100vh !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+.tm-theme-root:has(> .detail) {
+  display: flow-root;
+  width: 100%;
+  min-height: 100vh !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+.tm-theme-root:has(> .detail) .detail {
+  display: flow-root;
+  width: min(1180px, calc(100% - 48px));
+  min-width: 0;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 24px auto 56px !important;
+  padding-bottom: 48px !important;
+  overflow: visible !important;
+  contain: none !important;
+  box-sizing: border-box;
+}
+.tm-theme-root:has(> .detail) .detail > * { min-width: 0; }
+.tm-theme-root:has(> .detail) .detail .tabs { position: relative; z-index: 2; }
+@media (max-width: 700px) {
+  .tm-theme-root:has(> .detail) .detail {
+    width: calc(100% - 20px);
+    margin: 10px auto 36px !important;
+    padding: 14px 12px 40px !important;
+    border-radius: 18px;
+  }
+}
+
+/* Trip expenses: receipt actions live here; Travel Vault is for browsing saved files. */
+.detail-expenses {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 18px;
+  padding-bottom: 24px;
+}
+.detail-expenses > .detail-panel {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(18px, 2.2vw, 28px);
+  border: 1px solid #e9e2f1;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #fff 0%, #fcfaff 100%);
+  box-shadow: 0 12px 34px #24153b0b;
+}
+.expense-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.expense-panel-heading h2 { margin: 5px 0 0; color: #21183b; font-size: clamp(19px, 2vw, 24px); letter-spacing: -.04em; }
+.expense-panel-kicker { color: #8a62c6; font-size: 9px; font-weight: 800; letter-spacing: .15em; }
+.expense-total-pill,.expense-bill-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 13px;
+  border: 1px solid #e9e0f5;
+  border-radius: 13px;
+  background: #f7f2ff;
+  color: #7040bd;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.expense-total-copy { margin: 8px 0 18px; color: #898197; font-size: 11px; }
+.expense-entry-form {
+  display: grid;
+  grid-template-columns: minmax(0,1.2fr) minmax(130px,.8fr) minmax(0,1fr) auto;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 16px;
+}
+.expense-entry-form input {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0 13px;
+  border: 1px solid #e6dfef;
+  border-radius: 12px;
+  background: #fff;
+  color: #2c2340;
+  font-size: 11px;
+  box-sizing: border-box;
+}
+.expense-entry-form input:focus { outline: 0; border-color: #a17bd7; box-shadow: 0 0 0 3px #8b5cf21a; }
+.expense-entry-form .btn { min-height: 46px; white-space: nowrap; }
+.expense-record-list { display: grid; gap: 8px; margin: 12px 0 16px; }
+.expense-record-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 12px 14px;
+  border: 1px solid #eee9f5;
+  border-radius: 13px;
+  background: #fff;
+}
+.expense-record-icon { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 11px; background: #f2ebff; color: #8051c4; }
+.expense-record-name { display: grid; gap: 3px; min-width: 0; flex: 1; color: #2d2440; font-size: 11px; }
+.expense-record-name small { color: #8d849a; font-size: 9px; }
+.expense-record-amount { color: #33234d; font-size: 12px; white-space: nowrap; }
+.expense-settlement-button { margin: 5px 0 8px; }
+.expense-settlement-note { display: block; color: #8c8498; font-size: 10px; }
+.expense-bill-panel { background: linear-gradient(125deg, #fff 0%, #faf6ff 100%) !important; }
+.expense-bill-intro { margin: 10px 0 17px; color: #80788f; font-size: 11px; line-height: 1.7; }
+.expense-bill-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.expense-bill-actions button { min-height: 45px; }
+.expense-bill-footnote { display: block; margin-top: 12px; color: #938aa0; font-size: 9px; }
+.expense-camera-card { margin-top: 18px; }
+.expense-camera-card video { max-height: 420px; }
+.vault-vault-hint {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 2px;
+  padding: 13px 15px;
+  border: 1px solid #e8def6;
+  border-radius: 13px;
+  background: #f8f4ff;
+  color: #77658f;
+  font-size: 10px;
+}
+.vault-vault-hint svg { flex: none; color: #8051c4; }
+.vault-vault-hint b { color: #5d3795; }
+.tm-theme-root[data-theme="dark"] .detail-expenses > .detail-panel {
+  background: linear-gradient(145deg,#141d32,#11182a);
+  border-color: #303b5c;
+}
+.tm-theme-root[data-theme="dark"] .expense-panel-heading h2,
+.tm-theme-root[data-theme="dark"] .expense-record-name,
+.tm-theme-root[data-theme="dark"] .expense-record-amount { color: #f4f0ff; }
+.tm-theme-root[data-theme="dark"] .expense-entry-form input,
+.tm-theme-root[data-theme="dark"] .expense-record-row { background: #0d1528; border-color: #35405e; color: #f4f0ff; }
+.tm-theme-root[data-theme="dark"] .expense-bill-intro,
+.tm-theme-root[data-theme="dark"] .expense-total-copy,
+.tm-theme-root[data-theme="dark"] .expense-bill-footnote { color: #b3a9c8; }
+.tm-theme-root[data-theme="dark"] .vault-vault-hint { background:#171f35; border-color:#343b5a; color:#c3b8d7; }
+@media (max-width: 850px) {
+  .expense-entry-form { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .expense-entry-form .btn { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  .detail-expenses > .detail-panel { padding: 17px 14px; border-radius: 17px; }
+  .expense-panel-heading { align-items: flex-start; }
+  .expense-panel-heading h2 { font-size: 19px; }
+  .expense-entry-form { grid-template-columns: 1fr; }
+  .expense-entry-form .btn { grid-column: auto; width: 100%; }
+  .expense-bill-actions { display: grid; grid-template-columns: 1fr; }
+  .expense-bill-actions button { width: 100%; }
+  .expense-record-row { padding: 10px; gap: 8px; }
+  .expense-record-amount { font-size: 10px; }
+}
