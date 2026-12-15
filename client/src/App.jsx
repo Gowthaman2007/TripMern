@@ -1806,38 +1806,63 @@ function TripDetail() {
       )}
 
       {tab === "Expenses" && (
-        <article className="detail-panel">
-          <h2>Shared trip expenses</h2>
-          <p>Total recorded: <b>{trip.currency || "INR"} {totalExpenses.toLocaleString()}</b></p>
-          <form onSubmit={e => {
-            e.preventDefault();
-            add("expenses", { title: text, amount: Number(amount), category: extra || "Other" });
-          }}>
-            <input required placeholder="Expense name" value={text} onChange={e => setText(e.target.value)} />
-            <input type="number" min="0.01" step="0.01" required placeholder="Amount"
-              value={amount} onChange={e => setAmount(e.target.value)} />
-            <input placeholder="Category" value={extra} onChange={e => setExtra(e.target.value)} />
-            <button className="btn green">Add expense</button>
-          </form>
-          {(trip.expenses || []).map(e => (
-            <p className="detail-item" key={e._id}>
-              {e.title} — {trip.currency || "INR"} {Number(e.amount).toLocaleString()}
-              <small>{e.category}</small>
-            </p>
-          ))}
-          <button type="button" className="btn outline" onClick={async () => {
-            try {
-              const { data } = await api.get(`/trips/${id}/settlements`);
-              const rows = (data.members || []).map(m =>
-                `${m.name}: ${m.balance >= 0 ? "gets back" : "owes"} ${trip.currency || "INR"} ${Math.abs(m.balance).toFixed(2)}`
-              );
-              alert(rows.join("\n") + "\n\nNo money is transferred by TripMate.");
-            } catch (e) {
-              setMessage(e.response?.data?.message || "Settlement endpoint is not available in this backend.");
-            }
-          }}>Calculate suggested settlements</button>
-          <small>Suggested balances only. TripMate does not transfer money.</small>
-        </article>
+        <section className="detail-expenses">
+          <article className="detail-panel expense-entry-panel">
+            <div className="expense-panel-heading"><div><span className="expense-panel-kicker">TRIP SPENDING</span><h2>Shared trip expenses</h2></div>
+              <span className="expense-total-pill">{trip.currency || "INR"} {totalExpenses.toLocaleString()}</span></div>
+            <p className="expense-total-copy">Total recorded across this trip</p>
+            <form className="expense-entry-form" onSubmit={e => {
+              e.preventDefault();
+              add("expenses", { title: text, amount: Number(amount), category: extra || "Other" });
+            }}>
+              <input required placeholder="Expense name" value={text} onChange={e => setText(e.target.value)} />
+              <input type="number" min="0.01" step="0.01" required placeholder="Amount"
+                value={amount} onChange={e => setAmount(e.target.value)} />
+              <input placeholder="Category" value={extra} onChange={e => setExtra(e.target.value)} />
+              <button className="btn green">Add expense</button>
+            </form>
+            {(trip.expenses || []).length ? <div className="expense-record-list">
+              {(trip.expenses || []).map(e => (
+                <article className="expense-record-row" key={e._id}>
+                  <span className="expense-record-icon"><Wallet size={18}/></span>
+                  <span className="expense-record-name"><b>{e.title}</b><small>{e.category || "Other"}</small></span>
+                  <b className="expense-record-amount">{trip.currency || "INR"} {Number(e.amount).toLocaleString()}</b>
+                </article>
+              ))}
+            </div> : <EmptyState title="No expenses recorded yet" text="Add your first shared trip expense above." />}
+            <button type="button" className="btn outline expense-settlement-button" onClick={async () => {
+              try {
+                const { data } = await api.get(`/trips/${id}/settlements`);
+                const rows = (data.members || []).map(m =>
+                  `${m.name}: ${m.balance >= 0 ? "gets back" : "owes"} ${trip.currency || "INR"} ${Math.abs(m.balance).toFixed(2)}`
+                );
+                alert(rows.join("\n") + "\n\nNo money is transferred by TripMate.");
+              } catch (e) {
+                setMessage(e.response?.data?.message || "Settlement endpoint is not available in this backend.");
+              }
+            }}>Calculate suggested settlements</button>
+            <small className="expense-settlement-note">Suggested balances only. TripMate does not transfer money.</small>
+          </article>
+
+          <article className="detail-panel expense-bill-panel">
+            <div className="expense-panel-heading"><div><span className="expense-panel-kicker">RECEIPTS & PROOF OF PAYMENT</span><h2>Save a bill</h2></div>
+              <span className="expense-bill-count"><FileText size={16}/>{(trip.documents || []).filter(d => d.category === "Bill" || (d.url || "").startsWith("data:image/") || (d.url || "").startsWith("data:application/pdf")).length} saved</span></div>
+            <p className="expense-bill-intro">Scan a receipt with your camera or upload images and PDFs. All saved bills are organised in your Travel Vault.</p>
+            <div className="expense-bill-actions">
+              <button type="button" className="vault-action-primary" onClick={startBillCamera} disabled={billBusy}><Camera size={17}/> Scan with camera</button>
+              <button type="button" className="vault-action-secondary" onClick={() => billInputRef.current?.click()} disabled={billBusy}><Plus size={17}/> Upload bills</button>
+              <input ref={billInputRef} className="vault-file-input" type="file" accept="image/*,application/pdf" multiple onChange={uploadBillFiles}/>
+            </div>
+            <small className="expense-bill-footnote">Multiple files supported · JPG, PNG and PDF</small>
+            {cameraOpen && <div className="vault-camera-card expense-camera-card">
+              <div className="vault-camera-top"><div><b>Scan your bill</b><small>Place the full receipt inside the frame</small></div>
+                <button type="button" className="vault-camera-close" onClick={stopBillCamera} aria-label="Close camera"><X size={18}/></button></div>
+              <video ref={cameraVideoRef} autoPlay playsInline muted/>
+              <div className="vault-camera-controls"><span>Use good lighting and keep the receipt flat.</span>
+                <button type="button" className="vault-action-primary" onClick={captureBill} disabled={billBusy}><Camera size={16}/>{billBusy ? "Saving…" : "Capture & save"}</button></div>
+            </div>}
+          </article>
+        </section>
       )}
 
       {tab === "Group & votes" && (
@@ -1905,25 +1930,7 @@ function TripDetail() {
             <div className="trip-vault-count"><FileText size={17}/><b>{bills.length}</b><span>scanned bills</span></div>
           </div>
 
-          <div className="vault-upload-panel">
-            <div className="vault-upload-copy"><span className="vault-upload-icon"><ScanLine size={22}/></span>
-              <div><h3>Save a bill or receipt</h3><p>Scan it with your camera or upload images and PDFs from your device.</p></div>
-            </div>
-            <div className="vault-upload-actions">
-              <button type="button" className="vault-action-primary" onClick={startBillCamera} disabled={billBusy}><Camera size={17}/> Scan with camera</button>
-              <button type="button" className="vault-action-secondary" onClick={() => billInputRef.current?.click()} disabled={billBusy}><Plus size={17}/> Upload bills</button>
-              <input ref={billInputRef} className="vault-file-input" type="file" accept="image/*,application/pdf" multiple onChange={uploadBillFiles}/>
-            </div>
-            <small>Images and PDFs · Upload multiple bills at once</small>
-          </div>
-
-          {cameraOpen && <div className="vault-camera-card">
-            <div className="vault-camera-top"><div><b>Scan your bill</b><small>Place the full receipt inside the frame</small></div>
-              <button type="button" className="vault-camera-close" onClick={stopBillCamera} aria-label="Close camera"><X size={18}/></button></div>
-            <video ref={cameraVideoRef} autoPlay playsInline muted/>
-            <div className="vault-camera-controls"><span>Use good lighting and keep the receipt flat.</span>
-              <button type="button" className="vault-action-primary" onClick={captureBill} disabled={billBusy}><Camera size={16}/>{billBusy ? "Saving…" : "Capture & save"}</button></div>
-          </div>}
+          <div className="vault-vault-hint"><ShieldCheck size={16}/><span>Receipts are added from <b>Expenses</b>. Your saved bills and travel papers are kept here.</span></div>
 
           <div className="vault-bills-section">
             <div className="vault-subheading"><div><span>YOUR RECEIPTS</span><h3>Bill book</h3></div>
