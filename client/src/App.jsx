@@ -1550,6 +1550,7 @@ function TripDetail() {
   const [cameraStream, setCameraStream] = useState(null);
   const [billBusy, setBillBusy] = useState(false);
   const [billPage, setBillPage] = useState(0);
+  const [billTurnDirection, setBillTurnDirection] = useState("next");
   const cameraVideoRef = useRef(null);
   const billInputRef = useRef(null);
 
@@ -1928,21 +1929,21 @@ function TripDetail() {
             <div className="vault-subheading"><div><span>YOUR RECEIPTS</span><h3>Bill book</h3></div>
               <small>{bills.length ? `Page ${billPage + 1} of ${bills.length}` : "No bills added yet"}</small></div>
             {currentBill ? <div className="vault-book">
-              <button type="button" className="vault-book-arrow previous" onClick={() => setBillPage(n => Math.max(0,n-1))} disabled={billPage === 0} aria-label="Previous bill"><ChevronLeft size={22}/></button>
+              <button type="button" className="vault-book-arrow previous" onClick={() => { setBillTurnDirection("previous"); setBillPage(n => Math.max(0,n-1)); }} disabled={billPage === 0} aria-label="Previous bill"><ChevronLeft size={22}/></button>
               <div className="vault-book-pages" aria-live="polite">
                 {bills.length > billPage + 2 && <div className="vault-book-back"/>}
                 {bills.length > billPage + 1 && <div className="vault-book-under"/>}
-                <article className="vault-bill-page" key={currentBill._id || billPage}>
+                <article className={`vault-bill-page turn-${billTurnDirection}`} key={currentBill._id || billPage}>
                   <div className="vault-bill-page-top"><span>TRIPMATE · RECEIPT</span><b>{String(billPage + 1).padStart(2,"0")}</b></div>
                   {(currentBill.url || "").startsWith("data:image/") ? <img src={currentBill.url} alt={currentBill.name || "Scanned bill"}/> :
-                    (currentBill.url || "").startsWith("data:application/pdf") ? <div className="vault-pdf-preview"><FileText size={42}/><b>PDF receipt</b><a href={currentBill.url} target="_blank" rel="noreferrer">Open document <ArrowUpRight size={14}/></a></div> :
+                    (currentBill.url || "").startsWith("data:application/pdf") ? <iframe className="vault-pdf-frame" src={currentBill.url} title={currentBill.name || "Scanned bill PDF"}/> :
                     <div className="vault-pdf-preview"><FileText size={42}/><b>{currentBill.name}</b><a href={currentBill.url} target="_blank" rel="noreferrer">Open document</a></div>}
                   <div className="vault-bill-caption"><b>{currentBill.name}</b><span>Saved in this trip's vault</span></div>
                 </article>
               </div>
-              <button type="button" className="vault-book-arrow next" onClick={() => setBillPage(n => Math.min(bills.length-1,n+1))} disabled={billPage >= bills.length-1} aria-label="Next bill"><ChevronRight size={22}/></button>
+              <button type="button" className="vault-book-arrow next" onClick={() => { setBillTurnDirection("next"); setBillPage(n => Math.min(bills.length-1,n+1)); }} disabled={billPage >= bills.length-1} aria-label="Next bill"><ChevronRight size={22}/></button>
             </div> : <div className="vault-bill-empty"><span><FileText size={25}/></span><b>Your bill book is empty</b><p>Scan your first receipt or upload a bill. Your saved pages will appear here, one after another.</p></div>}
-            {bills.length > 1 && <div className="vault-book-dots">{bills.map((bill,index) => <button type="button" key={bill._id || index} className={index === billPage ? "active" : ""} onClick={() => setBillPage(index)} aria-label={`Open bill ${index+1}`}/>)}</div>}
+            {bills.length > 1 && <div className="vault-book-dots">{bills.map((bill,index) => <button type="button" key={bill._id || index} className={index === billPage ? "active" : ""} onClick={() => { setBillTurnDirection(index > billPage ? "next" : "previous"); setBillPage(index); }} aria-label={`Open bill ${index+1}`}/>)}</div>}
           </div>
 
           <div className="vault-lower-grid">
